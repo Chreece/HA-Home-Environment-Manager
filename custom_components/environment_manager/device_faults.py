@@ -313,6 +313,26 @@ def _requested_operation(pending: Mapping, state: Any, language: str,
     return " · ".join((operation, *values))
 
 
+def _registered_source(hass: Any, spec: Any) -> bool:
+    """A missing/replaced registry identity is not a physical outage."""
+    from homeassistant.helpers import entity_registry as er
+    registry = er.async_get(hass)
+    for entity in spec.source_entities:
+        record = registry.async_get(entity)
+        if (record is None or getattr(record, "platform", None) == DOMAIN
+                or getattr(record, "device_id", None) != spec.source_device_id):
+            return False
+    if spec.source_device_id:
+        try:
+            from homeassistant.helpers import device_registry as dr
+        except ImportError:
+            pass  # Lightweight policy tests supply only the entity registry.
+        else:
+            if dr.async_get(hass).async_get(spec.source_device_id) is None:
+                return False
+    return True
+
+
 async def async_announce_nonresponse(manager: Any, spec: Any, pending: dict) -> None:
     """Announce one already-journaled unconfirmed command, never operate it.
 
@@ -320,7 +340,7 @@ async def async_announce_nonresponse(manager: Any, spec: Any, pending: dict) -> 
     before scheduling this callback. Revalidate ownership and live preferences
     after that scheduling boundary; a superseded command cannot speak later.
     """
-    if not isinstance(pending, dict):
+    if not isinstance(pending, dict) or not _registered_source(manager.hass, spec):
         return
     cfg = model.settings(manager, spec)
     runtime = getattr(manager, "equipment", None)
@@ -370,9 +390,127 @@ class NativeDeviceFaultMonitor:
         self._tasks: set[asyncio.Task] = set()
         self._offline_tasks: dict[str, asyncio.Task] = {}
         self._offline_notified: set[str] = set()
+        self._native_notified: dict[str, str] = {}
+        self._queued_jobs: dict[str, dict] = {}
+        self._cancelling_jobs: set[str] = set()
+        self._store = None
+        self._store_restored = False
+        self._store_lock = asyncio.Lock()
         # Track sustained physical outages independently from native faults.
         # Log once per episode and once after actual physical reconnection.
         self._offline_logged: set[str] = set()
+
+    def _snapshot(self) -> dict:
+        return {"offline_notified": sorted(self._offline_notified),
+                "native_notified": dict(self._native_notified),
+                "queued_jobs": deepcopy(self._queued_jobs)}
+
+    async def async_restore(self) -> None:
+        """Restore the outage episode before monitoring starts."""
+        try:
+            from homeassistant.helpers.storage import Store
+        except ImportError:
+            return
+        try:
+            self._store = Store(self.hass, 1,
+                f"{DOMAIN}.device_faults_{self.manager.entry.entry_id}")
+            saved = await self._store.async_load()
+            if isinstance(saved, dict):
+                self._offline_notified = {key for key in saved.get("offline_notified", [])
+                                          if isinstance(key, str)}
+                self._native_notified = {key: value for key, value in
+                    saved.get("native_notified", {}).items()
+                    if isinstance(key, str) and isinstance(value, str)}
+                self._queued_jobs = {key: value for key, value in
+                    saved.get("queued_jobs", {}).items()
+                    if isinstance(key, str) and isinstance(value, dict)}
+            self._store_restored = True
+        except Exception:
+            _LOGGER.exception("Could not restore HEM device notice episodes")
+
+    async def _save_notices(self) -> bool:
+        if self._store is None:
+            return True  # Source-isolated tests; production has HA Store.
+        if not self._store_restored:
+            return False
+        async with self._store_lock:
+            try:
+                await self._store.async_save(self._snapshot())
+                return True
+            except Exception:
+                _LOGGER.exception("Could not persist HEM device notice episodes")
+                return False
+
+    def _notice_changed(self) -> None:
+        if self._store is not None and self._store_restored and self.active:
+            self._store.async_delay_save(self._snapshot, 1)
+
+    def notice_marker(self, spec: Any, kind: str) -> str | None:
+        """Return the exact still-current fault episode, not just its name."""
+        if (not self.active or not _registered_source(self.hass, spec)
+                or model.settings(self.manager, spec).get("announce_device_errors", True) is not True):
+            return None
+        if kind == "native_unavailable":
+            return "offline" if self._offline_sources(spec) else None
+        if kind == "native_fault":
+            signature = self._fingerprints.get(spec.identifier)
+            return repr(signature) if signature else None
+        if kind == "command_nonresponse":
+            records = getattr(self.manager.equipment, "records", {})
+            record = records.get(spec.identifier, {})
+            pending = record.get("pending")
+            if (isinstance(pending, dict) and pending.get("nonresponse_notified") is True
+                    and not record.get("paused")):
+                return repr((pending.get("entity"), pending.get("service"), pending.get("when")))
+        return None
+
+    async def remember_job(self, spec: Any, kind: str, marker: str | None, job_id: str) -> None:
+        """Persist the exact Hub ACK so a later recovery can cancel that job."""
+        if not isinstance(job_id, str) or not job_id:
+            return
+        self._queued_jobs[job_id] = {
+            "controller": spec.identifier, "physical": spec.source_device_id,
+            "sources": list(spec.source_entities), "kind": kind, "marker": marker,
+        }
+        await self._save_notices()
+        self.reconcile_queued_notices()
+
+    def reconcile_queued_notices(self) -> None:
+        """Cancel only our own invalidated Hub jobs, never another sender's."""
+        if not self.active or not delivery_allowed(self.hass):
+            return
+        if not self.hass.services.has_service("announcement_hub", "cancel"):
+            return
+        for job_id, job in tuple(self._queued_jobs.items()):
+            if job_id in self._cancelling_jobs:
+                continue
+            spec = self._specs.get(job.get("controller"))
+            current = (self.notice_marker(spec, job.get("kind")) if spec is not None
+                       and spec.source_device_id == job.get("physical")
+                       and list(spec.source_entities) == job.get("sources") else None)
+            if current is not None and current == job.get("marker"):
+                continue
+            self._cancelling_jobs.add(job_id)
+            task = create_background_task(
+                self.hass, self.manager.entry, self._cancel_notice(job_id),
+                f"{DOMAIN} cancel obsolete Hub notice {job_id}",
+            )
+            self._tasks.add(task)
+            task.add_done_callback(self._tasks.discard)
+
+    async def _cancel_notice(self, job_id: str) -> None:
+        try:
+            await self.hass.services.async_call(
+                "announcement_hub", "cancel", {"job_id": job_id}, blocking=True,
+            )
+            self._queued_jobs.pop(job_id, None)
+            await self._save_notices()
+        except asyncio.CancelledError:
+            raise
+        except Exception:
+            _LOGGER.warning("Unable to cancel obsolete HEM Hub notice %s", job_id, exc_info=True)
+        finally:
+            self._cancelling_jobs.discard(job_id)
 
     def start(self) -> None:
         if is_stopping(self.hass):
@@ -394,7 +532,12 @@ class NativeDeviceFaultMonitor:
             await asyncio.gather(*tasks, return_exceptions=True)
         self._tasks.clear()
         self._offline_tasks.clear()
+        if self._store_restored:
+            await self._save_notices()
         self._offline_notified.clear()
+        self._native_notified.clear()
+        self._queued_jobs.clear()
+        self._cancelling_jobs.clear()
         self._offline_logged.clear()
         self._specs.clear()
         self._by_entity.clear()
@@ -402,7 +545,8 @@ class NativeDeviceFaultMonitor:
     def _fault_index(self) -> tuple[dict, dict, dict]:
         from homeassistant.helpers import entity_registry as er
         registry = er.async_get(self.hass)
-        spec_list = model.specs(self.manager)
+        spec_list = tuple(spec for spec in model.specs(self.manager)
+                          if _registered_source(self.hass, spec))
         specs = {spec.identifier: spec for spec in spec_list}
         found = defaultdict(list)
         watched = defaultdict(set)
@@ -493,7 +637,8 @@ class NativeDeviceFaultMonitor:
         """Deduplicate independent controller channels by physical HA device."""
         problems = {}
         for spec in self._specs.values():
-            if model.settings(self.manager, spec).get("announce_device_errors", True) is not True:
+            if (not _registered_source(self.hass, spec)
+                    or model.settings(self.manager, spec).get("announce_device_errors", True) is not True):
                 continue
             missing = self._offline_sources(spec)
             if missing:
@@ -530,7 +675,23 @@ class NativeDeviceFaultMonitor:
                     specs[0].name, specs[0].area_id,
                 )
             self._offline_logged.discard(key)
-        self._offline_notified.intersection_update(problems)
+        # A temporary relay-off or notification setting change is not a new
+        # physical outage. Rearm only after real native recovery or removal.
+        prior = set(self._offline_notified)
+        for key in prior - problems.keys():
+            related = [spec for spec in self._specs.values()
+                       if (spec.source_device_id or spec.identifier) == key
+                       and _registered_source(self.hass, spec)]
+            if not related or all(
+                (state := self.hass.states.get(source)) is not None
+                and state.state not in _UNAVAILABLE
+                and not (getattr(state, "attributes", {}) or {}).get("restored")
+                for spec in related for source in spec.source_entities
+            ):
+                self._offline_notified.discard(key)
+        if prior != self._offline_notified:
+            self._notice_changed()
+        self.reconcile_queued_notices()
         for key in problems:
             if key in self._offline_notified or key in self._offline_tasks:
                 continue
@@ -589,6 +750,13 @@ class NativeDeviceFaultMonitor:
             # Deduplicate the episode before the async transport call.
             # A Hub rejection must not cause local duplicate fallback/retries.
             self._offline_notified.add(device_key)
+            # Save before invoking a transport. A restart cannot create
+            # another episode for this same still-unavailable physical ID.
+            if not await self._save_notices():
+                self._offline_notified.discard(device_key)
+                return
+            if not self.active or self._offline_problems().get(device_key) is None:
+                return
             if device_key not in self._offline_logged:
                 _LOGGER.info(
                     "HEM physical device %s (%s) unavailable for at least %s seconds: %s",
@@ -613,6 +781,8 @@ class NativeDeviceFaultMonitor:
                 self._offline_tasks.pop(device_key, None)
 
     def _refresh_spec(self, spec: Any, *, baseline: bool = False) -> None:
+        if not _registered_source(self.hass, spec):
+            return
         identifier = spec.identifier
         report = _faults_for(
             self.hass, spec, self._native_ids.get(identifier, ()),
@@ -645,6 +815,13 @@ class NativeDeviceFaultMonitor:
                     if (other.source_device_id or other.identifier) == device_key
                 ):
                     self._seen_device_alerts.pop(device_key, None)
+                    related = [other for other in self._specs.values()
+                               if (other.source_device_id or other.identifier) == device_key]
+                    if all((report if other.identifier == identifier else
+                            self._latest.get(other.identifier, {})).get("status")
+                           in ("ok", "no_fault_reported") for other in related):
+                        if self._native_notified.pop(device_key, None) is not None:
+                            self._notice_changed()
         self._latest[identifier] = report
         if prior != report:
             updates = getattr(getattr(self.manager, "equipment", None),
@@ -662,9 +839,11 @@ class NativeDeviceFaultMonitor:
         # fault, not one duplicate per logical controller.
         device_key = spec.source_device_id or identifier
         device_signature = (device_key, fingerprint)
-        if self._seen_device_alerts.get(device_key) == device_signature:
+        if (self._seen_device_alerts.get(device_key) == device_signature
+                or self._native_notified.get(device_key) == repr(fingerprint)):
             return
         self._seen_device_alerts[device_key] = device_signature
+        self._native_notified[device_key] = repr(fingerprint)
         task = create_background_task(
             self.hass, self.manager.entry,
             self._announce(spec, fingerprint, dict(report)),
@@ -739,7 +918,8 @@ class NativeDeviceFaultMonitor:
 
     async def _announce(self, spec: Any, fingerprint: tuple,
                         report: dict) -> None:
-        if not self.active or not delivery_allowed(self.hass):
+        if (not self.active or not delivery_allowed(self.hass)
+                or not _registered_source(self.hass, spec)):
             return
         if not model.settings(self.manager, spec).get(
                 "announce_device_errors", True):
@@ -747,6 +927,10 @@ class NativeDeviceFaultMonitor:
         # Do not deliver a stale fault after the same physical source has
         # recovered while its queued notification awaited the event loop.
         if self._fingerprints.get(spec.identifier) != fingerprint:
+            return
+        if not await self._save_notices():
+            return
+        if self._fingerprints.get(spec.identifier) != fingerprint or not self.active:
             return
         from homeassistant.helpers import area_registry as ar
         area = ar.async_get(self.hass).async_get_area(spec.area_id)
@@ -770,17 +954,26 @@ async def _deliver_device_notice(manager: Any, spec: Any, title: str,
     selected/available.
     """
     hass, config = manager.hass, manager.settings
-    if not delivery_allowed(hass):
+    if not delivery_allowed(hass) or not _registered_source(hass, spec):
         return False
     from .hub_delivery import hub_available, async_submit_hub, hub_ai_options
     if config.get(CONF_HUB) is True and hub_available(hass):
         # Hub owns AI, routing, occupancy, retry and visual/TTS fallback.
         # Its rejection is not permission for duplicate local delivery.
-        return await async_submit_hub(hass, {
+        payload = {
             "title": title, "area": [area_name],
             "level": "warning", "text": message,
             "language": language, **hub_ai_options(config),
-        })
+        }
+        monitor = getattr(manager, "faults", None)
+        if monitor is not None and getattr(monitor, "_store_restored", False):
+            marker = monitor.notice_marker(spec, kind)
+            if marker is None:
+                return False
+            async def accepted(job_id):
+                await monitor.remember_job(spec, kind, marker, job_id)
+            return await async_submit_hub(hass, payload, on_accepted=accepted)
+        return await async_submit_hub(hass, payload)
     notified = False
     notify_targets = manager._targets_in_room(
         config.get(CONF_NOTIFY_TARGETS, []), spec.area_id

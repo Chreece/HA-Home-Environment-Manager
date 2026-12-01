@@ -273,6 +273,25 @@ async def async_cleanup_deleted_sources(hass: Any, entry: Any) -> None:
             if changed != history:
                 await history_store.async_save(changed)
 
+        # Retain only a job-ID cancellation tombstone if the Hub may still
+        # own an old warning. The retired device's metadata is erased now.
+        fault_store = store("device_faults")
+        fault_data = await fault_store.async_load()
+        if isinstance(fault_data, dict):
+            retired_keys = entities | old_sources | deleted_devices | retired
+            cleaned_faults = {
+                "offline_notified": [key for key in fault_data.get("offline_notified", [])
+                                     if key not in retired_keys],
+                "native_notified": {key: value for key, value in
+                                    fault_data.get("native_notified", {}).items()
+                                    if key not in retired_keys},
+                "queued_jobs": {key: ({"kind": "retired"} if contains(value, retired_keys)
+                                     else value)
+                                for key, value in fault_data.get("queued_jobs", {}).items()},
+            }
+            if cleaned_faults != fault_data:
+                await fault_store.async_save(cleaned_faults)
+
         occupancy_changed = old_occupancy != after.get("occupancy_global", {})
         for name in STORE_NAMES:
             if name in ("equipment", "environment_history", "source_registry", "device_faults"):

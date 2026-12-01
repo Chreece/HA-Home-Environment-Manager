@@ -973,6 +973,8 @@ class AirQualityManager:
             ("environment history", self._async_restore_environment),
             ("presence", self.presence_continuity.async_start),
             ("arrival preparation", self.arrival_preparation.async_start),
+            *((( "fault notices", self.faults.async_restore),)
+              if callable(getattr(self.faults, "async_restore", None)) else ()),
             ("wake alarm", lambda: async_start_wake(
                 self.hass, self.entry.entry_id,
                 self.settings.get(CONF_OCCUPANCY_GLOBAL, {}))),
@@ -1317,6 +1319,9 @@ class AirQualityManager:
     @callback
     def _on_interval(self, _now: Any) -> None:
         self._recalculate()
+        reconcile = getattr(self.faults, "reconcile_queued_notices", None)
+        if callable(reconcile):
+            reconcile()
 
     @callback
     def _on_fast_climate_interval(self, _now: Any) -> None:
