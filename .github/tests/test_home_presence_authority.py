@@ -241,11 +241,11 @@ class HomeAuthorityTests(unittest.TestCase):
                 actual = occupancy.home_presence(hass, config)
                 self.assertEqual(actual[0], expected, actual)
                 self.assertEqual(actual[2], [PERSON, HOME, COUNT])
-        # Missing and stale negative trackers do not prove Away. A stale
-        # positive HOME stays positive when the source is change-driven.
+        # Missing/invalid trackers cannot prove Away. Unchanged, available
+        # positive AND negative states remain authoritative overnight.
         for value, age, expected in ((None, 1, "unknown"),
                                      ("home", 400, "home"),
-                                     ("not_home", 400, "unknown")):
+                                     ("not_home", 400, "away")):
             with self.subTest(missing_or_stale=value, age=age):
                 hass = Hass()
                 hass.put(HOME, "off")
@@ -258,6 +258,7 @@ class HomeAuthorityTests(unittest.TestCase):
                 )
                 self.assertEqual(actual[:2], (
                     ("home", "any_home_policy") if expected == "home"
+                    else ("away", "all_selected_home_trackers_away") if expected == "away"
                     else ("unknown", "unverified_home_trackers")
                 ))
 
@@ -289,8 +290,9 @@ class HomeAuthorityTests(unittest.TestCase):
                     self.assertEqual(
                         occupancy.home_presence(hass, settings)[0], "unknown")
 
-        # Numeric counts are sampled measurements, not latched change contacts.
-        for value in ("0", "2", "unavailable"):
+        # Whole-home counts are occupancy states as well, not environmental
+        # measurements: old but available values are still authoritative.
+        for value, expected in (("0", "away"), ("2", "home"), ("unavailable", "unknown")):
             with self.subTest(sampled_count=value):
                 hass = Hass()
                 hass.put(COUNT, value, age=720)
@@ -298,7 +300,7 @@ class HomeAuthorityTests(unittest.TestCase):
                     occupancy.home_presence(
                         hass, room_config(home_trackers=[COUNT],
                                           source_stale_minutes=240))[0],
-                    "unknown",
+                    expected,
                 )
 
     def test_legacy_area_trackers_are_real_home_sources(self):

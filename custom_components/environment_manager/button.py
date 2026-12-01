@@ -107,7 +107,10 @@ class ArrivalPreparationButton(SettingsMetadata, ButtonEntity):
                 "active": preparation.armed,
                 "expires_at": preparation.expires_at if preparation.armed else None,
                 "timeout_minutes": preparation.timeout_minutes,
-                "home_status": preparation.home_status()}
+                "home_status": preparation.home_status(),
+                "home_evidence": preparation.snapshot().get("home_evidence"),
+                "blocking_reason": preparation.snapshot().get("blocking_reason"),
+                "blocking_sources": preparation.snapshot().get("blocking_sources", [])}
 
     async def async_press(self):
         preparation = self._manager.arrival_preparation
