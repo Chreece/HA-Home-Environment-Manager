@@ -63,6 +63,8 @@ jobs:
           print('PASS: canonical manifest, JSON and translations', manifest['version'])
           PYCODE
           git diff --check
+      - name: Verify generated settings inventory before integration tests
+        run: python -I .github/scripts/audit_settings.py --check
       - name: Verify HEM brand assets and translated arrival help
         run: python -I .github/tests/test_061b11_branding.py
       - name: Verify user-friendly README and screenshots
@@ -535,10 +537,8 @@ jobs:
         run: python -I .github/tests/test_074b7_aqi_card.py
       - name: B9 on-demand setting help in every menu
         run: python -I .github/tests/test_062b9_settings_help.py
-      - name: B8 settings inventory, advanced presentation and exact duplicate aliases
-        run: |
-          python -I .github/scripts/audit_settings.py --check
-          python -I .github/tests/test_062b8_settings_audit.py
+      - name: B8 advanced presentation and exact duplicate aliases
+        run: python -I .github/tests/test_062b8_settings_audit.py
       - name: Cumulative settings levels, preference isolation and safe filtering
         run: python -I .github/tests/test_074b3_settings_levels.py
       - name: B7 direct settings saves and pending-value preservation
