@@ -137,9 +137,7 @@ with sync_playwright() as p:
     assert page.locator(".card-heading h2").count()==1
     assert page.locator(".card-heading .overline").is_hidden()
     assert page.locator(".card-logo").is_hidden()
-    assert page.locator(".hem-overview87").count()==1
-    assert page.locator(".hem-overview-stat87").count()==3
-    assert page.locator(".donut").count()==0
+    assert page.locator(".hem-overview87,.hem-overview-stat87,.donut,.counts").count()==0
     assert page.locator(".hem-room-fold87:not([open])").count()==5
     assert page.locator(".hem-room-glance87").count()==5
     height=page.locator(".hem-room-glance87").first.bounding_box()["height"]
@@ -223,7 +221,7 @@ with sync_playwright() as p:
         page.evaluate("card._renderContent(true)")
         assert page.evaluate("document.documentElement.scrollWidth")<=width,width
         assert page.locator(".hem-room-fold87:not([open])").count()==5
-        assert page.locator(".hem-overview87").bounding_box()["height"]<=58
+        assert page.locator(".hem-overview87,.hem-overview-stat87,.donut,.counts").count()==0
         room_header = page.locator(".hem-room-glance87").first
         assert 60 <= room_header.bounding_box()["height"] <= 100
         assert room_header.locator(".hem-room-name87").bounding_box()["y"] < \

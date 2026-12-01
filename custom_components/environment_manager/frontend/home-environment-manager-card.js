@@ -2447,27 +2447,6 @@
       </section>`;
     }
 
-    _summary(summary) {
-      const counts = ['safe','attention','unknown'].map((k) => Math.max(0, Number(summary[k] || 0)));
-      const total = counts.reduce((acc, value) => acc + value, 0);
-      const first = total ? counts[0] / total * 100 : 0;
-      const second = total ? (counts[0] + counts[1]) / total * 100 : 0;
-      return `<div class="section-head"><span class="section-title">${this._icon('mdi:home-heart')} ${escape(this._t('roomStatus'))}</span>
-        <span class="subdued">${total}</span></div>
-        <div class="overview">
-          <div class="donut-wrap"><div class="donut" role="img"
-            aria-label="${escape(this._t('safe'))}: ${counts[0]}; ${escape(this._t('attention'))}: ${counts[1]}; ${escape(this._t('unknown'))}: ${counts[2]}"
-            style="--good-end:${first.toFixed(2)}%;--attention-end:${second.toFixed(2)}%">
-            <div class="donut-inner"><strong>${total}</strong><span>${escape(this._t('roomStatus'))}</span></div>
-          </div></div>
-          <div class="counts">${['safe','attention','unknown'].map((k,i) => `<div class="count count-${k}">
-            <span class="count-icon">${this._icon(ICON[k])}</span>
-            <strong>${counts[i]}</strong><small>${escape(this._t(k))}</small>
-          </div>`).join('')}</div>
-        </div>`;
-    }
-
-
     _scienceHelp(topic) {
       const lang = this._language();
       const explanations = {
@@ -3359,7 +3338,6 @@
           ${this._arrivalError124()}
           ${this._outside(data.outdoor || {})}
           ${this._pollenIndicator(data.outdoor || {})}
-          ${this._summary(data.summary || {},rooms)}
           <div class="rooms-list">${rooms.length ? `<hem-room-name-measure aria-hidden="true">${rooms.map(room =>
             `<strong>${escape(room.name || room.area_id)}</strong>`).join('')}</hem-room-name-measure>` : ''}${rooms.length || this._floorRegistry140?.floors?.length ? this._floorRooms140(rooms)
             : `<div class="empty-rooms">${this._icon('mdi:home-outline')}${escape(this._t('noRooms'))}</div>`}</div>
@@ -3439,23 +3417,6 @@
       .section-title{font-size:13px;font-weight:790;display:inline-flex;align-items:center;gap:8px}
       .section-title ha-icon{--mdc-icon-size:19px;color:var(--aqa-blue)}
       .subdued{font-size:12px;color:var(--aqa-muted)}
-      .overview{display:flex;gap:22px;align-items:center;padding:17px 18px;background:color-mix(in srgb,var(--aqa-muted),transparent 96%);
-        border-radius:16px;border:1px solid var(--aqa-edge)}
-      .donut-wrap{display:flex;align-items:center;justify-content:center}
-      .donut{width:103px;height:103px;border-radius:50%;padding:12px;box-sizing:border-box;
-        background:conic-gradient(var(--aqa-green) 0 var(--good-end),var(--aqa-amber) var(--good-end) var(--attention-end),
-        color-mix(in srgb,var(--aqa-muted),transparent 56%) var(--attention-end) 100%);}
-      .donut-inner{background:var(--aqa-surface);border-radius:50%;height:100%;display:flex;flex-direction:column;justify-content:center;
-        align-items:center;gap:0;box-shadow:0 0 0 2px var(--aqa-surface)}
-      .donut-inner strong{font-size:30px;line-height:1;font-weight:770}
-      .donut-inner span{font-size:10px;color:var(--aqa-muted);margin-top:5px}
-      .counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:1;gap:9px}
-      .count{display:flex;flex-direction:column;min-width:0;padding:5px 9px;align-items:center;border-left:1px solid var(--aqa-edge)}
-      .count-icon ha-icon{--mdc-icon-size:21px;color:var(--aqa-green)}
-      .count-attention .count-icon ha-icon{color:var(--aqa-amber)}
-      .count-unknown .count-icon ha-icon{color:var(--aqa-muted)}
-      .count strong{font-size:24px;font-weight:750;line-height:1.2;margin-top:3px}
-      .count small{font-size:10px;color:var(--aqa-muted);text-align:center;line-height:1.3}
       .rooms-list{display:grid;gap:12px;margin-top:15px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));align-items:start}
       .room{padding:16px;border-radius:16px;border:1px solid var(--aqa-edge);background:var(--aqa-surface);min-width:0}
       .room-attention{border-color:color-mix(in srgb,var(--aqa-amber),transparent 60%);
@@ -3636,8 +3597,7 @@
       footer ha-icon{--mdc-icon-size:14px}
       @media(max-width:420px){.card-heading{padding:19px 18px 16px}h2{font-size:22px}.content{padding:0 12px 12px}
         .outside{padding:13px}.outdoor-icon{height:48px;width:48px;flex-basis:48px;border-radius:13px}.outdoor-icon ha-icon{--mdc-icon-size:29px}
-        .outside-title{font-size:15px}.overview{gap:8px;padding:12px 8px}.donut{width:89px;height:89px;padding:10px}
-        .counts{gap:0}.count{padding:5px 3px}.count strong{font-size:20px}.room{padding:13px}}
+        .outside-title{font-size:15px}.room{padding:13px}}
       @media(prefers-reduced-motion:reduce){.meter-fill{transition:none}}
     </style>`; }
   }
@@ -4672,7 +4632,6 @@
    */
   const proto87 = HomeEnvironmentManagerCard.prototype;
   const _room87 = proto87._room;
-  const _summary87 = proto87._summary;
   const _styles87 = proto87._styles;
   const _renderContent87 = proto87._renderContent;
   const _deviceIcons87 = {
@@ -5146,30 +5105,6 @@
       (calibration?'<div class="metric-limit">'+escape(calibration)+'</div>':'')+'</div>';
   };
   /* HEM_ROOM_DETAILS122_END */
-  proto87._summary = function(summary,rooms) {
-    // Count the same classification and room set that the rows/floors render.
-    // This also reconciles an older inline snapshot during a backend upgrade.
-    if(Array.isArray(rooms)){
-      summary={safe:0,attention:0,unknown:0};
-      for(const room of rooms)summary[this._roomStatus075(room)]++;
-    }
-    const counts=['safe','attention','unknown'].map(k=>
-      Math.max(0,Math.trunc(Number(summary?.[k])||0)));
-    const labels=_roomLabels87(this._language());
-    const icons=['mdi:check-circle-outline','mdi:alert-circle-outline',
-      'mdi:help-circle-outline'];
-    const tones=['good','warn','neutral'];
-    return '<div class="hem-overview87" role="group" aria-label="'+
-      escape(this._t('roomStatus'))+'">'+
-      '<span class="hem-overview-title87" title="'+escape(labels.rooms)+'">'+this._icon('mdi:home-heart')+
-      '<b>'+escape(labels.rooms)+'</b><strong>'+escape(counts.reduce((a,b)=>a+b,0))+
-      '</strong></span>'+
-      ['safe','attention','unknown'].map((key,i)=>
-        '<span class="hem-overview-stat87 hem-overview-'+tones[i]+'" title="'+
-        escape(this._t(key))+'" aria-label="'+escape(this._t(key))+': '+counts[i]+'">'+
-        this._icon(icons[i])+'<b>'+counts[i]+'</b>'+
-        '<small>'+escape(this._t(key))+'</small></span>').join('')+'</div>';
-  };
   // Each condition has its own part of the face so simultaneous readings stay legible.
   function roomFaceArt({states,thermal,moisture,airQuality}) {
     const has=key=>states.includes(key);
@@ -6210,25 +6145,6 @@
         white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
       .hem-outside-details87 .reason ha-icon{--mdc-icon-size:13px}
       .hem-outside-details87 .out-empty{margin:0;font-size:10px}
-      /* Room totals are one horizontal row; no empty donut or tall counts. */
-      .hem-overview87{display:grid;grid-template-columns:minmax(0,1.3fr)
-        repeat(3,minmax(0,1fr));align-items:center;min-width:0;
-        gap:4px;padding:7px 8px;border:1px solid var(--aqa-edge);
-        background:color-mix(in srgb,var(--aqa-muted),transparent 96%);
-        border-radius:10px;margin:7px 0}
-      .hem-overview-title87,.hem-overview-stat87{display:inline-flex;
-        align-items:center;justify-content:center;gap:4px;min-width:0;
-        font-size:11px;white-space:nowrap}
-      .hem-overview-title87{justify-content:flex-start}
-      .hem-overview-title87>ha-icon{--mdc-icon-size:15px;color:var(--aqa-blue)}
-      .hem-overview-title87 strong{font-size:14px}
-      .hem-overview-stat87 ha-icon{--mdc-icon-size:14px}
-      .hem-overview-stat87 b{font-size:14px}
-      .hem-overview-stat87 small{font-size:10px;color:var(--aqa-muted);
-        overflow:hidden;text-overflow:ellipsis}
-      .hem-overview-good ha-icon{color:var(--aqa-green)}
-      .hem-overview-warn ha-icon{color:var(--aqa-amber)}
-      .hem-overview-neutral ha-icon{color:var(--aqa-muted)}
       .rooms-list{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;margin:7px 0}
       .hem-room-fold87{display:block;min-width:0;border:1px solid var(--aqa-edge);
         border-radius:10px;background:var(--aqa-surface)}
@@ -6365,8 +6281,6 @@
       .hem-floating-info87 small{display:block;font-size:11px;line-height:1.4;margin:3px 0}
       @media(max-width:480px){
         .card-heading h2{font-size:16px}
-        .hem-overview87{gap:3px;padding:6px}
-        .hem-overview-stat87 small{display:none}
         .hem-room-name87{font-size:11px}
         .hem-room-glance87{gap:4px}
         .hem-room-reading87{font-size:10px}
@@ -9949,14 +9863,9 @@
       button.hem-outside-info-row123{cursor:pointer;color:var(--aqa-blue)}
       button.hem-outside-info-row123:focus-visible{outline:2px solid var(--aqa-blue)}
       .hem-outside-info-row123>ha-icon{flex:0 0 16px;--mdc-icon-size:16px}
-      .hem-overview-title87>b,.hem-overview-stat87>small{
-        min-width:0;overflow:hidden;text-overflow:ellipsis}
-      .hem-overview-title87>ha-icon,.hem-overview-title87>strong,
-      .hem-overview-stat87>ha-icon,.hem-overview-stat87>b{flex:0 0 auto}
       footer{min-width:0;overflow-wrap:anywhere}
       @container hem-card123 (max-width:480px){
         .card-heading h2{font-size:16px}
-        .hem-overview-stat87 small{display:none}
         .weather-line>.hem-weather-condition123{display:none}
         .outside-title{max-width:none}
         .hem-outside-details87 .out-metrics>.out-chip:nth-child(n+2),
@@ -14652,8 +14561,6 @@ if (!window.customCards.some(card=>card.type==='home-environment-manager-card'))
       .hem-room-glance87 .hem-room-metric-label107{font-size:10.5px}
       .hem-room-air-chip89{font-size:11.5px}
       .hem-room-air-chip89 small{font-size:10.5px}
-      .hem-overview-title87,.hem-overview-stat87{font-size:12px}
-      .hem-overview-stat87 b{font-size:15px}
       .hem-device-glance87{min-height:44px;padding:7px 8px}
       .hem-device-main87 strong{font-size:13px}
       .hem-device-state87,.hem-device-reading87{font-size:12px}
