@@ -58,7 +58,9 @@ def scrub_config(raw: Mapping, entities: set[str], controllers: set[str]) -> dic
     if isinstance(settings, dict):
         data["equipment_controllers"] = {
             key: value for key, value in settings.items()
-            if key not in controllers and not contains(value, entities)
+            if key not in controllers and not (
+                isinstance(value, Mapping) and contains(value.get("_native_authorization", {}), entities)
+            )
         }
     return scrub(data, entities | controllers)
 

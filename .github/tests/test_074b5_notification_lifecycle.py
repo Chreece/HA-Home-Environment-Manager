@@ -35,8 +35,11 @@ areas = stub("homeassistant.helpers.area_registry", async_get=lambda hass: N(
     async_get_area=lambda area: N(name="Living room") if area == "room" else None))
 entities = stub("homeassistant.helpers.entity_registry", async_get=lambda hass: N(
     async_get=lambda entity: N(platform="mobile_app", disabled_by=None)
-    if entity.startswith("notify.") else None))
-helpers.area_registry, helpers.entity_registry = areas, entities
+    if entity.startswith("notify.") else N(platform="mqtt", device_id="native", disabled_by=None)
+    if entity == "climate.unit" else None))
+devices = stub("homeassistant.helpers.device_registry", async_get=lambda hass: N(
+    async_get=lambda device: N(id="native") if device == "native" else None))
+helpers.area_registry, helpers.entity_registry, helpers.device_registry = areas, entities, devices
 ha.helpers = helpers
 stub(PACKAGE + ".discovery", entity_area=lambda *args: "room",
      is_window=lambda *args: True, is_window_contact=lambda *args, **kwargs: True)
@@ -111,7 +114,8 @@ def fixture(state="running"):
         const.CONF_AWAY_WINDOWS_DELIVERY: ["mobile_notification"],
     })
     manager._targets_in_room = lambda targets, area: targets
-    spec = N(identifier="device", area_id="room", source_device_id="native", name="Heater")
+    spec = N(identifier="device", area_id="room", source_device_id="native", name="Heater",
+             source_entities=("climate.unit",))
     pending = {
         "id": "a" * 32, "state": "pending", "algorithm": "performance_v1",
         "current": {"kp": 10., "ki": .1, "kd": 0.},
