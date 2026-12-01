@@ -161,6 +161,18 @@ class AirQualityRecommendation(SensorEntity):
             "close_window_count": len(close_ids),
             "language": language,
         }
+        # Unavailable HA buttons deliberately lose their attributes. Keep a
+        # bounded diagnostic on the always-readable Home recommendation sensor.
+        preparation = getattr(self._manager, "arrival_preparation", None)
+        if preparation is not None and callable(getattr(preparation, "snapshot", None)):
+            arrival = preparation.snapshot()
+            summary["arrival_preparation"] = {
+                "can_start": arrival.get("can_start"),
+                "home_status": arrival.get("home_status"),
+                "home_evidence": arrival.get("home_evidence"),
+                "blocking_reason": arrival.get("blocking_reason"),
+                "blocking_sources": arrival.get("blocking_sources", [])[:20],
+            }
         priority = (
             "open_windows", "close_windows", "recommendations",
             "outside_blockers", "diagnostics", "mold_input_warnings",

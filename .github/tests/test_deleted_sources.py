@@ -53,6 +53,13 @@ class RemovalTests(unittest.TestCase):
         self.assertEqual(result["areas"]["living"], [{"temperature": 21}])
         self.assertEqual(result["areas"]["other"], data["areas"]["other"])
 
+    def test_reused_entity_name_preserves_new_controller_identity(self):
+        raw = {"controllers": {"controllers": [
+            {"controller_id": "old", "source_entity_ids": ["climate.shared"], "series": [{}]},
+            {"controller_id": "new", "source_entity_ids": ["climate.shared"], "series": [{}]}]}}
+        result = cleanup.scrub_history(raw, set(), {"old"}, replaced={"climate.shared"})
+        self.assertEqual([r["controller_id"] for r in result["controllers"]["controllers"]], ["new"])
+
     def test_pending_record_is_not_partially_retargeted(self):
         raw = {"records": {"old": {"pending": {"entity": "climate.old", "data": {"temperature": 30}}},
                            "new": {"pending": {"entity": "climate.new", "data": {"temperature": 20}}}}}

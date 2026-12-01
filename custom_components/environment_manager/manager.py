@@ -1251,6 +1251,9 @@ class AirQualityManager:
         if pending_removal(self):
             # Normal unload drains all Store writers before cleanup touches
             # their journals. Do not edit them from a registry callback.
+            reconcile = getattr(self.faults, "reconcile_queued_notices", None)
+            if callable(reconcile):
+                reconcile()
             self.hass.config_entries.async_schedule_reload(self.entry.entry_id)
             return
         self.faults.refresh()
@@ -1319,7 +1322,7 @@ class AirQualityManager:
     @callback
     def _on_interval(self, _now: Any) -> None:
         self._recalculate()
-        reconcile = getattr(self.faults, "reconcile_queued_notices", None)
+        reconcile = getattr(getattr(self, "faults", None), "reconcile_queued_notices", None)
         if callable(reconcile):
             reconcile()
 

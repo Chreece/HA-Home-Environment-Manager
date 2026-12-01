@@ -63,9 +63,14 @@ def scrub_config(raw: Mapping, entities: set[str], controllers: set[str]) -> dic
     return scrub(data, entities | controllers)
 
 
-def scrub_history(raw: dict, entities: set[str], controllers: set[str]) -> dict:
+def scrub_history(raw: dict, entities: set[str], controllers: set[str], *,
+                  replaced: set[str] | None = None) -> dict:
     """Remove source-attributed trends, never rewrite unrelated room samples."""
     history = mutable_copy(raw)
+    # A reused entity_id may refer to a NEW physical controller. Its
+    # distinct controller identity keeps its own trend, while source-only
+    # historical aggregates cannot distinguish the two and are reset.
+    measurements = entities | (replaced or set())
     control = history.get("controllers")
     if isinstance(control, dict) and isinstance(control.get("controllers"), list):
         kept = []
@@ -93,7 +98,9 @@ def scrub_history(raw: dict, entities: set[str], controllers: set[str]) -> dict:
             rows = [{key: value for key, value in series.items() if key != "previous"},
                     *series.get("previous", [])]
             valid = [row for row in rows if isinstance(row, dict)
-                     and not contains(row.get("sources", []), entities)]
+                     and not contains(row.get("sources", []), measurements)]
+            if len(valid) == len(rows):
+                continue
             if valid:
                 metrics[metric] = {**valid[0], "previous": valid[1:], "gap": True}
             else:
@@ -102,11 +109,11 @@ def scrub_history(raw: dict, entities: set[str], controllers: set[str]) -> dict:
             history["averages"].pop(area, None)
     if isinstance(history.get("daily"), dict):
         history["daily"] = {key: value for key, value in history["daily"].items()
-                            if key.partition("|")[2] not in entities}
+                            if key.partition("|")[2] not in measurements}
     for points in history.get("areas", {}).values():
         if isinstance(points, list):
             for point in points:
-                if isinstance(point, dict) and point.get("radon_source") in entities:
+                if isinstance(point, dict) and point.get("radon_source") in measurements:
                     for key in tuple(point):
                         if key.startswith("radon"):
                             point.pop(key)
@@ -143,7 +150,10 @@ def capture_removal(manager: Any, event: Any) -> None:
     data = event.data
     if data.get("action") != "remove":
         return
-    entity, physical = data.get("entity_id"), data.get("device_id")
+    entity = data.get("entity_id")
+    # Entity removal is not removal of its parent physical device (e.g. a
+    # diagnostic endpoint can disappear while the appliance still exists).
+    physical = None if isinstance(entity, str) else data.get("device_id")
     keys = {value for value in (entity, physical) if isinstance(value, str)}
     if not keys:
         return
@@ -176,7 +186,7 @@ async def async_cleanup_deleted_sources(hass: Any, entry: Any) -> None:
         from homeassistant.helpers.storage import Store
     except ImportError:
         return
-    from .entry_cleanup import STORE_NAMES, _notice_ids
+    from .entry_cleanup import STORE_NAMES, _notice_ids, entry_store
     registry, devices = er.async_get(hass), dr.async_get(hass)
     entry_id = entry.entry_id
     pending = hass.data.get(REMOVALS, {}).get(entry_id, {})
@@ -190,9 +200,9 @@ async def async_cleanup_deleted_sources(hass: Any, entry: Any) -> None:
     old_sources = set(entities)
 
     def store(name):
-        return Store(hass, 1, f"{DOMAIN}.{name}_{entry_id}")
+        return entry_store(hass, entry_id, name)
 
-    provenance_store = store("source_registry")
+    provenance_store = Store(hass, 1, f"{DOMAIN}.source_registry_{entry_id}")
     prior = await provenance_store.async_load()
     prior = prior if isinstance(prior, dict) else {}
     for eid, identity in prior.items():
@@ -242,6 +252,14 @@ async def async_cleanup_deleted_sources(hass: Any, entry: Any) -> None:
         old_occupancy = before.get("occupancy_global", {})
         data = scrub_config(entry.data, entities | deleted_devices, retired)
         options = scrub_config(entry.options, entities | deleted_devices, retired)
+        # Reused entity names do not inherit an old per-device legacy profile.
+        for cfg in (data, options):
+            rooms = cfg.get("climate_rooms", {})
+            if isinstance(rooms, dict):
+                for room in rooms.values():
+                    if isinstance(room, dict) and isinstance(room.get("device_settings"), dict):
+                        for source in old_sources:
+                            room["device_settings"].pop(source, None)
         after = {**data, **options}
         if data != entry.data or options != entry.options:
             hass.config_entries.async_update_entry(entry, data=data, options=options)
@@ -269,7 +287,7 @@ async def async_cleanup_deleted_sources(hass: Any, entry: Any) -> None:
         history_store = store("environment_history")
         history = await history_store.async_load()
         if isinstance(history, dict):
-            changed = scrub_history(history, old_sources | entities, retired)
+            changed = scrub_history(history, entities, retired, replaced=old_sources - entities)
             if changed != history:
                 await history_store.async_save(changed)
 

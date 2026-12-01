@@ -262,6 +262,17 @@ class HomeAuthorityTests(unittest.TestCase):
                     else ("unknown", "unverified_home_trackers")
                 ))
 
+    def test_unchanged_off_household_sensor_cannot_block_arrival_after_four_hours(self):
+        hass = Hass()
+        hass.put(HOME, "off", age=360)
+        hass.put(PERSON, "work", age=3)
+        config = room_config(home_trackers=[HOME, PERSON], source_stale_minutes=240)
+        self.assertEqual(occupancy.home_presence(hass, config)[:2],
+                         ("away", "all_selected_home_trackers_away"))
+        hass.put(HOME, "unavailable", age=1)
+        self.assertEqual(occupancy.home_presence(hass, config)[:2],
+                         ("unknown", "unverified_home_trackers"))
+
     def test_change_driven_home_does_not_expire_during_sleep(self):
         # Person, tracker and binary home-presence entities may only report
         # when their states CHANGE, not again during a long quiet night.

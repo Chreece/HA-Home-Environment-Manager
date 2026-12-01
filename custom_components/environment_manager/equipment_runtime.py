@@ -713,6 +713,9 @@ class EquipmentRuntime:
             except Exception as error:
                 self._ready = False
                 raise HomeAssistantError("Controller state could not be persisted; no command sent") from error
+        monitor = getattr(getattr(self, "manager", None), "faults", None)
+        if getattr(monitor, "_queued_jobs", None):
+            monitor.reconcile_queued_notices()
 
     async def async_start(self) -> None:
         self._active = True

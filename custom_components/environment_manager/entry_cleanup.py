@@ -46,6 +46,14 @@ def store_keys(entry_id: str) -> tuple[str, ...]:
     return tuple(f"{DOMAIN}.{name}_{entry_id}" for name in STORE_NAMES)
 
 
+def entry_store(hass: Any, entry_id: str, name: str):
+    """Open only a known, exact entry-owned Store for stopped-writer cleanup."""
+    if name not in STORE_NAMES:
+        raise ValueError(f"Unknown HEM-owned Store {name}")
+    from homeassistant.helpers.storage import Store
+    return Store(hass, 1, f"{DOMAIN}.{name}_{entry_id}")
+
+
 def _notice_ids(entry_id: str, identifier: str, physical: str | None) -> set[str]:
     review = hashlib.sha256(f"{entry_id}:{identifier}".encode()).hexdigest()[:24]
     device = hashlib.sha256(f"{entry_id}:{physical or identifier}".encode()).hexdigest()[:24]
