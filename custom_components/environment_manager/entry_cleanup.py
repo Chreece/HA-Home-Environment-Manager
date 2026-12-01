@@ -28,6 +28,7 @@ STORE_NAMES = (
     "humidity_native", "humidity_power", "secondary_native", "running_fan",
     "fan_power", "native_dry_fan", "shade_cooling", "presence_absence",
     "arrival_preparation", "wake_alarm", "window_close_cooldown",
+    "source_registry", "device_faults",
 )
 
 

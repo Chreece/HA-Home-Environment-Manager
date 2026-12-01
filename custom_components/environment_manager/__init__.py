@@ -116,6 +116,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     from .entry_cleanup import prepare_entry_setup
 
     prepare_entry_setup(hass, entry)
+    from .removed_sources import async_cleanup_deleted_sources
+    await async_cleanup_deleted_sources(hass, entry)
     from .advanced_comfort import async_migrate_advanced_comfort
     async_migrate_advanced_comfort(hass, entry)
     from .room_hubs import async_sync_room_hubs, async_watch_room_hubs, home_subentry_id

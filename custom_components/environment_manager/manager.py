@@ -1231,6 +1231,8 @@ class AirQualityManager:
                   hierarchy.get("controllers", {}).values()),
             }:
                 return
+        from .removed_sources import capture_removal
+        capture_removal(self, event)
         # Native registry membership may change when a manufacturer
         # integration adds its own diagnostic/error entity after startup.
         if self._registry_refresh_handle is None:
@@ -1242,6 +1244,12 @@ class AirQualityManager:
     def _flush_registry_refresh(self) -> None:
         self._registry_refresh_handle = None
         if not self._active or self._stopping or is_stopping(self.hass):
+            return
+        from .removed_sources import pending_removal
+        if pending_removal(self):
+            # Normal unload drains all Store writers before cleanup touches
+            # their journals. Do not edit them from a registry callback.
+            self.hass.config_entries.async_schedule_reload(self.entry.entry_id)
             return
         self.faults.refresh()
         self._queue_source_refresh()
