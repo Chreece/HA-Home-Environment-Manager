@@ -262,7 +262,8 @@ class HubAIContractTests(unittest.IsolatedAsyncioTestCase):
             manager.hass.services.calls.clear()
             monitor = base["faults"].NativeDeviceFaultMonitor(manager)
             monitor.active = True
-            spec = N(identifier="device", name="Dryer", area_id="room", source_device_id="native")
+            spec = N(identifier="device", name="Dryer", area_id="room", source_device_id="native",
+                     source_entities=("climate.unit",))
             monitor._fingerprints[spec.identifier] = ("event",)
             await monitor._announce(spec, ("event",), {
                 "faults": [{"source_entity_id": "sensor.error", "code": "E07",

@@ -37,9 +37,14 @@ area_registry = stub("homeassistant.helpers.area_registry", async_get=lambda has
     async_get_area=lambda area: N(name=hass.room_name) if area == "room" else None))
 entity_registry = stub("homeassistant.helpers.entity_registry", async_get=lambda hass: N(
     async_get=lambda entity: N(platform="mobile_app", disabled_by=None)
-    if entity == "notify.phone" else None))
+    if entity == "notify.phone" else N(platform="mqtt", device_id="physical-dryer", disabled_by=None)
+    if entity == "climate.dryer" else N(platform="mqtt", device_id="native", disabled_by=None)
+    if entity == "climate.unit" else None))
+device_registry = stub("homeassistant.helpers.device_registry", async_get=lambda hass: N(
+    async_get=lambda device: N(id=device) if device in ("physical-dryer", "native") else None))
 helpers.area_registry = area_registry
 helpers.entity_registry = entity_registry
+helpers.device_registry = device_registry
 ha.helpers = helpers
 stub("homeassistant.components", __path__=[])
 stub("homeassistant.components.tts", __path__=[])
