@@ -49,7 +49,7 @@ if REAL_HA:
         EVENT_HOMEASSISTANT_STOP, EVENT_HOMEASSISTANT_FINAL_WRITE,
         EVENT_STATE_CHANGED,
     )
-    from homeassistant.helpers import entity_registry as er
+    from homeassistant.helpers import entity_registry as er, device_registry as dr
     from homeassistant.helpers import storage
     from homeassistant.helpers.event import async_track_time_interval, async_call_later
 else:
@@ -80,6 +80,7 @@ else:
     })
     install_module("homeassistant.helpers")
     er = install_module("homeassistant.helpers.entity_registry")
+    dr = install_module("homeassistant.helpers.device_registry")
     storage = install_module("homeassistant.helpers.storage")
 
     def async_track_time_interval(hass, action, interval, *, cancel_on_shutdown=False):
@@ -396,11 +397,27 @@ class LifecycleTests(unittest.IsolatedAsyncioTestCase):
         self.manager._capture = capture
         self.manager._tracked.add("sensor.native")
         ENTRY_NS["AirQualityManager"] = lambda hass, entry: self.manager
-        self.storage_patch = patch.object(storage, "Store", ProbeStore, create=True)
+        # The production startup now reads registry identities before
+        # restoring HEM's controller stores. This fixture intentionally
+        # isolates physical entities; supply both complete registry ports.
         self.registry_patch = patch.object(er, "async_get",
-            lambda hass: NS(async_get=lambda entity_id: NS(platform="native")), create=True)
-        self.storage_patch.start()
+            lambda hass: NS(entities={}, async_get=lambda entity_id: NS(platform="native")),
+            create=True)
         self.registry_patch.start()
+        if REAL_HA:
+            # Exercise the actual loaded HA 2026.10 DeviceRegistry and its
+            # collection API. Only isolate HA's unrelated orphan sweeper:
+            # this fixture has a deliberately minimal config-entry adapter.
+            with patch.object(dr, "async_setup_cleanup", lambda *args: None):
+                dr.async_setup(self.hass)
+                await dr.async_load(self.hass, load_empty=True)
+            self.device_registry_patch = None
+        else:
+            self.device_registry_patch = patch.object(dr, "async_get",
+                lambda hass: NS(devices={}, async_get=lambda device_id: None), create=True)
+            self.device_registry_patch.start()
+        self.storage_patch = patch.object(storage, "Store", ProbeStore, create=True)
+        self.storage_patch.start()
         self.extras = []
 
     async def asyncTearDown(self):
@@ -413,6 +430,8 @@ class LifecycleTests(unittest.IsolatedAsyncioTestCase):
             await self.manager.async_stop(shutdown=True)
         await self.hass.async_stop(force=True)
         self.registry_patch.stop()
+        if self.device_registry_patch is not None:
+            self.device_registry_patch.stop()
         self.storage_patch.stop()
         self.directory.cleanup()
 
@@ -604,6 +623,25 @@ class LifecycleTests(unittest.IsolatedAsyncioTestCase):
         result = (await asyncio.gather(setup_task, return_exceptions=True))[0]
         self.assertIsInstance(result, BaseException)
         self.assertEqual(self.forwarded, 0)
+
+    async def test_stop_interrupts_source_cleanup_before_controller_restore(self):
+        cleanup = importlib.import_module(PACKAGE + ".removed_sources")
+        entered = asyncio.Event()
+        async def blocked_cleanup(*args):
+            entered.set()
+            await asyncio.Future()
+        with patch.object(cleanup, "async_cleanup_deleted_sources", blocked_cleanup):
+            task = asyncio.create_task(ENTRY_NS["async_setup_entry"](self.hass, self.entry))
+            self.extras.append(task)
+            await asyncio.wait_for(entered.wait(), 1)
+            self.hass.set_state(CoreState.starting)
+            await asyncio.wait_for(self.hass.async_stop(force=True), 2)
+            result = (await asyncio.gather(task, return_exceptions=True))[0]
+        self.assertIsInstance(result, asyncio.CancelledError)
+        self.assertTrue(self.manager._stopping)
+        self.assertEqual(self.forwarded, 0)
+        self.assertEqual(self.manager.equipment.starts, 0)
+        self.assertFalse(self.manager._startup_tasks)
 
     async def test_stop_interrupts_inflight_restoration_without_forwarding_platforms(self):
         gate = asyncio.Event()

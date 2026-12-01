@@ -191,6 +191,23 @@ async def async_cleanup_deleted_sources(hass: Any, entry: Any) -> None:
     from .entry_cleanup import STORE_NAMES, _notice_ids, entry_store
     registry, devices = er.async_get(hass), dr.async_get(hass)
     entry_id = entry.entry_id
+
+    def owned_devices():
+        # HA 2026.10 exposes an iterable collection, not a mapping. Prefer
+        # its entry-scoped index rather than scanning all native devices.
+        for_entry = getattr(dr, "async_entries_for_config_entry", None)
+        if callable(for_entry):
+            main = tuple(for_entry(devices, entry_id))
+            children_for_entry = getattr(dr, "async_child_entries_for_config_entry", None)
+            return (*main, *(children_for_entry(devices, entry_id)
+                             if callable(children_for_entry) else ()))
+        collection = devices.devices
+        return tuple(collection.values() if isinstance(collection, Mapping) else collection)
+
+    def owned_by_entry(device):
+        owner = getattr(device, "config_entry_id", None)
+        return owner == entry_id if isinstance(owner, str) else (
+            set(getattr(device, "config_entries", ())) == {entry_id})
     pending = hass.data.get(REMOVALS, {}).get(entry_id, {})
     registered = {item.entity_id: item for item in registry.entities.values()}
     identities = {getattr(item, "id", None) for item in registered.values()}
@@ -236,7 +253,9 @@ async def async_cleanup_deleted_sources(hass: Any, entry: Any) -> None:
     # A registry removal can affect a former controller even if its equipment
     # journal had already been cleared. Its owned configuration URL identifies
     # the exact native physical device, not another similarly named device.
-    for device in tuple(devices.devices.values()):
+    for device in owned_devices():
+        if not owned_by_entry(device):
+            continue
         url = str(getattr(device, "configuration_url", "") or "")
         if not url.startswith("homeassistant://config/devices/device/"):
             continue
@@ -335,10 +354,10 @@ async def async_cleanup_deleted_sources(hass: Any, entry: Any) -> None:
             *managed_shade_devices(hass, entry_id, after),
         )}
         generated = set()
-        for device in tuple(devices.devices.values()):
+        for device in owned_devices():
             ids = {identifier for domain, identifier in device.identifiers
                    if domain == DOMAIN and identifier in retired and identifier not in live}
-            if not ids or entry_id not in device.config_entries:
+            if not ids or not owned_by_entry(device):
                 continue
             for item in tuple(registry.entities.values()):
                 if (item.device_id == device.id and item.platform == DOMAIN
@@ -346,7 +365,7 @@ async def async_cleanup_deleted_sources(hass: Any, entry: Any) -> None:
                     generated.add(item.entity_id)
                     registry.async_remove(item.entity_id)
             # Refuse to delete a device shared with another config entry.
-            if set(device.config_entries) == {entry_id}:
+            if owned_by_entry(device):
                 devices.async_remove_device(device.id)
         for item in tuple(registry.entities.values()):
             if (item.platform == DOMAIN and item.config_entry_id == entry_id

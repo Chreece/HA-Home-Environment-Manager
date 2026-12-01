@@ -117,20 +117,34 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     prepare_entry_setup(hass, entry)
     from .removed_sources import async_cleanup_deleted_sources
-    await async_cleanup_deleted_sources(hass, entry)
     from .advanced_comfort import async_migrate_advanced_comfort
-    async_migrate_advanced_comfort(hass, entry)
     from .room_hubs import async_sync_room_hubs, async_watch_room_hubs, home_subentry_id
-    room_subentries = async_sync_room_hubs(hass, entry)
     manager = AirQualityManager(hass, entry)
-    manager._room_subentries = room_subentries
-    manager._home_subentry = home_subentry_id(entry)
     entry.runtime_data = manager
     # Even if an experimental device controller fails during its startup,
     # attempt to stop any earlier-started controllers. Leave the original
     # installation error visible and never register partial service routes.
     try:
         manager.async_register_lifecycle()
+        if is_stopping(hass):
+            raise asyncio.CancelledError("Home Assistant is stopping")
+        # Cleanup is a Store writer too. Own it before the first blocking
+        # await so HA STOP can revoke and drain it just like other restores.
+        cleanup_task = asyncio.create_task(
+            async_cleanup_deleted_sources(hass, entry),
+            name=f"HEM deleted source cleanup {entry.entry_id}",
+        )
+        manager._startup_tasks.add(cleanup_task)
+        try:
+            await cleanup_task
+        finally:
+            if cleanup_task.done():
+                manager._startup_tasks.discard(cleanup_task)
+        if manager._stopping or is_stopping(hass):
+            raise asyncio.CancelledError("Home Assistant stopped during HEM source cleanup")
+        async_migrate_advanced_comfort(hass, entry)
+        manager._room_subentries = async_sync_room_hubs(hass, entry)
+        manager._home_subentry = home_subentry_id(entry)
         from .device_hierarchy import async_register_hierarchy
         async_register_hierarchy(hass, entry)
         await manager.async_start()
