@@ -1,0 +1,66 @@
+name: Apply one-time room overview removal
+
+on:
+  push:
+    branches: [fix/remove-global-room-overview]
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    if: github.repository == 'Chreece/HA-Home-Environment-Manager' && github.ref == 'refs/heads/fix/remove-global-room-overview'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Edit exact checked-in frontend blob
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import re
+          import subprocess
+          
+          path = Path("custom_components/environment_manager/frontend/home-environment-manager-card.js")
+          expected = "34787f868759ff3f45ff88d2869736536df6f60a"
+          assert subprocess.check_output(["git", "hash-object", str(path)], text=True).strip() == expected, "Unexpected source revision"
+          before = path.read_text(encoding="utf-8")
+          source = before
+          edits = json.loads(r'''[["cut","    _summary(summary) {\n","    _scienceHelp(topic) {"],["replace","          ${this._summary(data.summary || {},rooms)}\n",""],["replace","  const _summary87 = proto87._summary;\n",""],["cut","  proto87._summary = function(summary,rooms) {\n","  // Each condition has its own part of the face"],["cut","      .overview{display:flex;gap:22px;","      .rooms-list{display:grid;gap:12px;"],["replace","        .outside-title{font-size:15px}.overview{gap:8px;padding:12px 8px}.donut{width:89px;height:89px;padding:10px}\n        .counts{gap:0}.count{padding:5px 3px}.count strong{font-size:20px}.room{padding:13px}}","        .outside-title{font-size:15px}.room{padding:13px}}"],["cut","      /* Room totals are one horizontal row; no empty donut or tall counts. */\n","      .rooms-list{display:grid;grid-template-columns:minmax(0,1fr);"],["replace","        .hem-overview87{gap:3px;padding:6px}\n        .hem-overview-stat87 small{display:none}\n",""],["cut","      .hem-overview-title87>b,.hem-overview-stat87>small{\n","      footer{min-width:0;overflow-wrap:anywhere}"],["replace","        .hem-overview-stat87 small{display:none}\n",""],["replace","      .hem-overview-title87,.hem-overview-stat87{font-size:12px}\n      .hem-overview-stat87 b{font-size:15px}\n",""]]''')
+          for mode, start, end in edits:
+              assert source.count(start) == 1, ("missing or ambiguous anchor", start)
+              if mode == "cut":
+                  first = source.index(start)
+                  last = source.index(end, first + len(start))
+                  source = source[:first] + source[last:]
+              else:
+                  source = source.replace(start, end, 1)
+          assert not re.search(r"hem-overview87|_summary87|\b_summary\(", source)
+          def translations(value):
+              return value.split("  /* HEM_TRANSLATION_DATA_B8_START */", 1)[1].split("  /* HEM_TRANSLATION_DATA_B8_END */", 1)[0]
+          assert translations(source) == translations(before), "Translation payload changed"
+          assert "this._floorRooms140(rooms)" in source
+          assert "function roomFaceArt(" in source
+          path.write_text(source, encoding="utf-8")
+          print("Removed", len(before)-len(source), "characters of aggregate room display")
+          PY
+          git diff --check
+          node --check custom_components/environment_manager/frontend/home-environment-manager-card.js
+          python -I .github/tests/test_075_room_data_card.py --logic-only
+          python -I tools/build_frontend_locales.py --check
+          node tools/check_frontend_locales.js
+          python -I .github/scripts/audit_settings.py --check
+          git diff --stat
+      - name: Commit only the verified frontend edit to the repair branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- custom_components/environment_manager/frontend/home-environment-manager-card.js
+          git commit -m "Remove global room counts and redundant overview strip"
+          git push origin HEAD:refs/heads/fix/remove-global-room-overview

@@ -1,8 +1,8 @@
-"""Room availability uses actual control requirements and consistent UI counts.
+"""Room availability uses actual control requirements and individual status.
 
 The production card renders authoritative backend availability plus an older
 inline snapshot. Node verifies classification, exact-input diagnostics and
-read-only output; Chromium checks the real room/floor/overview surfaces and
+read-only output; Chromium checks the room/floor surfaces without a global aggregate and
 accessible disclosures at desktop and mobile widths in English, Greek and
 German. No physical service or configuration write is permitted.
 """
@@ -125,10 +125,12 @@ const rooms=c=>c._hass.states['sensor.hem'].attributes.dashboard.rooms;
 const get=(c,id)=>rooms(c).find(r=>r.area_id===id);
 const header=(c,id)=>c._room(get(c,id)).split('</summary>')[0];
 const issueIcon=(c,id)=>header(c,id).match(/data-room-issue114="missing"[^>]*><ha-icon[^>]*icon="([^"]+)"/)?.[1];
-const counts=html=>Object.fromEntries([['safe','good'],['attention','warn'],['unknown','neutral']].map(([key,tone])=>{
-  const match=html.match(new RegExp('class="hem-overview-stat87 hem-overview-'+tone+'"[^>]*>[\\s\\S]*?<b>([0-9]+)</b>'));
-  assert.ok(match,'Missing summary count '+key);return [key,Number(match[1])];
-}));
+const counts=c=>rooms(c).reduce((totals,room)=>{
+  const match=header(c,room.area_id).match(/\bhem-room-(safe|attention|unknown)\b/);
+  assert.ok(match,'Missing individual room classification '+room.area_id);
+  totals[match[1]]++;
+  return totals;
+},{safe:0,attention:0,unknown:0});
 const c=make(),before=JSON.stringify(c._hass.states);
 assert.match(header(c,'legacy'),/\bhem-room-safe\b/,
   'Valid temperature and humidity must not become No data because optional AQI or windows are absent');
@@ -136,9 +138,9 @@ for(const [id,status] of Object.entries(input.expected)){
   assert.equal(c._roomStatus075(get(c,id)),status,id);
   assert.match(header(c,id),new RegExp('\\bhem-room-'+status+'\\b'),id);
 }
-assert.deepEqual(counts(c._summary({unknown:99},rooms(c))),{safe:6,attention:1,unknown:2});
-assert.match(c._summary({unknown:99},rooms(c)),/<strong>9<\/strong>/,
-  'The overview must include the climate-only room');
+assert.deepEqual(counts(c),{safe:6,attention:1,unknown:2});
+assert.equal(rooms(c).length,9,'The individual room list includes the climate-only room');
+assert.equal(typeof c._summary,'undefined','Removed global summary must not be computed');
 assert.deepEqual(c._roomInputs071(get(c,'heating')),{temperature:true,humidity:true});
 assert.equal(issueIcon(c,'heating'),'mdi:help-circle-outline','Exact missing control input lost its required marker');
 for(const id of ['living','purifier','temp_only','rh_only','climate','legacy'])
@@ -176,7 +178,7 @@ for(const language of ['en','el','de']){
   const optional=c._roomIssueDetail114(get(c,'living'));
   assert.ok(optional.includes('Optional AQI'));
   assert.ok(!optional.includes('No window sensors')&&!optional.includes('Δεν έχουν επιλεγεί αισθητήρες παραθύρων'));
-  assert.deepEqual(counts(c._summary({unknown:99},rooms(c))),{safe:6,attention:1,unknown:2});
+  assert.deepEqual(counts(c),{safe:6,attention:1,unknown:2});
 }
 // Fresh room RH and temperature do not establish a calibrated mold target.
 // Explain the exact affected controller without inventing an indoor outage.
@@ -280,9 +282,7 @@ def browser_checks(states):
                 page.set_viewport_size({"width": width, "height": 1000})
                 report = page.evaluate("""()=>{
                   const root=card.shadowRoot;
-                  return {counts:Object.fromEntries([['safe','good'],['attention','warn'],['unknown','neutral']]
-                    .map(([key,tone])=>[key,Number(root.querySelector('.hem-overview-'+tone+' b').textContent)])),
-                    total:Number(root.querySelector('.hem-overview-title87 strong').textContent),
+                  return {aggregate:root.querySelectorAll('.hem-overview87,.hem-overview-stat87,.donut,.counts').length,
                     rows:[...root.querySelectorAll('[data-room-fold87]')].map(row=>({
                       id:row.getAttribute('data-room-fold87'),classes:row.className,
                       icon:row.querySelector(':scope>summary [data-room-issue114="missing"] ha-icon')?.getAttribute('icon'),
@@ -290,8 +290,12 @@ def browser_checks(states):
                       left:row.getBoundingClientRect().left,right:row.getBoundingClientRect().right})),
                     floors:[...root.querySelectorAll('.hem-floor-summary140')].map(n=>n.getAttribute('aria-label'))};
                 }""")
-                assert report["counts"] == {"safe": 6, "attention": 1, "unknown": 2}, report
-                assert report["total"] == 9 and len(report["rows"]) == 9, report
+                assert report["aggregate"] == 0, "Removed aggregate row must not appear"
+                assert len(report["rows"]) == 9, report
+                assert {status: sum("hem-room-" + status in row["classes"].split()
+                                    for row in report["rows"])
+                        for status in ("safe", "attention", "unknown")} == {
+                            "safe": 6, "attention": 1, "unknown": 2}, report
                 # The fixture's expected statuses are independent of the
                 # renderer; label spelling comes from its translated UI API.
                 labels = page.evaluate("()=>Object.fromEntries(['safe','attention','unknown'].map(k=>[k,card._t(k)]))")
