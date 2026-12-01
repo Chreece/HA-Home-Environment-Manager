@@ -343,7 +343,8 @@ class DeliveryTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_faults_localize_wrapper_but_preserve_original_diagnostics(self):
         manager = fixture(ha_language="it", provider_languages=["it_IT"])
-        spec = N(identifier="device", name="Device · Μονάδα", area_id="room", source_device_id="native")
+        spec = N(identifier="device", name="Device · Μονάδα", area_id="room", source_device_id="native",
+                 source_entities=("climate.unit",))
         report = {"faults": [{"source_entity_id": "sensor.native_error", "severity": "critical", "code": "E07",
                               "description": "Original blocked filter", "info": {"vendor_detail": "保持原文"}}]}
         monitor = faults.NativeDeviceFaultMonitor(manager)
