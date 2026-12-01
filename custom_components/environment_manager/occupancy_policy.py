@@ -127,17 +127,16 @@ def configured_rooms(hass: Any, entity_id: str | None, attribute: str | None,
 
 
 def _bool_presence(state: Any, minutes: float = 240, *, room_input: bool = False) -> bool | None:
-    # Change-driven room contacts keep ON/OFF until the next transition.
-    # Whole-home positives from change-driven trackers also remain positive:
-    # a person/device tracker can stay HOME all night without a new report.
-    # Negatives must still be recent before they authorize household Away.
-    # Missing, restored, invalid and unavailable values never prove presence.
+    # HA occupancy states are latched until the source reports a transition.
+    # A quiet binary sensor or person tracker is not stale simply because
+    # nobody entered or left. Actual unavailable/restored states stay unknown.
+    # Sampled room counts may still have an explicit measurement age limit.
     domain = getattr(state, "domain", None)
     positive_state = "on" if domain == "binary_sensor" else "home"
     if (not room_input and domain in ("person", "device_tracker", "binary_sensor")
             and getattr(state, "state", None) == positive_state):
         return True if _fresh(state, None) else None
-    if not _fresh(state, None if room_input and domain == "binary_sensor" else minutes):
+    if not _fresh(state, None if domain in ("binary_sensor", "person", "device_tracker") else minutes):
         return None
     if state.domain == "binary_sensor":
         if state.state == "on":
@@ -236,9 +235,10 @@ def home_presence(hass: Any, global_settings: Mapping,
                   fallback_trackers: list[str] | None = None) -> tuple[str, str, list[str]]:
     """Resolve configured whole-home sources before consulting any room.
 
-    A fresh positive direct source means Home. Otherwise all direct sources
-    must be freshly negative to establish Away; a missing/unknown one leaves
-    home presence unknown. Room activity cannot override either decision.
+    An available positive direct source means Home. Otherwise all direct
+    sources must be negative to establish Away; a missing/unknown one leaves
+    home presence unknown. Elapsed time alone never invalidates a household
+    occupancy state. Room activity cannot override either decision.
     Only installations without direct home sources use room evidence and
     its existing absence cooldown. Return the sources that decided presence,
     so room sensors cannot become home trackers at a later control check.
@@ -274,7 +274,7 @@ def home_presence(hass: Any, global_settings: Mapping,
                 or global_settings.get("room_occupancy_sensors")):
             allowed = list(nearby)
     if allowed:
-        tracker_values = [_bool_presence(hass.states.get(e), fresh_limit)
+        tracker_values = [_bool_presence(hass.states.get(e), None)
                           for e in allowed]
         if any(value is True for value in tracker_values):
             return "home", "any_home_policy", allowed
@@ -296,7 +296,7 @@ def home_presence(hass: Any, global_settings: Mapping,
         *([room_entity] if isinstance(room_entity, str) and room_entity else []),
         *allowed_rooms,
     ]))
-    room_values = [_bool_presence(hass.states.get(e), fresh_limit,
+    room_values = [_bool_presence(hass.states.get(e), None,
                                   room_input=True) for e in allowed_rooms]
     resumed_since = global_settings.get("_verified_absence_since")
 

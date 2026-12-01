@@ -101,13 +101,17 @@ class ArrivalPreparationButton(SettingsMetadata, ButtonEntity):
     @property
     def extra_state_attributes(self):
         preparation = self._manager.arrival_preparation
+        snapshot = preparation.snapshot()
         return {**super().extra_state_attributes,
                 "arrival_preparation_role": self._role,
                 "entry_id": self._manager.entry.entry_id,
                 "active": preparation.armed,
                 "expires_at": preparation.expires_at if preparation.armed else None,
                 "timeout_minutes": preparation.timeout_minutes,
-                "home_status": preparation.home_status()}
+                "home_status": snapshot.get("home_status"),
+                "home_evidence": snapshot.get("home_evidence"),
+                "blocking_reason": snapshot.get("blocking_reason"),
+                "blocking_sources": snapshot.get("blocking_sources", [])}
 
     async def async_press(self):
         preparation = self._manager.arrival_preparation

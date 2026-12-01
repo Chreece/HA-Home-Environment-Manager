@@ -117,7 +117,7 @@ class OvernightPresenceTests(unittest.TestCase):
             self.hass, AREA, self.conf, {AREA}, home_status="away",
             room_status="unoccupied", local_sleeping=True, inherit_household=True)[0])
 
-    def test_sampled_counts_and_direct_home_trackers_keep_age_limits(self):
+    def test_room_counts_keep_age_limits_but_home_trackers_do_not(self):
         num = "sensor.people_in_bathroom"
         self.conf.pop("occupied_rooms_entity")
         self.conf["room_occupancy_sensors"] = [num]
@@ -130,7 +130,7 @@ class OvernightPresenceTests(unittest.TestCase):
         self.assertEqual(self.room(OTHER, {"occupancy_stale_minutes":20,
                                            "occupancy_freshness_mode":"custom"}), "occupied")
         self.hass.put(HOME, "not_home", age=400)
-        self.assertEqual(policy.home_presence(self.hass, {"home_trackers":[HOME]})[0], "unknown")
+        self.assertEqual(policy.home_presence(self.hass, {"home_trackers":[HOME]})[0], "away")
 
     def test_household_and_inferred_room_sleep_keep_per_room_count_age_limit(self):
         num = "sensor.people_in_bathroom"

@@ -28,6 +28,7 @@ STORE_NAMES = (
     "humidity_native", "humidity_power", "secondary_native", "running_fan",
     "fan_power", "native_dry_fan", "shade_cooling", "presence_absence",
     "arrival_preparation", "wake_alarm", "window_close_cooldown",
+    "source_registry", "device_faults",
 )
 
 
@@ -43,6 +44,14 @@ class EntryCleanup:
 
 def store_keys(entry_id: str) -> tuple[str, ...]:
     return tuple(f"{DOMAIN}.{name}_{entry_id}" for name in STORE_NAMES)
+
+
+def entry_store(hass: Any, entry_id: str, name: str):
+    """Open only a known, exact entry-owned Store for stopped-writer cleanup."""
+    if name not in STORE_NAMES:
+        raise ValueError(f"Unknown HEM-owned Store {name}")
+    from homeassistant.helpers.storage import Store
+    return Store(hass, 1, f"{DOMAIN}.{name}_{entry_id}")
 
 
 def _notice_ids(entry_id: str, identifier: str, physical: str | None) -> set[str]:

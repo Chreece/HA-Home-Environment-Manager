@@ -82,7 +82,7 @@ class AwayProfileTests(unittest.TestCase):
             target = model.targets(self.manager, self.spec, self.cap, config, facts)["heat"]
         return facts, model.profile_name(config, facts), target, model.automatic_profile_reason(config, facts)
 
-    def test_restored_missing_unavailable_and_old_home_sources_cannot_authorize_home_heat(self):
+    def test_restored_missing_unavailable_home_sources_cannot_authorize_home_heat(self):
         for entity, away_state in (
             (PERSON, "not_home"),
             ("device_tracker.phone", "work"),
@@ -90,7 +90,7 @@ class AwayProfileTests(unittest.TestCase):
             ("sensor.people_at_home", "0"),
         ):
             self.shared["home_trackers"] = [entity]
-            for condition in ("restored", "missing", "unavailable", "unknown", "old"):
+            for condition in ("restored", "missing", "unavailable", "unknown"):
                 with self.subTest(entity=entity, condition=condition):
                     self.hass.put(entity, away_state)
                     facts, profile, target, hold = self.evaluate()
@@ -103,7 +103,7 @@ class AwayProfileTests(unittest.TestCase):
                         self.hass.put(
                             entity, condition if condition in ("unavailable", "unknown") else away_state,
                             attributes={"restored": True} if condition == "restored" else {},
-                            age=400 if condition == "old" else 1,
+                            age=1,
                         )
                     facts, profile, target, hold = self.evaluate()
                     self.assertEqual(facts["away"], "unknown")
@@ -154,15 +154,18 @@ class AwayProfileTests(unittest.TestCase):
         self.assertEqual((facts["away"], profile, target, hold), ("away", "away", 10.0, None))
         self.assertEqual(facts["tracker_entities"], [replacement])
 
-    def test_current_freshness_setting_wins_over_cached_configuration(self):
-        self.hass.put(PERSON, "not_home", age=20)
-        self.manager.settings["occupancy_global"] = {"home_trackers": [PERSON], "source_stale_minutes": 10}
-        self.assertEqual(self.evaluate()[0]["away"], "away", "Automatic uses the type-based 240-minute limit")
-        self.manager.settings["occupancy_global"]["source_freshness_mode"] = "custom"
-        facts, _, _, hold = self.evaluate()
-        self.assertEqual((facts["away"], hold), ("unknown", "house_occupancy_unknown"))
-        self.manager.settings["occupancy_global"]["source_stale_minutes"] = 60
-        self.assertEqual(self.evaluate()[1:], ("away", 10.0, None))
+    def test_unchanged_home_presence_does_not_expire_under_either_setting(self):
+        for entity, state in ((PERSON, "not_home"), ("device_tracker.phone", "work"),
+                              ("binary_sensor.somebody_home", "off"), ("sensor.people_at_home", "0")):
+            with self.subTest(entity=entity):
+                self.hass.put(entity, state, age=720)
+                self.manager.settings["occupancy_global"] = {
+                    "home_trackers": [entity], "source_stale_minutes": 10}
+                for mode in ("auto", "custom"):
+                    self.manager.settings["occupancy_global"]["source_freshness_mode"] = mode
+                    self.assertEqual(self.evaluate()[1:], ("away", 10.0, None))
+                self.hass.put(entity, "unavailable")
+                self.assertEqual(self.evaluate()[3], "house_occupancy_unknown")
 
     def test_intentionally_empty_current_configuration_discards_cached_sources(self):
         self.manager.settings["occupancy_global"] = {}

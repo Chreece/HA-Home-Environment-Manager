@@ -132,7 +132,9 @@ jobs:
           python -I .github/tests/test_075_control_trend_capture.py
           python -I .github/tests/test_075_trend_targets.py --logic-only
       - name: Permanent entry removal, isolated storage and pending-write cleanup
-        run: python -I .github/tests/test_074_entry_removal.py
+        run: |
+          python -I .github/tests/test_074_entry_removal.py
+          python -I .github/tests/test_deleted_sources.py
       - name: Required room feedback, consistent availability and valid weather warning icons
         run: |
           set -euo pipefail

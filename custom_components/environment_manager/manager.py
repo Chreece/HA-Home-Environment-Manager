@@ -973,6 +973,8 @@ class AirQualityManager:
             ("environment history", self._async_restore_environment),
             ("presence", self.presence_continuity.async_start),
             ("arrival preparation", self.arrival_preparation.async_start),
+            *((( "fault notices", self.faults.async_restore),)
+              if callable(getattr(self.faults, "async_restore", None)) else ()),
             ("wake alarm", lambda: async_start_wake(
                 self.hass, self.entry.entry_id,
                 self.settings.get(CONF_OCCUPANCY_GLOBAL, {}))),
@@ -1231,6 +1233,8 @@ class AirQualityManager:
                   hierarchy.get("controllers", {}).values()),
             }:
                 return
+        from .removed_sources import capture_removal
+        capture_removal(self, event)
         # Native registry membership may change when a manufacturer
         # integration adds its own diagnostic/error entity after startup.
         if self._registry_refresh_handle is None:
@@ -1242,6 +1246,15 @@ class AirQualityManager:
     def _flush_registry_refresh(self) -> None:
         self._registry_refresh_handle = None
         if not self._active or self._stopping or is_stopping(self.hass):
+            return
+        from .removed_sources import pending_removal
+        if pending_removal(self):
+            # Normal unload drains all Store writers before cleanup touches
+            # their journals. Do not edit them from a registry callback.
+            reconcile = getattr(self.faults, "reconcile_queued_notices", None)
+            if callable(reconcile):
+                reconcile()
+            self.hass.config_entries.async_schedule_reload(self.entry.entry_id)
             return
         self.faults.refresh()
         self._queue_source_refresh()
@@ -1309,6 +1322,9 @@ class AirQualityManager:
     @callback
     def _on_interval(self, _now: Any) -> None:
         self._recalculate()
+        reconcile = getattr(getattr(self, "faults", None), "reconcile_queued_notices", None)
+        if callable(reconcile):
+            reconcile()
 
     @callback
     def _on_fast_climate_interval(self, _now: Any) -> None:

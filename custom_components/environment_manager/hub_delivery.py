@@ -116,7 +116,7 @@ def make_hub_payload(
     return data
 
 
-async def async_submit_hub(hass: Any, payload: dict[str, Any]) -> bool:
+async def async_submit_hub(hass: Any, payload: dict[str, Any], *, on_accepted=None) -> bool:
     """Report whether Hub actually queued the submitted message.
 
     Hub's accepted=True is authoritative; do not inspect its routes or AI
@@ -142,6 +142,8 @@ async def async_submit_hub(hass: Any, payload: dict[str, Any]) -> bool:
     if not isinstance(reply, dict) or reply.get("accepted") is not True:
         _LOGGER.warning("Announcement Hub did not acknowledge queue acceptance; native fallback suppressed while Hub is running")
         return False
+    if callable(on_accepted) and isinstance(reply.get("job_id"), str):
+        await on_accepted(reply["job_id"])
     # Hub is the delivery authority. Its acknowledgement means the job has
     # been queued, regardless of output details (which Hub may resolve later).
     # Never retry locally after accepted=True: that would duplicate alerts.

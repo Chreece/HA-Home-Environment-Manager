@@ -84,8 +84,8 @@ class ArrivalPreparation:
             return DEFAULT_TIMEOUT
         return int(raw)
 
-    def home_status(self) -> str:
-        """Use the same current shared sources and legacy trackers as planning."""
+    def home_details(self) -> tuple[str, str, list[str]]:
+        """Use exactly the same current shared sources as planning and explain the result."""
         from .occupancy_policy import home_presence, shared_home_settings
         settings = self.manager.settings
         shared = shared_home_settings(
@@ -94,7 +94,10 @@ class ArrivalPreparation:
         continuity = getattr(self.manager, "presence_continuity", None)
         if continuity is not None:
             shared = continuity.context(shared)
-        return home_presence(self.hass, shared)[0]
+        return home_presence(self.hass, shared)
+
+    def home_status(self) -> str:
+        return self.home_details()[0]
 
     @property
     def armed(self) -> bool:
@@ -130,7 +133,13 @@ class ArrivalPreparation:
         return result
 
     def snapshot(self) -> dict:
-        home = self.home_status()
+        home, evidence, sources = self.home_details()
+        from .occupancy_policy import _bool_presence
+        blockers = ([entity for entity in sources
+                     if _bool_presence(self.hass.states.get(entity), None) is None]
+                    if evidence == "unverified_home_trackers" else
+                    list(sources) if home != "away" else [])
+        ready = self._started and self._store is not None
         return {
             "entry_id": self.entry_id,
             "active": self.armed and home != "home",
@@ -140,6 +149,11 @@ class ArrivalPreparation:
             if self.armed and home != "home" else 0,
             "timeout_minutes": self.timeout_minutes,
             "home_status": home,
+            "home_evidence": evidence,
+            "home_sources": list(sources),
+            "blocking_reason": ("arrival_preparation_not_ready" if not ready
+                                else evidence if home != "away" else None),
+            "blocking_sources": blockers if ready else [],
             "entity_ids": self.entity_ids(),
         }
 

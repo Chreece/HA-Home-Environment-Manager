@@ -481,6 +481,52 @@ async def run():
     assert not monitor.active
     assert "device_faults.py" not in (ROOT/"sensor.py").read_text()
     assert "AnnounceDeviceErrorsSensor" not in (ROOT/"sensor.py").read_text()
+    # The next manager must load the same fault episode from Store before
+    # monitoring. A continuous outage may not become new after a restart.
+    class NoticeStore:
+        data = None
+        def __init__(self, hass, version, key):
+            self.key = key
+        async def async_load(self):
+            return deepcopy(type(self).data)
+        async def async_save(self, value):
+            type(self).data = deepcopy(value)
+        def async_delay_save(self, snapshot, delay):
+            type(self).data = deepcopy(snapshot())
+
+    storage = ModuleType("homeassistant.helpers.storage")
+    storage.Store = NoticeStore
+    sys.modules[storage.__name__] = storage
+    manager.entry.options["use_announcement_hub"] = False
+    hub.is_on = False
+    states["climate.a"] = state("unavailable")
+    first = F.NativeDeviceFaultMonitor(manager)
+    manager.faults = first
+    await first.async_restore()
+    prior = len(manager.hass.services.calls)
+    first.start()
+    await asyncio.sleep(.080)
+    assert len(manager.hass.services.calls) == prior + 1
+    await first.async_stop()
+    second = F.NativeDeviceFaultMonitor(manager)
+    manager.faults = second
+    await second.async_restore()
+    second.start()
+    await asyncio.sleep(.080)
+    assert len(manager.hass.services.calls) == prior + 1, "Restart cannot repeat the same outage"
+    states["climate.a"] = state("off", error_code=0)
+    second.state_changed("climate.a")
+    states["climate.a"] = state("unavailable")
+    second.state_changed("climate.a")
+    await asyncio.sleep(.080)
+    assert len(manager.hass.services.calls) == prior + 2, "Verified recovery re-arms a new outage"
+
+    # A permanently deleted registry entity is not an unavailable appliance.
+    registry.entities.pop("climate.a")
+    second.refresh()
+    assert "physical_a" not in second._offline_notified
+    assert "physical_a" not in second._offline_tasks
+    await second.async_stop()
     print("BETA86_NATIVE_HA_FAULT_MONITOR_NO_DUPLICATE_SENSOR_DEFAULT_ON=PASS")
 
 asyncio.run(run())
