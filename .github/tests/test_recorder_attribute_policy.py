@@ -58,5 +58,53 @@ class TestRecorderAttributePolicy(unittest.TestCase):
         }))
 
 
+def verify_ha_registration():
+    """Exercise the actual HA base classes and Entity subclass contract."""
+    from homeassistant.components.climate import ClimateEntity
+    from homeassistant.components.number import NumberEntity
+    from homeassistant.components.select import SelectEntity
+    from homeassistant.components.sensor import SensorDeviceClass, SensorEntity
+    from homeassistant.components.switch import SwitchEntity
+    from homeassistant.core import callback
+
+    # Execute the production class definitions against HA itself, without
+    # constructing controllers or importing unrelated hardware providers.
+    namespace = {
+        "__name__": __name__,
+        "callback": callback,
+        "SensorEntity": SensorEntity,
+        "SensorDeviceClass": SensorDeviceClass,
+    }
+
+    def load_class(file_name, class_name):
+        node = source_class(file_name, class_name)
+        module = ast.Module(body=[
+            ast.ImportFrom(module="__future__",
+                           names=[ast.alias(name="annotations")], level=0),
+            node,
+        ], type_ignores=[])
+        exec(compile(ast.fix_missing_locations(module),
+                     str(ROOT / file_name), "exec"), namespace)
+        return namespace[class_name]
+
+    mixin = load_class("equipment_entity.py", "EquipmentEntity")
+    recommendation = load_class("sensor.py", "AirQualityRecommendation")
+    expected = frozenset({
+        "controller_status", "configuration_help", "configuration_help_locales",
+    })
+    for base in (ClimateEntity, NumberEntity, SelectEntity, SensorEntity, SwitchEntity):
+        entity = type("RecorderPolicyFixture", (mixin, base), {})
+        assert entity._Entity__combined_unrecorded_attributes == (
+            base._entity_component_unrecorded_attributes | expected
+        ), base
+    assert "dashboard_revision" in recommendation._Entity__combined_unrecorded_attributes
+    assert "recommendations" not in recommendation._Entity__combined_unrecorded_attributes
+    print("PASS: real Home Assistant entity Recorder policy inheritance")
+
+
 if __name__ == "__main__":
+    import sys
+    if "--with-ha" in sys.argv:
+        sys.argv.remove("--with-ha")
+        verify_ha_registration()
     unittest.main()
