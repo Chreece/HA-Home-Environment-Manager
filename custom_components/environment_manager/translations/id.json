@@ -238,7 +238,9 @@
           "general_proximity_trackers": "Penghuni yang dilacak",
           "general_occupied_radius_m": "Radius kehadiran (m, 0 = nonaktif)",
           "general_arrival_radius_m": "Radius persiapan (m, 0 = nonaktif)",
-          "show_room_smileys": "Tampilkan emoji ruangan"
+          "show_room_smileys": "Tampilkan emoji ruangan",
+          "general_away_when_on": "Paksa mode Pergi jika ada entitas berstatus ON",
+          "general_away_when_off": "Paksa mode Pergi jika ada entitas berstatus OFF"
         },
         "data_description": {
           "weather_entities": "Pilih: Cuaca dan peringatan · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -2297,7 +2299,9 @@
           "general_proximity_trackers": "Penghuni yang dilacak",
           "general_occupied_radius_m": "Radius kehadiran (m, 0 = nonaktif)",
           "general_arrival_radius_m": "Radius persiapan (m, 0 = nonaktif)",
-          "show_room_smileys": "Tampilkan emoji ruangan"
+          "show_room_smileys": "Tampilkan emoji ruangan",
+          "general_away_when_on": "Paksa mode Pergi jika ada entitas berstatus ON",
+          "general_away_when_off": "Paksa mode Pergi jika ada entitas berstatus OFF"
         },
         "data_description": {
           "weather_entities": "Pilih: Cuaca dan peringatan · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",

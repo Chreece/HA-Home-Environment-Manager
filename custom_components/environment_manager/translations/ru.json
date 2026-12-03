@@ -238,7 +238,9 @@
           "general_proximity_trackers": "Отслеживаемые жильцы",
           "general_occupied_radius_m": "Радиус присутствия (м, 0 = выкл.)",
           "general_arrival_radius_m": "Радиус подготовки (м, 0 = выкл.)",
-          "show_room_smileys": "Показывать смайлики комнат"
+          "show_room_smileys": "Показывать смайлики комнат",
+          "general_away_when_on": "Принудительный режим «Вне дома», если любая сущность в состоянии ON",
+          "general_away_when_off": "Принудительный режим «Вне дома», если любая сущность в состоянии OFF"
         },
         "data_description": {
           "weather_entities": "Выберите: Погода и предупреждения · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -2297,7 +2299,9 @@
           "general_proximity_trackers": "Отслеживаемые жильцы",
           "general_occupied_radius_m": "Радиус присутствия (м, 0 = выкл.)",
           "general_arrival_radius_m": "Радиус подготовки (м, 0 = выкл.)",
-          "show_room_smileys": "Показывать смайлики комнат"
+          "show_room_smileys": "Показывать смайлики комнат",
+          "general_away_when_on": "Принудительный режим «Вне дома», если любая сущность в состоянии ON",
+          "general_away_when_off": "Принудительный режим «Вне дома», если любая сущность в состоянии OFF"
         },
         "data_description": {
           "weather_entities": "Выберите: Погода и предупреждения · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",

@@ -92,7 +92,8 @@ def confirmed_home_state(hass: Any, settings: Mapping[str, Any]) -> str:
     alert_policy = {**global_cfg, "away_cooldown_minutes": 0}
     # This notification concerns a physical departure, even if HEM keeps Home targets nearby.
     alert_policy.pop("proximity_trackers", None)
-    state, _, _ = home_presence(hass, alert_policy, fallback_trackers=fallbacks)
+    state, _, _ = home_presence(
+        hass, alert_policy, fallback_trackers=fallbacks, apply_away_override=False)
     return state if state in ("home", "away") else "unknown"
 
 

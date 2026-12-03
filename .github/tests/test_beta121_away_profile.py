@@ -82,6 +82,20 @@ class AwayProfileTests(unittest.TestCase):
             target = model.targets(self.manager, self.spec, self.cap, config, facts)["heat"]
         return facts, model.profile_name(config, facts), target, model.automatic_profile_reason(config, facts)
 
+    def test_away_override_uses_away_targets_across_manual_and_pid_presets(self):
+        override = "input_boolean.trip"
+        self.shared["away_when_off"] = [override]
+        self.hass.put(PERSON, "home")
+        for control in ("automatic", "pid", "manual"):
+            self.manager.settings[model.SETTINGS]["heater"].update(
+                control_mode=control, preset="comfort")
+            self.hass.put(override, "off")
+            facts, profile, target, _ = self.evaluate()
+            self.assertEqual((facts["away"], profile, target), ("away", "away", 10.0))
+            self.hass.put(override, "on")
+            facts, profile, target, _ = self.evaluate()
+            self.assertEqual((facts["away"], profile, target), ("home", "comfort", 22.0))
+
     def test_restored_missing_unavailable_home_sources_cannot_authorize_home_heat(self):
         for entity, away_state in (
             (PERSON, "not_home"),

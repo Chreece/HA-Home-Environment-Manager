@@ -238,7 +238,9 @@
           "general_proximity_trackers": "Boende att spåra",
           "general_occupied_radius_m": "Radie för närvaro (m, 0 = av)",
           "general_arrival_radius_m": "Radie för förberedelse (m, 0 = av)",
-          "show_room_smileys": "Visa smileys för rum"
+          "show_room_smileys": "Visa smileys för rum",
+          "general_away_when_on": "Tvinga läget Borta om någon entitet har tillståndet ON",
+          "general_away_when_off": "Tvinga läget Borta om någon entitet har tillståndet OFF"
         },
         "data_description": {
           "weather_entities": "Välj: Väder och varningar · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -2297,7 +2299,9 @@
           "general_proximity_trackers": "Boende att spåra",
           "general_occupied_radius_m": "Radie för närvaro (m, 0 = av)",
           "general_arrival_radius_m": "Radie för förberedelse (m, 0 = av)",
-          "show_room_smileys": "Visa smileys för rum"
+          "show_room_smileys": "Visa smileys för rum",
+          "general_away_when_on": "Tvinga läget Borta om någon entitet har tillståndet ON",
+          "general_away_when_off": "Tvinga läget Borta om någon entitet har tillståndet OFF"
         },
         "data_description": {
           "weather_entities": "Välj: Väder och varningar · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",

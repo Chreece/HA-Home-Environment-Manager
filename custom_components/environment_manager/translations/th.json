@@ -238,7 +238,9 @@
           "general_proximity_trackers": "ผู้อยู่อาศัยที่ต้องการติดตาม",
           "general_occupied_radius_m": "รัศมีที่ถือว่ามีคนอยู่ (ม., 0 = ปิด)",
           "general_arrival_radius_m": "รัศมีเตรียมบ้าน (ม., 0 = ปิด)",
-          "show_room_smileys": "แสดงอีโมจิประจำห้อง"
+          "show_room_smileys": "แสดงอีโมจิประจำห้อง",
+          "general_away_when_on": "บังคับใช้โหมดไม่อยู่บ้านเมื่อเอนทิตีใดอยู่ในสถานะ ON",
+          "general_away_when_off": "บังคับใช้โหมดไม่อยู่บ้านเมื่อเอนทิตีใดอยู่ในสถานะ OFF"
         },
         "data_description": {
           "weather_entities": "เลือก: สภาพอากาศและคำเตือน · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -2297,7 +2299,9 @@
           "general_proximity_trackers": "ผู้อยู่อาศัยที่ต้องการติดตาม",
           "general_occupied_radius_m": "รัศมีที่ถือว่ามีคนอยู่ (ม., 0 = ปิด)",
           "general_arrival_radius_m": "รัศมีเตรียมบ้าน (ม., 0 = ปิด)",
-          "show_room_smileys": "แสดงอีโมจิประจำห้อง"
+          "show_room_smileys": "แสดงอีโมจิประจำห้อง",
+          "general_away_when_on": "บังคับใช้โหมดไม่อยู่บ้านเมื่อเอนทิตีใดอยู่ในสถานะ ON",
+          "general_away_when_off": "บังคับใช้โหมดไม่อยู่บ้านเมื่อเอนทิตีใดอยู่ในสถานะ OFF"
         },
         "data_description": {
           "weather_entities": "เลือก: สภาพอากาศและคำเตือน · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",

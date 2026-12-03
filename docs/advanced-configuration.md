@@ -537,6 +537,16 @@ Presence permission does not create demand or override sleep, window or other
 control rules. The stored choices and existing selections remain unchanged;
 the labels now state their meaning directly.
 
+In **Home settings**, select entities under **Force Away when any selected
+entity is ON** or **Force Away when any selected entity is OFF**. One exact
+match in either list applies the Away profile to the whole home, even when
+presence sensors show someone at home. If the last match clears, HEM uses
+normal presence again. Missing, unknown, unavailable and restored states do
+not match either rule. Arrival and room preparation cannot override this rule.
+Physical departure notifications and equipment protections are unchanged.
+Use independent inputs (for example an `input_boolean`), not an output
+whose state HEM itself changes as a result of Away.
+
 The optional **Prepare for arrival** action temporarily allows eligible automatic
 controllers restricted to occupied rooms to prepare those rooms while everyone
 is still away, using their existing permission for native ON/OFF control. It

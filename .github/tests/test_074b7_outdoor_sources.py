@@ -61,8 +61,8 @@ class States:
     def get(self, entity_id):
         return self.rows.get(entity_id)
 
-    def async_all(self, domain):
-        return [row for key, row in self.rows.items() if key.startswith(domain + ".")]
+    def async_all(self, domain=None):
+        return [row for key, row in self.rows.items() if domain is None or key.startswith(domain + ".")]
 
 
 class Selectors:

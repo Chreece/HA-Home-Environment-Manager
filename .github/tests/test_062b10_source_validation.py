@@ -45,7 +45,7 @@ UI._room_source_options = lambda self,h: []
 
 class States:
     def __init__(self, selected): self.values={s.entity_id:s for s in selected}
-    def async_all(self, domain):return [s for s in self.values.values() if s.entity_id.startswith(domain + '.')]
+    def async_all(self, domain=None):return [s for s in self.values.values() if domain is None or s.entity_id.startswith(domain + '.')]
     def get(self, entity):return self.values.get(entity)
 
 def state(entity,value,device_class=None):

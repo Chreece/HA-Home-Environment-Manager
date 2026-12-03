@@ -238,7 +238,9 @@
           "general_proximity_trackers": "דיירים למעקב",
           "general_occupied_radius_m": "רדיוס נוכחות (מ׳, 0 = כבוי)",
           "general_arrival_radius_m": "רדיוס הכנה (מ׳, 0 = כבוי)",
-          "show_room_smileys": "הצגת סמיילים לחדרים"
+          "show_room_smileys": "הצגת סמיילים לחדרים",
+          "general_away_when_on": "כפיית מצב לא בבית אם אחת הישויות במצב ON",
+          "general_away_when_off": "כפיית מצב לא בבית אם אחת הישויות במצב OFF"
         },
         "data_description": {
           "weather_entities": "בחרו: מזג אוויר ואזהרות · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -2297,7 +2299,9 @@
           "general_proximity_trackers": "דיירים למעקב",
           "general_occupied_radius_m": "רדיוס נוכחות (מ׳, 0 = כבוי)",
           "general_arrival_radius_m": "רדיוס הכנה (מ׳, 0 = כבוי)",
-          "show_room_smileys": "הצגת סמיילים לחדרים"
+          "show_room_smileys": "הצגת סמיילים לחדרים",
+          "general_away_when_on": "כפיית מצב לא בבית אם אחת הישויות במצב ON",
+          "general_away_when_off": "כפיית מצב לא בבית אם אחת הישויות במצב OFF"
         },
         "data_description": {
           "weather_entities": "בחרו: מזג אוויר ואזהרות · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",

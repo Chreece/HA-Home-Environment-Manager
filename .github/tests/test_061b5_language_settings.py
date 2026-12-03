@@ -121,15 +121,15 @@ production("select.py", {"TTSLanguageSelect"}, ns)
 
 class States:
     def __init__(self):
-        self.items = {"tts.greek": N(attributes={"supported_languages": ["el"],
+        self.items = {"tts.greek": N(entity_id="tts.greek", state="2026-01-01", attributes={"supported_languages": ["el"],
                                                "default_language": "el"})}
 
     def get(self, entity):
         return self.items.get(entity)
 
-    def async_all(self, domain):
+    def async_all(self, domain=None):
         return [state for entity, state in self.items.items()
-                if entity.startswith(domain + ".")]
+                if domain is None or entity.startswith(domain + ".")]
 
 
 class GeneralFlow:

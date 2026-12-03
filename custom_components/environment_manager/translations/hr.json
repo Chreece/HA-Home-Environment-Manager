@@ -238,7 +238,9 @@
           "general_proximity_trackers": "Stanari za praćenje",
           "general_occupied_radius_m": "Polumjer prisutnosti (m, 0 = isključeno)",
           "general_arrival_radius_m": "Polumjer pripreme (m, 0 = isključeno)",
-          "show_room_smileys": "Prikaži smajliće za prostorije"
+          "show_room_smileys": "Prikaži smajliće za prostorije",
+          "general_away_when_on": "Prisilno uključi način Odsutan ako je bilo koji entitet u stanju ON",
+          "general_away_when_off": "Prisilno uključi način Odsutan ako je bilo koji entitet u stanju OFF"
         },
         "data_description": {
           "weather_entities": "Odaberite: Vrijeme i upozorenja · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -2297,7 +2299,9 @@
           "general_proximity_trackers": "Stanari za praćenje",
           "general_occupied_radius_m": "Polumjer prisutnosti (m, 0 = isključeno)",
           "general_arrival_radius_m": "Polumjer pripreme (m, 0 = isključeno)",
-          "show_room_smileys": "Prikaži smajliće za prostorije"
+          "show_room_smileys": "Prikaži smajliće za prostorije",
+          "general_away_when_on": "Prisilno uključi način Odsutan ako je bilo koji entitet u stanju ON",
+          "general_away_when_off": "Prisilno uključi način Odsutan ako je bilo koji entitet u stanju OFF"
         },
         "data_description": {
           "weather_entities": "Odaberite: Vrijeme i upozorenja · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",

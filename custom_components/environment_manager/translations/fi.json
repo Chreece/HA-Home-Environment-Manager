@@ -238,7 +238,9 @@
           "general_proximity_trackers": "Seurattavat asukkaat",
           "general_occupied_radius_m": "Läsnäolosäde (m, 0 = pois)",
           "general_arrival_radius_m": "Valmistelusäde (m, 0 = pois)",
-          "show_room_smileys": "Näytä huoneiden hymiöt"
+          "show_room_smileys": "Näytä huoneiden hymiöt",
+          "general_away_when_on": "Pakota Poissa-tila, jos jokin entiteetti on tilassa ON",
+          "general_away_when_off": "Pakota Poissa-tila, jos jokin entiteetti on tilassa OFF"
         },
         "data_description": {
           "weather_entities": "Valitse: Sää ja varoitukset · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -2297,7 +2299,9 @@
           "general_proximity_trackers": "Seurattavat asukkaat",
           "general_occupied_radius_m": "Läsnäolosäde (m, 0 = pois)",
           "general_arrival_radius_m": "Valmistelusäde (m, 0 = pois)",
-          "show_room_smileys": "Näytä huoneiden hymiöt"
+          "show_room_smileys": "Näytä huoneiden hymiöt",
+          "general_away_when_on": "Pakota Poissa-tila, jos jokin entiteetti on tilassa ON",
+          "general_away_when_off": "Pakota Poissa-tila, jos jokin entiteetti on tilassa OFF"
         },
         "data_description": {
           "weather_entities": "Valitse: Sää ja varoitukset · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",

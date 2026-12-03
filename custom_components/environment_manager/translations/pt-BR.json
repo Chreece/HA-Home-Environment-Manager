@@ -238,7 +238,9 @@
           "general_proximity_trackers": "Moradores a localizar",
           "general_occupied_radius_m": "Raio de presença (m, 0 = desativado)",
           "general_arrival_radius_m": "Raio de preparação (m, 0 = desativado)",
-          "show_room_smileys": "Mostrar emojis dos cômodos"
+          "show_room_smileys": "Mostrar emojis dos cômodos",
+          "general_away_when_on": "Forçar o modo Ausente se alguma entidade estiver em ON",
+          "general_away_when_off": "Forçar o modo Ausente se alguma entidade estiver em OFF"
         },
         "data_description": {
           "weather_entities": "Selecione: Clima e alertas · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -2297,7 +2299,9 @@
           "general_proximity_trackers": "Moradores a localizar",
           "general_occupied_radius_m": "Raio de presença (m, 0 = desativado)",
           "general_arrival_radius_m": "Raio de preparação (m, 0 = desativado)",
-          "show_room_smileys": "Mostrar emojis dos cômodos"
+          "show_room_smileys": "Mostrar emojis dos cômodos",
+          "general_away_when_on": "Forçar o modo Ausente se alguma entidade estiver em ON",
+          "general_away_when_off": "Forçar o modo Ausente se alguma entidade estiver em OFF"
         },
         "data_description": {
           "weather_entities": "Selecione: Clima e alertas · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",

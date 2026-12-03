@@ -339,7 +339,10 @@ class AirQualityManager:
         }
         from .device_activation import planning_rooms
         room_climate_configs=planning_rooms(self)
-        from .occupancy_policy import home_presence, room_presence, shared_home_settings
+        from .occupancy_policy import (
+            AWAY_OVERRIDE_FIELDS, away_override_entities, home_presence,
+            room_presence, shared_home_settings,
+        )
         # Legacy room trackers also describe household presence. Include
         # every configured room so a known or possible occupant cannot be
         # mislabeled as absent by another room's plan or live command gate.
@@ -354,6 +357,8 @@ class AirQualityManager:
         # These sources decide whole-home presence even when their legacy
         # room controller is disabled. Arrival must be observed immediately.
         self._tracked.update(environment_trackers)
+        for key in AWAY_OVERRIDE_FIELDS:
+            self._tracked.update(away_override_entities(shared_presence, key))
         from .arrival_distance import active_trackers
         proximity_sources = active_trackers(shared_presence)
         if proximity_sources:

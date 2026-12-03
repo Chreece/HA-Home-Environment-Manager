@@ -238,7 +238,9 @@
           "general_proximity_trackers": "Personen für die Standorterfassung",
           "general_occupied_radius_m": "Anwesenheitsradius (m, 0 = aus)",
           "general_arrival_radius_m": "Vorbereitungsradius (m, 0 = aus)",
-          "show_room_smileys": "Raum-Smileys anzeigen"
+          "show_room_smileys": "Raum-Smileys anzeigen",
+          "general_away_when_on": "Abwesenheit erzwingen, wenn eine Entität ON ist",
+          "general_away_when_off": "Abwesenheit erzwingen, wenn eine Entität OFF ist"
         },
         "data_description": {
           "weather_entities": "Mindestens eine Wetterentität ist erforderlich. Regen, Gewitter, starker Wind und extreme Temperaturen verhindern das Öffnen. Der Schimmelindikator nutzt das aktuelle Attribut temperature (°C/°F) einer ausgewählten Wetterentität als Außentemperatur. Wähle einen Anbieter mit Temperaturwerten.",
@@ -2297,7 +2299,9 @@
           "general_proximity_trackers": "Personen für die Standorterfassung",
           "general_occupied_radius_m": "Anwesenheitsradius (m, 0 = aus)",
           "general_arrival_radius_m": "Vorbereitungsradius (m, 0 = aus)",
-          "show_room_smileys": "Raum-Smileys anzeigen"
+          "show_room_smileys": "Raum-Smileys anzeigen",
+          "general_away_when_on": "Abwesenheit erzwingen, wenn eine Entität ON ist",
+          "general_away_when_off": "Abwesenheit erzwingen, wenn eine Entität OFF ist"
         },
         "data_description": {
           "weather_entities": "Mindestens eine Wetterentität ist erforderlich. Regen, Gewitter, starker Wind und extreme Temperaturen verhindern das Öffnen. Der Schimmelindikator nutzt das aktuelle Attribut temperature (°C/°F) einer ausgewählten Wetterentität als Außentemperatur. Wähle einen Anbieter mit Temperaturwerten.",

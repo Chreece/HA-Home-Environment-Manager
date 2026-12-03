@@ -238,7 +238,9 @@
           "general_proximity_trackers": "İzlenecek hane üyeleri",
           "general_occupied_radius_m": "Evde sayılma yarıçapı (m, 0 = kapalı)",
           "general_arrival_radius_m": "Hazırlık yarıçapı (m, 0 = kapalı)",
-          "show_room_smileys": "Oda emojilerini göster"
+          "show_room_smileys": "Oda emojilerini göster",
+          "general_away_when_on": "Herhangi bir varlık ON durumundaysa Dışarıda modunu zorla",
+          "general_away_when_off": "Herhangi bir varlık OFF durumundaysa Dışarıda modunu zorla"
         },
         "data_description": {
           "weather_entities": "Seçin: Hava durumu ve uyarılar · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -2297,7 +2299,9 @@
           "general_proximity_trackers": "İzlenecek hane üyeleri",
           "general_occupied_radius_m": "Evde sayılma yarıçapı (m, 0 = kapalı)",
           "general_arrival_radius_m": "Hazırlık yarıçapı (m, 0 = kapalı)",
-          "show_room_smileys": "Oda emojilerini göster"
+          "show_room_smileys": "Oda emojilerini göster",
+          "general_away_when_on": "Herhangi bir varlık ON durumundaysa Dışarıda modunu zorla",
+          "general_away_when_off": "Herhangi bir varlık OFF durumundaysa Dışarıda modunu zorla"
         },
         "data_description": {
           "weather_entities": "Seçin: Hava durumu ve uyarılar · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",

@@ -238,7 +238,9 @@
           "general_proximity_trackers": "Śledzeni domownicy",
           "general_occupied_radius_m": "Promień obecności (m, 0 = wył.)",
           "general_arrival_radius_m": "Promień przygotowania (m, 0 = wył.)",
-          "show_room_smileys": "Pokazuj emotikony pomieszczeń"
+          "show_room_smileys": "Pokazuj emotikony pomieszczeń",
+          "general_away_when_on": "Wymuś tryb Poza domem, gdy dowolna encja ma stan ON",
+          "general_away_when_off": "Wymuś tryb Poza domem, gdy dowolna encja ma stan OFF"
         },
         "data_description": {
           "weather_entities": "Wybierz: Pogoda i ostrzeżenia · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -2297,7 +2299,9 @@
           "general_proximity_trackers": "Śledzeni domownicy",
           "general_occupied_radius_m": "Promień obecności (m, 0 = wył.)",
           "general_arrival_radius_m": "Promień przygotowania (m, 0 = wył.)",
-          "show_room_smileys": "Pokazuj emotikony pomieszczeń"
+          "show_room_smileys": "Pokazuj emotikony pomieszczeń",
+          "general_away_when_on": "Wymuś tryb Poza domem, gdy dowolna encja ma stan ON",
+          "general_away_when_off": "Wymuś tryb Poza domem, gdy dowolna encja ma stan OFF"
         },
         "data_description": {
           "weather_entities": "Wybierz: Pogoda i ostrzeżenia · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",

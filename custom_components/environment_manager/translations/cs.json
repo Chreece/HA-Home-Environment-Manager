@@ -238,7 +238,9 @@
           "general_proximity_trackers": "Sledovaní obyvatelé",
           "general_occupied_radius_m": "Poloměr přítomnosti (m, 0 = vypnuto)",
           "general_arrival_radius_m": "Poloměr přípravy (m, 0 = vypnuto)",
-          "show_room_smileys": "Zobrazit smajlíky místností"
+          "show_room_smileys": "Zobrazit smajlíky místností",
+          "general_away_when_on": "Vynutit režim Mimo domov, pokud je některá entita ve stavu ON",
+          "general_away_when_off": "Vynutit režim Mimo domov, pokud je některá entita ve stavu OFF"
         },
         "data_description": {
           "weather_entities": "Vyberte: Počasí a výstrahy · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -2297,7 +2299,9 @@
           "general_proximity_trackers": "Sledovaní obyvatelé",
           "general_occupied_radius_m": "Poloměr přítomnosti (m, 0 = vypnuto)",
           "general_arrival_radius_m": "Poloměr přípravy (m, 0 = vypnuto)",
-          "show_room_smileys": "Zobrazit smajlíky místností"
+          "show_room_smileys": "Zobrazit smajlíky místností",
+          "general_away_when_on": "Vynutit režim Mimo domov, pokud je některá entita ve stavu ON",
+          "general_away_when_off": "Vynutit režim Mimo domov, pokud je některá entita ve stavu OFF"
         },
         "data_description": {
           "weather_entities": "Vyberte: Počasí a výstrahy · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",

@@ -104,9 +104,14 @@ class ArrivalPreparation:
         return bool(self._started and self.expires_at is not None
                     and self.clock() < self.expires_at)
 
+    def away_override_active(self) -> bool:
+        from .occupancy_policy import matching_away_overrides
+        settings = self.manager.settings.get("occupancy_global", {})
+        return bool(matching_away_overrides(self.hass, settings)) if isinstance(settings, dict) else False
+
     def active_for(self, home_status: str) -> bool:
         """A timer alone is not evidence that the home is still empty."""
-        return self.armed and home_status == "away"
+        return self.armed and home_status == "away" and not self.away_override_active()
 
     def context(self, home_status: str, *, eligible: bool = True) -> dict:
         active = (eligible and self.active_for(home_status)
@@ -134,25 +139,27 @@ class ArrivalPreparation:
 
     def snapshot(self) -> dict:
         home, evidence, sources = self.home_details()
-        from .occupancy_policy import _bool_presence
+        from .occupancy_policy import AWAY_OVERRIDE_REASON, _bool_presence
+        forced_away = evidence == AWAY_OVERRIDE_REASON
+        visible = self.armed and home != "home" and not forced_away
         blockers = ([entity for entity in sources
                      if _bool_presence(self.hass.states.get(entity), None) is None]
                     if evidence == "unverified_home_trackers" else
-                    list(sources) if home != "away" else [])
+                    list(sources) if home != "away" or forced_away else [])
         ready = self._started and self._store is not None
         return {
             "entry_id": self.entry_id,
-            "active": self.armed and home != "home",
-            "can_start": self._started and self._store is not None and home == "away",
-            "expires_at": self.expires_at if self.armed and home != "home" else None,
+            "active": visible,
+            "can_start": ready and home == "away" and not forced_away,
+            "expires_at": self.expires_at if visible else None,
             "remaining_seconds": max(0, math.ceil(self.expires_at - self.clock()))
-            if self.armed and home != "home" else 0,
+            if visible else 0,
             "timeout_minutes": self.timeout_minutes,
             "home_status": home,
             "home_evidence": evidence,
             "home_sources": list(sources),
             "blocking_reason": ("arrival_preparation_not_ready" if not ready
-                                else evidence if home != "away" else None),
+                                else evidence if home != "away" or forced_away else None),
             "blocking_sources": blockers if ready else [],
             "entity_ids": self.entity_ids(),
         }
@@ -230,6 +237,9 @@ class ArrivalPreparation:
 
     def observe(self, home_status: str) -> None:
         """Arrival ends the episode; unknown sources only suspend its effect."""
+        if home_status == "away" and self.away_override_active():
+            # The override suspends any existing deadline without renewing it.
+            home_status = "unknown"
         if self._preparing and home_status != "away":
             self._generation += 1
         if self.expires_at is not None and (
@@ -316,7 +326,8 @@ class ArrivalPreparation:
             generation, signature = approach
             return (self._approach_request is approach and self._started and not self.armed
                     and self._generation == generation
-                    and self._approach() == (signature, "inside") and self.home_status() == "away")
+                    and self._approach() == (signature, "inside") and self.home_status() == "away"
+                    and not self.away_override_active())
 
         async with self._lock:
             if not approach_valid():
@@ -324,7 +335,7 @@ class ArrivalPreparation:
             if (not self._started or self._store is None
                     or getattr(self.hass, "is_stopping", False)):
                 raise HomeAssistantError("Arrival preparation is not ready")
-            if self.home_status() != "away":
+            if self.home_status() != "away" or self.away_override_active():
                 raise HomeAssistantError("Arrival preparation requires confirmed whole-home absence")
             generation = self._generation
             start = self.clock()
@@ -335,7 +346,8 @@ class ArrivalPreparation:
                 await self._store.async_save({"started_at": start, "expires_at": end})
                 self._restored = True
                 if (not self._started or generation != self._generation or not approach_valid()
-                        or self.home_status() != "away" or self.clock() >= end):
+                        or self.home_status() != "away" or self.away_override_active()
+                        or self.clock() >= end):
                     await self._store.async_save(self._stored())
                     return
                 self._started_at, self.expires_at = start, end

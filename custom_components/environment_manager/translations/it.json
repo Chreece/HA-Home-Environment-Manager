@@ -238,7 +238,9 @@
           "general_proximity_trackers": "Residenti da localizzare",
           "general_occupied_radius_m": "Raggio di presenza (m, 0 = disattivato)",
           "general_arrival_radius_m": "Raggio di preparazione (m, 0 = disattivato)",
-          "show_room_smileys": "Mostra le faccine delle stanze"
+          "show_room_smileys": "Mostra le faccine delle stanze",
+          "general_away_when_on": "Forza la modalità Assente se un’entità è nello stato ON",
+          "general_away_when_off": "Forza la modalità Assente se un’entità è nello stato OFF"
         },
         "data_description": {
           "weather_entities": "Seleziona: Meteo e allerte · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -2297,7 +2299,9 @@
           "general_proximity_trackers": "Residenti da localizzare",
           "general_occupied_radius_m": "Raggio di presenza (m, 0 = disattivato)",
           "general_arrival_radius_m": "Raggio di preparazione (m, 0 = disattivato)",
-          "show_room_smileys": "Mostra le faccine delle stanze"
+          "show_room_smileys": "Mostra le faccine delle stanze",
+          "general_away_when_on": "Forza la modalità Assente se un’entità è nello stato ON",
+          "general_away_when_off": "Forza la modalità Assente se un’entità è nello stato OFF"
         },
         "data_description": {
           "weather_entities": "Seleziona: Meteo e allerte · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",

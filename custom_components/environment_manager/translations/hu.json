@@ -238,7 +238,9 @@
           "general_proximity_trackers": "Követett lakók",
           "general_occupied_radius_m": "Jelenléti sugár (m, 0 = ki)",
           "general_arrival_radius_m": "Előkészítési sugár (m, 0 = ki)",
-          "show_room_smileys": "Helyiségek hangulatjeleinek megjelenítése"
+          "show_room_smileys": "Helyiségek hangulatjeleinek megjelenítése",
+          "general_away_when_on": "Távollét mód kényszerítése, ha bármelyik entitás állapota ON",
+          "general_away_when_off": "Távollét mód kényszerítése, ha bármelyik entitás állapota OFF"
         },
         "data_description": {
           "weather_entities": "Válassz: Időjárás és riasztások · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -2297,7 +2299,9 @@
           "general_proximity_trackers": "Követett lakók",
           "general_occupied_radius_m": "Jelenléti sugár (m, 0 = ki)",
           "general_arrival_radius_m": "Előkészítési sugár (m, 0 = ki)",
-          "show_room_smileys": "Helyiségek hangulatjeleinek megjelenítése"
+          "show_room_smileys": "Helyiségek hangulatjeleinek megjelenítése",
+          "general_away_when_on": "Távollét mód kényszerítése, ha bármelyik entitás állapota ON",
+          "general_away_when_off": "Távollét mód kényszerítése, ha bármelyik entitás állapota OFF"
         },
         "data_description": {
           "weather_entities": "Válassz: Időjárás és riasztások · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",

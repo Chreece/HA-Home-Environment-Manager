@@ -238,7 +238,9 @@
           "general_proximity_trackers": "ساکنان برای ردیابی",
           "general_occupied_radius_m": "شعاع حضور (متر، ۰ = خاموش)",
           "general_arrival_radius_m": "شعاع آماده‌سازی (متر، ۰ = خاموش)",
-          "show_room_smileys": "نمایش شکلک‌های اتاق‌ها"
+          "show_room_smileys": "نمایش شکلک‌های اتاق‌ها",
+          "general_away_when_on": "اعمال حالت غیبت اگر هر یک از موجودیت‌ها در وضعیت ON باشد",
+          "general_away_when_off": "اعمال حالت غیبت اگر هر یک از موجودیت‌ها در وضعیت OFF باشد"
         },
         "data_description": {
           "weather_entities": "انتخاب کنید: آب‌وهوا و هشدارها · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -2297,7 +2299,9 @@
           "general_proximity_trackers": "ساکنان برای ردیابی",
           "general_occupied_radius_m": "شعاع حضور (متر، ۰ = خاموش)",
           "general_arrival_radius_m": "شعاع آماده‌سازی (متر، ۰ = خاموش)",
-          "show_room_smileys": "نمایش شکلک‌های اتاق‌ها"
+          "show_room_smileys": "نمایش شکلک‌های اتاق‌ها",
+          "general_away_when_on": "اعمال حالت غیبت اگر هر یک از موجودیت‌ها در وضعیت ON باشد",
+          "general_away_when_off": "اعمال حالت غیبت اگر هر یک از موجودیت‌ها در وضعیت OFF باشد"
         },
         "data_description": {
           "weather_entities": "انتخاب کنید: آب‌وهوا و هشدارها · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",

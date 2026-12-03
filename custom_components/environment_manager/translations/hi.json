@@ -238,7 +238,9 @@
           "general_proximity_trackers": "जिन निवासियों का स्थान देखना है",
           "general_occupied_radius_m": "उपस्थिति की त्रिज्या (मी, 0 = बंद)",
           "general_arrival_radius_m": "तैयारी की त्रिज्या (मी, 0 = बंद)",
-          "show_room_smileys": "कमरों के इमोजी दिखाएँ"
+          "show_room_smileys": "कमरों के इमोजी दिखाएँ",
+          "general_away_when_on": "कोई भी इकाई ON हो तो अनुपस्थिति मोड लागू करें",
+          "general_away_when_off": "कोई भी इकाई OFF हो तो अनुपस्थिति मोड लागू करें"
         },
         "data_description": {
           "weather_entities": "चुनें: मौसम और चेतावनियाँ · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -2297,7 +2299,9 @@
           "general_proximity_trackers": "जिन निवासियों का स्थान देखना है",
           "general_occupied_radius_m": "उपस्थिति की त्रिज्या (मी, 0 = बंद)",
           "general_arrival_radius_m": "तैयारी की त्रिज्या (मी, 0 = बंद)",
-          "show_room_smileys": "कमरों के इमोजी दिखाएँ"
+          "show_room_smileys": "कमरों के इमोजी दिखाएँ",
+          "general_away_when_on": "कोई भी इकाई ON हो तो अनुपस्थिति मोड लागू करें",
+          "general_away_when_off": "कोई भी इकाई OFF हो तो अनुपस्थिति मोड लागू करें"
         },
         "data_description": {
           "weather_entities": "चुनें: मौसम और चेतावनियाँ · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",

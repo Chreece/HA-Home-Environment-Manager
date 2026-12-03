@@ -238,7 +238,9 @@
           "general_proximity_trackers": "Residents to track",
           "general_occupied_radius_m": "Occupied radius (m, 0 = off)",
           "general_arrival_radius_m": "Preparation radius (m, 0 = off)",
-          "show_room_smileys": "Show room smileys"
+          "show_room_smileys": "Show room smileys",
+          "general_away_when_on": "Force Away when any selected entity is ON",
+          "general_away_when_off": "Force Away when any selected entity is OFF"
         },
         "data_description": {
           "weather_entities": "At least one weather provider. Rain, storms and extreme wind/temperature block opening. Mold indication uses the current temperature attribute (°C/°F) of a selected weather entity for outdoor temperature. Choose a source that reports temperature.",
@@ -2297,7 +2299,9 @@
           "general_proximity_trackers": "Residents to track",
           "general_occupied_radius_m": "Occupied radius (m, 0 = off)",
           "general_arrival_radius_m": "Preparation radius (m, 0 = off)",
-          "show_room_smileys": "Show room smileys"
+          "show_room_smileys": "Show room smileys",
+          "general_away_when_on": "Force Away when any selected entity is ON",
+          "general_away_when_off": "Force Away when any selected entity is OFF"
         },
         "data_description": {
           "weather_entities": "At least one weather provider. Rain, storms and extreme wind/temperature block opening. Mold indication uses the current temperature attribute (°C/°F) of a selected weather entity for outdoor temperature. Choose a source that reports temperature.",

@@ -1,0 +1,38 @@
+ar|فرض وضع الغياب إذا كان أي كيان في حالة {state}
+bg|Режим „Отсъствие“, ако някой обект е в състояние {state}
+bn|যেকোনো সত্তা {state} হলে অনুপস্থিত মোড বাধ্যতামূলক
+cs|Vynutit režim Mimo domov, pokud je některá entita ve stavu {state}
+da|Gennemtving Ude, hvis en entitet er {state}
+de|Abwesenheit erzwingen, wenn eine Entität {state} ist
+el|Επιβολή Απουσίας όταν έστω μία οντότητα είναι {state}
+en|Force Away when any selected entity is {state}
+es|Forzar el modo Ausente si alguna entidad está en {state}
+fa|اعمال حالت غیبت اگر هر یک از موجودیت‌ها در وضعیت {state} باشد
+fi|Pakota Poissa-tila, jos jokin entiteetti on tilassa {state}
+fr|Forcer le mode Absent si une entité est à l’état {state}
+he|כפיית מצב לא בבית אם אחת הישויות במצב {state}
+hi|कोई भी इकाई {state} हो तो अनुपस्थिति मोड लागू करें
+hr|Prisilno uključi način Odsutan ako je bilo koji entitet u stanju {state}
+hu|Távollét mód kényszerítése, ha bármelyik entitás állapota {state}
+id|Paksa mode Pergi jika ada entitas berstatus {state}
+it|Forza la modalità Assente se un’entità è nello stato {state}
+ja|いずれかのエンティティが {state} なら不在モードを強制
+ko|엔티티 하나라도 {state}이면 외출 모드 강제 적용
+nb|Tving Borte hvis en entitet er {state}
+nl|Forceer Afwezig zodra een entiteit op {state} staat
+pl|Wymuś tryb Poza domem, gdy dowolna encja ma stan {state}
+pt-BR|Forçar o modo Ausente se alguma entidade estiver em {state}
+pt|Forçar o modo Ausente se alguma entidade estiver no estado {state}
+ro|Forțează modul Plecat dacă oricare entitate are starea {state}
+ru|Принудительный режим «Вне дома», если любая сущность в состоянии {state}
+sk|Vynútiť režim Mimo domu, ak je niektorá entita v stave {state}
+sr|Наметни режим Одсутан ако је неки ентитет у стању {state}
+sv|Tvinga läget Borta om någon entitet har tillståndet {state}
+ta|ஏதேனும் ஓர் உருப்படி {state} நிலையில் இருந்தால் வெளியே பயன்முறையைச் செயல்படுத்து
+th|บังคับใช้โหมดไม่อยู่บ้านเมื่อเอนทิตีใดอยู่ในสถานะ {state}
+tr|Herhangi bir varlık {state} durumundaysa Dışarıda modunu zorla
+uk|Примусовий режим «Поза домом», якщо будь-яка сутність має стан {state}
+ur|اگر کوئی بھی اینٹٹی {state} ہو تو غیر موجودگی کا موڈ نافذ کریں
+vi|Bắt buộc chế độ Vắng nhà nếu có thực thể ở trạng thái {state}
+zh-Hans|任一实体处于 {state} 时强制使用离家模式
+zh-Hant|任一實體處於 {state} 時強制使用離家模式

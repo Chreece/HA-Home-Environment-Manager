@@ -238,7 +238,9 @@
           "general_proximity_trackers": "Thành viên cần theo dõi",
           "general_occupied_radius_m": "Bán kính tính là có người (m, 0 = tắt)",
           "general_arrival_radius_m": "Bán kính chuẩn bị (m, 0 = tắt)",
-          "show_room_smileys": "Hiển thị biểu tượng cảm xúc của phòng"
+          "show_room_smileys": "Hiển thị biểu tượng cảm xúc của phòng",
+          "general_away_when_on": "Bắt buộc chế độ Vắng nhà nếu có thực thể ở trạng thái ON",
+          "general_away_when_off": "Bắt buộc chế độ Vắng nhà nếu có thực thể ở trạng thái OFF"
         },
         "data_description": {
           "weather_entities": "Chọn: Thời tiết và cảnh báo · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -2297,7 +2299,9 @@
           "general_proximity_trackers": "Thành viên cần theo dõi",
           "general_occupied_radius_m": "Bán kính tính là có người (m, 0 = tắt)",
           "general_arrival_radius_m": "Bán kính chuẩn bị (m, 0 = tắt)",
-          "show_room_smileys": "Hiển thị biểu tượng cảm xúc của phòng"
+          "show_room_smileys": "Hiển thị biểu tượng cảm xúc của phòng",
+          "general_away_when_on": "Bắt buộc chế độ Vắng nhà nếu có thực thể ở trạng thái ON",
+          "general_away_when_off": "Bắt buộc chế độ Vắng nhà nếu có thực thể ở trạng thái OFF"
         },
         "data_description": {
           "weather_entities": "Chọn: Thời tiết và cảnh báo · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",

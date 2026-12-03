@@ -238,7 +238,9 @@
           "general_proximity_trackers": "Beboere som skal spores",
           "general_occupied_radius_m": "Radius for tilstedeværelse (m, 0 = av)",
           "general_arrival_radius_m": "Radius for klargjøring (m, 0 = av)",
-          "show_room_smileys": "Vis smilefjes for rom"
+          "show_room_smileys": "Vis smilefjes for rom",
+          "general_away_when_on": "Tving Borte hvis en entitet er ON",
+          "general_away_when_off": "Tving Borte hvis en entitet er OFF"
         },
         "data_description": {
           "weather_entities": "Velg: Vær og varsler · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -2297,7 +2299,9 @@
           "general_proximity_trackers": "Beboere som skal spores",
           "general_occupied_radius_m": "Radius for tilstedeværelse (m, 0 = av)",
           "general_arrival_radius_m": "Radius for klargjøring (m, 0 = av)",
-          "show_room_smileys": "Vis smilefjes for rom"
+          "show_room_smileys": "Vis smilefjes for rom",
+          "general_away_when_on": "Tving Borte hvis en entitet er ON",
+          "general_away_when_off": "Tving Borte hvis en entitet er OFF"
         },
         "data_description": {
           "weather_entities": "Velg: Vær og varsler · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",

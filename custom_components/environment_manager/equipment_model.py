@@ -1066,7 +1066,9 @@ def plan_for(manager: Any, spec: ManagedDevice) -> dict:
                   area: value.get("occupancy_freshness_mode", "auto")
                   for area, value in rooms.items() if isinstance(value, dict)
               }}
-    from .occupancy_policy import room_presence, home_presence, controlled_sleep_presence
+    from .occupancy_policy import (
+        AWAY_OVERRIDE_REASON, room_presence, home_presence, controlled_sleep_presence,
+    )
     from .climate_schedule import scheduled_sleep
     import time
     room = room_config(manager, spec)
@@ -1094,7 +1096,7 @@ def plan_for(manager: Any, spec: ManagedDevice) -> dict:
              "presence_entities": sensors, "tracker_entities": trackers,
              "global_presence": shared, "known_presence_areas": sorted(known)}
     preparation = getattr(manager, "arrival_preparation", None)
-    if preparation is not None:
+    if preparation is not None and home_evidence != AWAY_OVERRIDE_REASON:
         from .arrival_preparation import automatic_eligible
         facts.update(preparation.context(home, eligible=automatic_eligible(cfg)))
         rooms_control = getattr(preparation, "rooms", None)
@@ -1188,6 +1190,9 @@ def automatic_profile_reason(config: dict, plan: dict) -> str | None:
 
 
 def profile_name(config: dict, plan: dict) -> str:
+    from .occupancy_policy import AWAY_OVERRIDE_REASON
+    if plan.get("away_evidence") == AWAY_OVERRIDE_REASON:
+        return "away"
     requested = config.get("preset", "none")
     if requested != "none" and requested in PRESETS:
         return requested

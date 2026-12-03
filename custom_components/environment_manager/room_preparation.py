@@ -27,7 +27,8 @@ class RoomPreparation:
         self.areas = set()
 
     def enabled(self, area):
-        return self.owner.manager.settings.get("environment_rooms", {}).get(area, {}).get(KEY, True)
+        return (not self.owner.away_override_active()
+                and self.owner.manager.settings.get("environment_rooms", {}).get(area, {}).get(KEY, True))
 
     def occupancy(self, area):
         from .occupancy_policy import room_presence

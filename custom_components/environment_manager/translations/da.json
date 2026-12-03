@@ -238,7 +238,9 @@
           "general_proximity_trackers": "Beboere, der skal spores",
           "general_occupied_radius_m": "Radius for tilstedeværelse (m, 0 = fra)",
           "general_arrival_radius_m": "Radius for klargøring (m, 0 = fra)",
-          "show_room_smileys": "Vis smileyer for rum"
+          "show_room_smileys": "Vis smileyer for rum",
+          "general_away_when_on": "Gennemtving Ude, hvis en entitet er ON",
+          "general_away_when_off": "Gennemtving Ude, hvis en entitet er OFF"
         },
         "data_description": {
           "weather_entities": "Vælg: Vejr og advarsler · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -2297,7 +2299,9 @@
           "general_proximity_trackers": "Beboere, der skal spores",
           "general_occupied_radius_m": "Radius for tilstedeværelse (m, 0 = fra)",
           "general_arrival_radius_m": "Radius for klargøring (m, 0 = fra)",
-          "show_room_smileys": "Vis smileyer for rum"
+          "show_room_smileys": "Vis smileyer for rum",
+          "general_away_when_on": "Gennemtving Ude, hvis en entitet er ON",
+          "general_away_when_off": "Gennemtving Ude, hvis en entitet er OFF"
         },
         "data_description": {
           "weather_entities": "Vælg: Vejr og advarsler · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",

@@ -238,7 +238,9 @@
           "general_proximity_trackers": "যেসব বাসিন্দার অবস্থান দেখা হবে",
           "general_occupied_radius_m": "উপস্থিতির ব্যাসার্ধ (মি, ০ = বন্ধ)",
           "general_arrival_radius_m": "প্রস্তুতির ব্যাসার্ধ (মি, ০ = বন্ধ)",
-          "show_room_smileys": "ঘরের ইমোজি দেখান"
+          "show_room_smileys": "ঘরের ইমোজি দেখান",
+          "general_away_when_on": "যেকোনো সত্তা ON হলে অনুপস্থিত মোড বাধ্যতামূলক",
+          "general_away_when_off": "যেকোনো সত্তা OFF হলে অনুপস্থিত মোড বাধ্যতামূলক"
         },
         "data_description": {
           "weather_entities": "নির্বাচন করুন: আবহাওয়া ও সতর্কতা · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -2297,7 +2299,9 @@
           "general_proximity_trackers": "যেসব বাসিন্দার অবস্থান দেখা হবে",
           "general_occupied_radius_m": "উপস্থিতির ব্যাসার্ধ (মি, ০ = বন্ধ)",
           "general_arrival_radius_m": "প্রস্তুতির ব্যাসার্ধ (মি, ০ = বন্ধ)",
-          "show_room_smileys": "ঘরের ইমোজি দেখান"
+          "show_room_smileys": "ঘরের ইমোজি দেখান",
+          "general_away_when_on": "যেকোনো সত্তা ON হলে অনুপস্থিত মোড বাধ্যতামূলক",
+          "general_away_when_off": "যেকোনো সত্তা OFF হলে অনুপস্থিত মোড বাধ্যতামূলক"
         },
         "data_description": {
           "weather_entities": "নির্বাচন করুন: আবহাওয়া ও সতর্কতা · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",

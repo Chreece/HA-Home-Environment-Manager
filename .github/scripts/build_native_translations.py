@@ -61,6 +61,12 @@ def runtime_catalogs():
 
 
 def synchronize_setting_metadata(obj, locale, names, help_catalog):
+    away_labels = dict(line.split('|', 1) for line in
+                       (DATA / 'away_override_labels.txt').read_text(encoding='utf-8').splitlines())
+    for flow in ('config', 'options'):
+        fields = obj[flow]['step']['setup_general']['data']
+        for state in ('on', 'off'):
+            fields['general_away_when_' + state] = away_labels[locale].format(state=state.upper())
     close_text = importlib.import_module(
         '_hem_native_translation_build.window_close_cooldown_text'
     ).WINDOW_CLOSE_COOLDOWN_TEXT[locale]

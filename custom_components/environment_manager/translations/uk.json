@@ -238,7 +238,9 @@
           "general_proximity_trackers": "Мешканці для відстеження",
           "general_occupied_radius_m": "Радіус присутності (м, 0 = вимк.)",
           "general_arrival_radius_m": "Радіус підготовки (м, 0 = вимк.)",
-          "show_room_smileys": "Показувати смайлики кімнат"
+          "show_room_smileys": "Показувати смайлики кімнат",
+          "general_away_when_on": "Примусовий режим «Поза домом», якщо будь-яка сутність має стан ON",
+          "general_away_when_off": "Примусовий режим «Поза домом», якщо будь-яка сутність має стан OFF"
         },
         "data_description": {
           "weather_entities": "Оберіть: Погода та попередження · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -2297,7 +2299,9 @@
           "general_proximity_trackers": "Мешканці для відстеження",
           "general_occupied_radius_m": "Радіус присутності (м, 0 = вимк.)",
           "general_arrival_radius_m": "Радіус підготовки (м, 0 = вимк.)",
-          "show_room_smileys": "Показувати смайлики кімнат"
+          "show_room_smileys": "Показувати смайлики кімнат",
+          "general_away_when_on": "Примусовий режим «Поза домом», якщо будь-яка сутність має стан ON",
+          "general_away_when_off": "Примусовий режим «Поза домом», якщо будь-яка сутність має стан OFF"
         },
         "data_description": {
           "weather_entities": "Оберіть: Погода та попередження · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",

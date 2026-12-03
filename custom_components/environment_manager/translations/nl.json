@@ -238,7 +238,9 @@
           "general_proximity_trackers": "Te volgen bewoners",
           "general_occupied_radius_m": "Aanwezigheidsstraal (m, 0 = uit)",
           "general_arrival_radius_m": "Voorbereidingsstraal (m, 0 = uit)",
-          "show_room_smileys": "Smileys voor kamers tonen"
+          "show_room_smileys": "Smileys voor kamers tonen",
+          "general_away_when_on": "Forceer Afwezig zodra een entiteit op ON staat",
+          "general_away_when_off": "Forceer Afwezig zodra een entiteit op OFF staat"
         },
         "data_description": {
           "weather_entities": "Kies: Weer en waarschuwingen · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -2297,7 +2299,9 @@
           "general_proximity_trackers": "Te volgen bewoners",
           "general_occupied_radius_m": "Aanwezigheidsstraal (m, 0 = uit)",
           "general_arrival_radius_m": "Voorbereidingsstraal (m, 0 = uit)",
-          "show_room_smileys": "Smileys voor kamers tonen"
+          "show_room_smileys": "Smileys voor kamers tonen",
+          "general_away_when_on": "Forceer Afwezig zodra een entiteit op ON staat",
+          "general_away_when_off": "Forceer Afwezig zodra een entiteit op OFF staat"
         },
         "data_description": {
           "weather_entities": "Kies: Weer en waarschuwingen · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",

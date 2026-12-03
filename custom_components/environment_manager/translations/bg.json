@@ -238,7 +238,9 @@
           "general_proximity_trackers": "Проследявани обитатели",
           "general_occupied_radius_m": "Радиус на присъствие (м, 0 = изкл.)",
           "general_arrival_radius_m": "Радиус за подготовка (м, 0 = изкл.)",
-          "show_room_smileys": "Показване на емоджита за стаите"
+          "show_room_smileys": "Показване на емоджита за стаите",
+          "general_away_when_on": "Режим „Отсъствие“, ако някой обект е в състояние ON",
+          "general_away_when_off": "Режим „Отсъствие“, ако някой обект е в състояние OFF"
         },
         "data_description": {
           "weather_entities": "Изберете: Време и предупреждения · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -2297,7 +2299,9 @@
           "general_proximity_trackers": "Проследявани обитатели",
           "general_occupied_radius_m": "Радиус на присъствие (м, 0 = изкл.)",
           "general_arrival_radius_m": "Радиус за подготовка (м, 0 = изкл.)",
-          "show_room_smileys": "Показване на емоджита за стаите"
+          "show_room_smileys": "Показване на емоджита за стаите",
+          "general_away_when_on": "Режим „Отсъствие“, ако някой обект е в състояние ON",
+          "general_away_when_off": "Режим „Отсъствие“, ако някой обект е в състояние OFF"
         },
         "data_description": {
           "weather_entities": "Изберете: Време и предупреждения · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",

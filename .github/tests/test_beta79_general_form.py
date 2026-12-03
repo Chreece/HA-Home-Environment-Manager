@@ -69,11 +69,14 @@ discovery.HomeAssistant=object
 pressure=next(n for n in ast.parse((ROOT/'discovery.py').read_text()).body
               if isinstance(n,ast.FunctionDef) and n.name=='is_pressure_sensor')
 exec(compile(ast.Module([pressure],type_ignores=[]),'discovery.py','exec'),discovery.__dict__)
+room_sources=types.ModuleType('beta79_general.room_sources')
+room_sources.label=lambda hass, entity:entity
+room_sources.native=lambda hass, entity:entity != "switch.hem_internal"
 sys.modules.update({
  'beta79_general':pkg,'beta79_general.languages':languages,
  'beta79_general.ai_rewrite':ai,
  'beta79_general.hub_delivery':hub,
- 'beta79_general.discovery':discovery,
+ 'beta79_general.discovery':discovery,'beta79_general.room_sources':room_sources,
 })
 ns={'__name__':'beta79_general.room_setup','__package__':'beta79_general',
     'Any':object,'selector':sel,'probatio':P,'field':field,'select':select,
@@ -109,7 +112,13 @@ class UI:
           'thresholds':copy.deepcopy(limits),
         }
         self.config_entry=N(data={},options=copy.deepcopy(self._values))
-        self.hass=N(states=N(get=lambda entity:None),
+        states = [
+            N(entity_id="input_boolean.vacation", state="on"),
+            N(entity_id="binary_sensor.gate", state="off"),
+            N(entity_id="sensor.temperature", state="20"),
+            N(entity_id="switch.hem_internal", state="on"),
+        ]
+        self.hass=N(states=N(get=lambda entity:None,async_all=lambda:states),
                     entity_registry=N(async_get=lambda entity:None))
         self._setup_order=[];self._setup_index=0;self._editing=True
         self._setup_base=copy.deepcopy(self._values)
@@ -196,6 +205,19 @@ async def run():
         broken = UI()
         result = await real(broken, {**proposed, name: val})
         assert name in result['errors'] and broken.saved == 0
+    away = UI()
+    on, off = 'general_away_when_on', 'general_away_when_off'
+    form = (await real(away))['data_schema']
+    for key in (on, off):
+        assert {item['value'] for item in form[key][1]} == {
+            "input_boolean.vacation", "binary_sensor.gate"}
+    saved = (await real(away, {on: ["input_boolean.vacation"]*2,
+                              off: ["binary_sensor.gate"]}))['saved']
+    assert saved['occupancy_global']["away_when_on"] == ["input_boolean.vacation"]
+    assert saved['occupancy_global']["away_when_off"] == ["binary_sensor.gate"]
+    assert on in (await real(away, {on: ["sensor.temperature"]}))['errors']
+    cleared = (await real(away, {on: [], off: []}))['saved']['occupancy_global']
+    assert cleared["away_when_on"] == cleared["away_when_off"] == []
     print('BETA79_GENERAL_CONSOLIDATED_SCHEMA_AND_VALIDATION=PASS')
 
 asyncio.run(run())

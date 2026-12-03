@@ -238,7 +238,9 @@
           "general_proximity_trackers": "Locatari urmăriți",
           "general_occupied_radius_m": "Rază de prezență (m, 0 = oprit)",
           "general_arrival_radius_m": "Rază de pregătire (m, 0 = oprit)",
-          "show_room_smileys": "Afișează emoticoanele camerelor"
+          "show_room_smileys": "Afișează emoticoanele camerelor",
+          "general_away_when_on": "Forțează modul Plecat dacă oricare entitate are starea ON",
+          "general_away_when_off": "Forțează modul Plecat dacă oricare entitate are starea OFF"
         },
         "data_description": {
           "weather_entities": "Alegeți: Vreme și avertizări · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -2297,7 +2299,9 @@
           "general_proximity_trackers": "Locatari urmăriți",
           "general_occupied_radius_m": "Rază de prezență (m, 0 = oprit)",
           "general_arrival_radius_m": "Rază de pregătire (m, 0 = oprit)",
-          "show_room_smileys": "Afișează emoticoanele camerelor"
+          "show_room_smileys": "Afișează emoticoanele camerelor",
+          "general_away_when_on": "Forțează modul Plecat dacă oricare entitate are starea ON",
+          "general_away_when_off": "Forțează modul Plecat dacă oricare entitate are starea OFF"
         },
         "data_description": {
           "weather_entities": "Alegeți: Vreme și avertizări · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
