@@ -74,6 +74,10 @@ with sync_playwright() as pw:
                 {value:"any_home",label:"Any home"},{value:"all_home",label:"All home"}]}}},
             {name:"general_away_cooldown_minutes",default:10,selector:{
               number:{min:0,max:240,step:1,unit_of_measurement:"min"}}},
+            ...["on","off"].map(state=>({
+              name:"general_away_when_"+state,default:[],selector:{select:{multiple:true,
+                options:["input_boolean.vacation","binary_sensor.gate"]}}
+            })),
             {name:"pollen_avoid_ventilation",default:false,selector:{boolean:{}}},
             {name:"tts_engine",default:"tts.piper",selector:{
               select:{options:["tts.piper","tts.other"]}}}
@@ -109,7 +113,7 @@ with sync_playwright() as pw:
     dialog = page.locator("dialog.hem-home-options128")
     expect(dialog).to_be_visible()
     assert page.evaluate("homeCalls.some(c=>c.data?.next_step_id==='general_settings')")
-    assert dialog.locator("[data-hem-home-field128]").count() == 5
+    assert dialog.locator("[data-hem-home-field128]").count() == 7
     assert dialog.locator('[data-hem-home-category128="presence"]').count() == 1
     assert dialog.locator('[data-hem-home-category128="weather"]').count() == 1
     assert dialog.locator('[data-hem-home-category128="alerts"]').count() == 1
@@ -130,6 +134,16 @@ with sync_playwright() as pw:
     dialog.locator('[data-hem-home-category128="presence"] > summary').click()
     dialog.locator('[data-hem-home-input128="general_home_policy"]').select_option("all_home")
     dialog.locator('[data-hem-home-input128="general_away_cooldown_minutes"]').fill("23")
+    for state in ("on", "off"):
+        away = dialog.locator(
+            f'[data-hem-home-category128="presence"] [data-hem-home-field128="general_away_when_{state}"]'
+        )
+        expect(away).to_be_visible()
+        choices = away.locator('input[type="checkbox"]')
+        expect(choices).to_have_count(2)
+        for choice in choices.all():
+            choice.check()
+        expect(away.locator('input:checked')).to_have_count(2)
     dialog.locator('[data-hem-home-category128="targets"] > summary').click()
     dialog.locator('[data-hem-home-input128="pollen_avoid_ventilation"]').check()
     # A native HA refresh must NOT replace unsaved draft fields or create
@@ -148,6 +162,8 @@ with sync_playwright() as pw:
     assert saved == {
       "weather_entities":["weather.home","weather.second"],
       "general_home_policy":"all_home","general_away_cooldown_minutes":23,
+      "general_away_when_on":["input_boolean.vacation","binary_sensor.gate"],
+      "general_away_when_off":["input_boolean.vacation","binary_sensor.gate"],
       "pollen_avoid_ventilation":True,"tts_engine":"tts.piper"
     }, saved
     assert page.evaluate("nativeCalls.length") == 0

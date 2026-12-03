@@ -11378,6 +11378,7 @@
   const homeGroup128=name=>{
     const key=String(name).toLowerCase();
     if(key==="show_room_smileys")return "overview";
+    if(key==="general_away_when_on"||key==="general_away_when_off")return "presence";
     if(/weather|outdoor|warning/.test(key))return "weather";
     if(/occup|presence|sleep|quiet_hours|wake|alarm|trackers|home_policy|away_cooldown|source_stale|source_freshness|rooms_attribute|rooms_entity/.test(key))
       return "presence";
