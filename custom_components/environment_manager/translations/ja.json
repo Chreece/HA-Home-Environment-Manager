@@ -301,7 +301,9 @@
           "general_proximity_trackers": "居住者ごとに Home Assistant の人物または GPS トラッカーを1つ選びます。",
           "general_occupied_radius_m": "誰かがこの距離内にいる間は在宅とみなします。",
           "general_arrival_radius_m": "全員が範囲外に出た後、最初の居住者が範囲内に入ると到着準備を開始します。",
-          "show_room_smileys": "各部屋の名前の横に、室内の状態を表す顔の絵文字を表示します。"
+          "show_room_smileys": "各部屋の名前の横に、室内の状態を表す顔の絵文字を表示します。",
+          "general_away_when_on": "在宅を検知していても、選択したエンティティのうち1つが ON なら不在モードを適用します。",
+          "general_away_when_off": "在宅を検知していても、選択したエンティティのうち1つが OFF なら不在モードを適用します。"
         }
       },
       "reconfigure": {
@@ -2364,7 +2366,9 @@
           "general_proximity_trackers": "居住者ごとに Home Assistant の人物または GPS トラッカーを1つ選びます。",
           "general_occupied_radius_m": "誰かがこの距離内にいる間は在宅とみなします。",
           "general_arrival_radius_m": "全員が範囲外に出た後、最初の居住者が範囲内に入ると到着準備を開始します。",
-          "show_room_smileys": "各部屋の名前の横に、室内の状態を表す顔の絵文字を表示します。"
+          "show_room_smileys": "各部屋の名前の横に、室内の状態を表す顔の絵文字を表示します。",
+          "general_away_when_on": "在宅を検知していても、選択したエンティティのうち1つが ON なら不在モードを適用します。",
+          "general_away_when_off": "在宅を検知していても、選択したエンティティのうち1つが OFF なら不在モードを適用します。"
         }
       },
       "room_occupancy": {

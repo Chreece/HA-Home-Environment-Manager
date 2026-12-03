@@ -105,7 +105,7 @@ class ArrivalPreparation:
                     and self.clock() < self.expires_at)
 
     def away_override_active(self) -> bool:
-        from .occupancy_policy import matching_away_overrides
+        from .away_override import matching_away_overrides
         settings = self.manager.settings.get("occupancy_global", {})
         return bool(matching_away_overrides(self.hass, settings)) if isinstance(settings, dict) else False
 
@@ -139,7 +139,8 @@ class ArrivalPreparation:
 
     def snapshot(self) -> dict:
         home, evidence, sources = self.home_details()
-        from .occupancy_policy import AWAY_OVERRIDE_REASON, _bool_presence
+        from .away_override import AWAY_OVERRIDE_REASON
+        from .occupancy_policy import _bool_presence
         forced_away = evidence == AWAY_OVERRIDE_REASON
         visible = self.armed and home != "home" and not forced_away
         blockers = ([entity for entity in sources

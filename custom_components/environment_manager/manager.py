@@ -339,10 +339,8 @@ class AirQualityManager:
         }
         from .device_activation import planning_rooms
         room_climate_configs=planning_rooms(self)
-        from .occupancy_policy import (
-            AWAY_OVERRIDE_FIELDS, away_override_entities, home_presence,
-            room_presence, shared_home_settings,
-        )
+        from .away_override import AWAY_OVERRIDE_FIELDS, away_override_entities
+        from .occupancy_policy import home_presence, room_presence, shared_home_settings
         # Legacy room trackers also describe household presence. Include
         # every configured room so a known or possible occupant cannot be
         # mislabeled as absent by another room's plan or live command gate.

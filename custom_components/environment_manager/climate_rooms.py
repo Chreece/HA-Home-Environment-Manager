@@ -66,7 +66,7 @@ def gather(hass:Any,room:Any,settings:dict,*,prior_mode:str|None=None,
     tracker_ids=settings.get("away_entities",[])
     if not isinstance(tracker_ids,list): tracker_ids=[]
     trackers=[e for e in tracker_ids if isinstance(e,str) and e.startswith(("person.","device_tracker.","binary_sensor."))]
-    from .occupancy_policy import AWAY_OVERRIDE_REASON
+    from .away_override import AWAY_OVERRIDE_REASON
     shared = isinstance(global_presence,dict) and bool(global_presence)
     if shared:
         from .occupancy_policy import room_presence, home_presence
@@ -303,6 +303,7 @@ def gather(hass:Any,room:Any,settings:dict,*,prior_mode:str|None=None,
         "reason":result.reason,"controller":result.controller,
         "occupancy":occupied,"occupancy_evidence":occ_reason,
         "presence_entities":sensors,"away":at_home,"away_evidence":home_reason,
+        "forced_away":forced_away,
         "absence_delay_minutes":settings.get("unoccupied_delay_minutes",10),
         "sleep_schedule_active":sleeping,"sleep_schedule_evidence":sleep_evidence,
         "sleeping":sleeping if sleep_verified else None,

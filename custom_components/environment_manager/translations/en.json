@@ -301,7 +301,9 @@
           "general_proximity_trackers": "Choose one Home Assistant person or GPS tracker per resident.",
           "general_occupied_radius_m": "Count the home as occupied while anyone is within this distance.",
           "general_arrival_radius_m": "Start Prepare for arrival when the first resident enters after everyone was outside.",
-          "show_room_smileys": "Show condition faces beside every room name."
+          "show_room_smileys": "Show condition faces beside every room name.",
+          "general_away_when_on": "One selected entity in the ON state is enough to activate Away, even when presence is detected.",
+          "general_away_when_off": "One selected entity in the OFF state is enough to activate Away, even when presence is detected."
         }
       },
       "reconfigure": {
@@ -2364,7 +2366,9 @@
           "general_proximity_trackers": "Choose one Home Assistant person or GPS tracker per resident.",
           "general_occupied_radius_m": "Count the home as occupied while anyone is within this distance.",
           "general_arrival_radius_m": "Start Prepare for arrival when the first resident enters after everyone was outside.",
-          "show_room_smileys": "Show condition faces beside every room name."
+          "show_room_smileys": "Show condition faces beside every room name.",
+          "general_away_when_on": "One selected entity in the ON state is enough to activate Away, even when presence is detected.",
+          "general_away_when_off": "One selected entity in the OFF state is enough to activate Away, even when presence is detected."
         }
       },
       "room_occupancy": {

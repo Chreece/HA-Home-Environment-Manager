@@ -301,7 +301,9 @@
           "general_proximity_trackers": "Pilih satu orang di Home Assistant atau satu pelacak GPS untuk setiap penghuni.",
           "general_occupied_radius_m": "Rumah dianggap berpenghuni selama ada seseorang dalam jarak ini.",
           "general_arrival_radius_m": "Persiapan dimulai saat penghuni pertama masuk ke radius ini setelah semuanya berada di luar.",
-          "show_room_smileys": "Tampilkan emoji yang menggambarkan kondisi ruangan di samping nama setiap ruangan."
+          "show_room_smileys": "Tampilkan emoji yang menggambarkan kondisi ruangan di samping nama setiap ruangan.",
+          "general_away_when_on": "Satu entitas terpilih yang berstatus ON sudah cukup untuk mengaktifkan mode Pergi, meski kehadiran terdeteksi.",
+          "general_away_when_off": "Satu entitas terpilih yang berstatus OFF sudah cukup untuk mengaktifkan mode Pergi, meski kehadiran terdeteksi."
         }
       },
       "reconfigure": {
@@ -2364,7 +2366,9 @@
           "general_proximity_trackers": "Pilih satu orang di Home Assistant atau satu pelacak GPS untuk setiap penghuni.",
           "general_occupied_radius_m": "Rumah dianggap berpenghuni selama ada seseorang dalam jarak ini.",
           "general_arrival_radius_m": "Persiapan dimulai saat penghuni pertama masuk ke radius ini setelah semuanya berada di luar.",
-          "show_room_smileys": "Tampilkan emoji yang menggambarkan kondisi ruangan di samping nama setiap ruangan."
+          "show_room_smileys": "Tampilkan emoji yang menggambarkan kondisi ruangan di samping nama setiap ruangan.",
+          "general_away_when_on": "Satu entitas terpilih yang berstatus ON sudah cukup untuk mengaktifkan mode Pergi, meski kehadiran terdeteksi.",
+          "general_away_when_off": "Satu entitas terpilih yang berstatus OFF sudah cukup untuk mengaktifkan mode Pergi, meski kehadiran terdeteksi."
         }
       },
       "room_occupancy": {

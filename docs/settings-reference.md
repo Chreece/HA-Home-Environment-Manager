@@ -69,8 +69,8 @@ Open the gear in the card header for home settings or the gear beside a room nam
 | Occupied radius (m, 0 = off) | Basic | Count the home as occupied while anyone is within this distance. |
 | Preparation radius (m, 0 = off) | Basic | Start Prepare for arrival when the first resident enters after everyone was outside. |
 | Show room smileys | Basic | Show condition faces beside every room name. |
-| Force Away when any selected entity is ON | Basic |  |
-| Force Away when any selected entity is OFF | Basic |  |
+| Force Away when any selected entity is ON | Basic | One selected entity in the ON state is enough to activate Away, even when presence is detected. |
+| Force Away when any selected entity is OFF | Basic | One selected entity in the OFF state is enough to activate Away, even when presence is detected. |
 
 ## Room sources
 

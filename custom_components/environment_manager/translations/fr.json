@@ -301,7 +301,9 @@
           "general_proximity_trackers": "Choisissez une personne de Home Assistant ou un traceur GPS par résident.",
           "general_occupied_radius_m": "Le logement est considéré comme occupé tant que quelqu’un se trouve dans ce rayon.",
           "general_arrival_radius_m": "La préparation commence au retour du premier résident dans ce rayon après la sortie de tous.",
-          "show_room_smileys": "Affiche à côté du nom de chaque pièce des émojis qui décrivent les conditions ambiantes."
+          "show_room_smileys": "Affiche à côté du nom de chaque pièce des émojis qui décrivent les conditions ambiantes.",
+          "general_away_when_on": "Une seule entité sélectionnée à l’état ON suffit à activer le mode Absent, même si une présence est détectée.",
+          "general_away_when_off": "Une seule entité sélectionnée à l’état OFF suffit à activer le mode Absent, même si une présence est détectée."
         }
       },
       "reconfigure": {
@@ -2364,7 +2366,9 @@
           "general_proximity_trackers": "Choisissez une personne de Home Assistant ou un traceur GPS par résident.",
           "general_occupied_radius_m": "Le logement est considéré comme occupé tant que quelqu’un se trouve dans ce rayon.",
           "general_arrival_radius_m": "La préparation commence au retour du premier résident dans ce rayon après la sortie de tous.",
-          "show_room_smileys": "Affiche à côté du nom de chaque pièce des émojis qui décrivent les conditions ambiantes."
+          "show_room_smileys": "Affiche à côté du nom de chaque pièce des émojis qui décrivent les conditions ambiantes.",
+          "general_away_when_on": "Une seule entité sélectionnée à l’état ON suffit à activer le mode Absent, même si une présence est détectée.",
+          "general_away_when_off": "Une seule entité sélectionnée à l’état OFF suffit à activer le mode Absent, même si une présence est détectée."
         }
       },
       "room_occupancy": {

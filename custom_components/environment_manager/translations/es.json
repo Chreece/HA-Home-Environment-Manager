@@ -301,7 +301,9 @@
           "general_proximity_trackers": "Elige una persona de Home Assistant o un localizador GPS por residente.",
           "general_occupied_radius_m": "La casa se considera ocupada mientras alguien esté dentro de esta distancia.",
           "general_arrival_radius_m": "La preparación comienza cuando entra el primer residente después de que todos hayan estado fuera del radio.",
-          "show_room_smileys": "Muestra junto al nombre de cada habitación emoticonos que indican sus condiciones."
+          "show_room_smileys": "Muestra junto al nombre de cada habitación emoticonos que indican sus condiciones.",
+          "general_away_when_on": "Basta con que una entidad seleccionada esté en ON para activar el modo Ausente, aunque se detecte presencia.",
+          "general_away_when_off": "Basta con que una entidad seleccionada esté en OFF para activar el modo Ausente, aunque se detecte presencia."
         }
       },
       "reconfigure": {
@@ -2364,7 +2366,9 @@
           "general_proximity_trackers": "Elige una persona de Home Assistant o un localizador GPS por residente.",
           "general_occupied_radius_m": "La casa se considera ocupada mientras alguien esté dentro de esta distancia.",
           "general_arrival_radius_m": "La preparación comienza cuando entra el primer residente después de que todos hayan estado fuera del radio.",
-          "show_room_smileys": "Muestra junto al nombre de cada habitación emoticonos que indican sus condiciones."
+          "show_room_smileys": "Muestra junto al nombre de cada habitación emoticonos que indican sus condiciones.",
+          "general_away_when_on": "Basta con que una entidad seleccionada esté en ON para activar el modo Ausente, aunque se detecte presencia.",
+          "general_away_when_off": "Basta con que una entidad seleccionada esté en OFF para activar el modo Ausente, aunque se detecte presencia."
         }
       },
       "room_occupancy": {

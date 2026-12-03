@@ -3335,8 +3335,8 @@
         "custom_components/environment_manager/device_controls.py:355",
         "custom_components/environment_manager/device_hierarchy.py:179",
         "custom_components/environment_manager/device_hierarchy.py:195",
-        "custom_components/environment_manager/manager.py:1350",
-        "custom_components/environment_manager/manager.py:727"
+        "custom_components/environment_manager/manager.py:1348",
+        "custom_components/environment_manager/manager.py:725"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -6465,7 +6465,7 @@
         "custom_components/environment_manager/climate_direct.py:288",
         "custom_components/environment_manager/climate_direct.py:374",
         "custom_components/environment_manager/climate_direct.py:461",
-        "custom_components/environment_manager/climate_rooms.py:326"
+        "custom_components/environment_manager/climate_rooms.py:327"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -7612,8 +7612,8 @@
         "custom_components/environment_manager/device_controls.py:355",
         "custom_components/environment_manager/device_hierarchy.py:179",
         "custom_components/environment_manager/device_hierarchy.py:195",
-        "custom_components/environment_manager/manager.py:1350",
-        "custom_components/environment_manager/manager.py:727"
+        "custom_components/environment_manager/manager.py:1348",
+        "custom_components/environment_manager/manager.py:725"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -7751,8 +7751,8 @@
         "custom_components/environment_manager/device_controls.py:355",
         "custom_components/environment_manager/device_hierarchy.py:179",
         "custom_components/environment_manager/device_hierarchy.py:195",
-        "custom_components/environment_manager/manager.py:1350",
-        "custom_components/environment_manager/manager.py:727"
+        "custom_components/environment_manager/manager.py:1348",
+        "custom_components/environment_manager/manager.py:725"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -7785,9 +7785,9 @@
       "literal_references": [
         "custom_components/environment_manager/door_settings.py:21",
         "custom_components/environment_manager/equipment_door_policy.py:70",
-        "custom_components/environment_manager/equipment_model.py:1113",
-        "custom_components/environment_manager/manager.py:412",
-        "custom_components/environment_manager/manager.py:741",
+        "custom_components/environment_manager/equipment_model.py:1114",
+        "custom_components/environment_manager/manager.py:410",
+        "custom_components/environment_manager/manager.py:739",
         "custom_components/environment_manager/number.py:332"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
@@ -10695,7 +10695,7 @@
         "custom_components/environment_manager/climate_direct.py:288",
         "custom_components/environment_manager/climate_direct.py:374",
         "custom_components/environment_manager/climate_direct.py:461",
-        "custom_components/environment_manager/climate_rooms.py:326"
+        "custom_components/environment_manager/climate_rooms.py:327"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -11810,8 +11810,8 @@
         "custom_components/environment_manager/device_controls.py:355",
         "custom_components/environment_manager/device_hierarchy.py:179",
         "custom_components/environment_manager/device_hierarchy.py:195",
-        "custom_components/environment_manager/manager.py:1350",
-        "custom_components/environment_manager/manager.py:727"
+        "custom_components/environment_manager/manager.py:1348",
+        "custom_components/environment_manager/manager.py:725"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -12845,8 +12845,8 @@
         "custom_components/environment_manager/device_controls.py:355",
         "custom_components/environment_manager/device_hierarchy.py:179",
         "custom_components/environment_manager/device_hierarchy.py:195",
-        "custom_components/environment_manager/manager.py:1350",
-        "custom_components/environment_manager/manager.py:727"
+        "custom_components/environment_manager/manager.py:1348",
+        "custom_components/environment_manager/manager.py:725"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -12984,8 +12984,8 @@
         "custom_components/environment_manager/device_controls.py:355",
         "custom_components/environment_manager/device_hierarchy.py:179",
         "custom_components/environment_manager/device_hierarchy.py:195",
-        "custom_components/environment_manager/manager.py:1350",
-        "custom_components/environment_manager/manager.py:727"
+        "custom_components/environment_manager/manager.py:1348",
+        "custom_components/environment_manager/manager.py:725"
       ],
       "consumer_status": "card_adapts_options_form"
     },
@@ -13018,9 +13018,9 @@
       "literal_references": [
         "custom_components/environment_manager/door_settings.py:21",
         "custom_components/environment_manager/equipment_door_policy.py:70",
-        "custom_components/environment_manager/equipment_model.py:1113",
-        "custom_components/environment_manager/manager.py:412",
-        "custom_components/environment_manager/manager.py:741",
+        "custom_components/environment_manager/equipment_model.py:1114",
+        "custom_components/environment_manager/manager.py:410",
+        "custom_components/environment_manager/manager.py:739",
         "custom_components/environment_manager/number.py:332"
       ],
       "consumer_status": "card_adapts_options_form"

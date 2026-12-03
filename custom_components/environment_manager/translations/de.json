@@ -301,7 +301,9 @@
           "general_proximity_trackers": "Je Bewohner eine Home-Assistant-Person oder einen GPS-Tracker auswählen.",
           "general_occupied_radius_m": "Das Zuhause gilt als bewohnt, solange sich jemand innerhalb dieser Entfernung befindet.",
           "general_arrival_radius_m": "Die Ankunftsvorbereitung startet, sobald die erste Person in den Radius zurückkehrt, nachdem alle außerhalb waren.",
-          "show_room_smileys": "Zeigt neben jedem Raumnamen Smileys für das Raumklima an."
+          "show_room_smileys": "Zeigt neben jedem Raumnamen Smileys für das Raumklima an.",
+          "general_away_when_on": "Eine einzige ausgewählte Entität mit dem Zustand ON aktiviert Abwesenheit auch bei erkannter Anwesenheit.",
+          "general_away_when_off": "Eine einzige ausgewählte Entität mit dem Zustand OFF aktiviert Abwesenheit auch bei erkannter Anwesenheit."
         }
       },
       "reconfigure": {
@@ -2364,7 +2366,9 @@
           "general_proximity_trackers": "Je Bewohner eine Home-Assistant-Person oder einen GPS-Tracker auswählen.",
           "general_occupied_radius_m": "Das Zuhause gilt als bewohnt, solange sich jemand innerhalb dieser Entfernung befindet.",
           "general_arrival_radius_m": "Die Ankunftsvorbereitung startet, sobald die erste Person in den Radius zurückkehrt, nachdem alle außerhalb waren.",
-          "show_room_smileys": "Zeigt neben jedem Raumnamen Smileys für das Raumklima an."
+          "show_room_smileys": "Zeigt neben jedem Raumnamen Smileys für das Raumklima an.",
+          "general_away_when_on": "Eine einzige ausgewählte Entität mit dem Zustand ON aktiviert Abwesenheit auch bei erkannter Anwesenheit.",
+          "general_away_when_off": "Eine einzige ausgewählte Entität mit dem Zustand OFF aktiviert Abwesenheit auch bei erkannter Anwesenheit."
         }
       },
       "room_occupancy": {

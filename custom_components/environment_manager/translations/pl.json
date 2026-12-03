@@ -301,7 +301,9 @@
           "general_proximity_trackers": "Wybierz osobę w Home Assistant lub lokalizator GPS dla każdego domownika.",
           "general_occupied_radius_m": "Dom jest uznawany za zajęty, dopóki ktoś przebywa w tej odległości.",
           "general_arrival_radius_m": "Przygotowanie zaczyna się, gdy pierwszy domownik wróci do strefy po tym, jak wszyscy byli poza nią.",
-          "show_room_smileys": "Obok nazwy każdego pomieszczenia pokazuje emotikony opisujące panujące w nim warunki."
+          "show_room_smileys": "Obok nazwy każdego pomieszczenia pokazuje emotikony opisujące panujące w nim warunki.",
+          "general_away_when_on": "Stan ON jednej wybranej encji wystarczy, aby włączyć tryb Poza domem nawet po wykryciu obecności.",
+          "general_away_when_off": "Stan OFF jednej wybranej encji wystarczy, aby włączyć tryb Poza domem nawet po wykryciu obecności."
         }
       },
       "reconfigure": {
@@ -2364,7 +2366,9 @@
           "general_proximity_trackers": "Wybierz osobę w Home Assistant lub lokalizator GPS dla każdego domownika.",
           "general_occupied_radius_m": "Dom jest uznawany za zajęty, dopóki ktoś przebywa w tej odległości.",
           "general_arrival_radius_m": "Przygotowanie zaczyna się, gdy pierwszy domownik wróci do strefy po tym, jak wszyscy byli poza nią.",
-          "show_room_smileys": "Obok nazwy każdego pomieszczenia pokazuje emotikony opisujące panujące w nim warunki."
+          "show_room_smileys": "Obok nazwy każdego pomieszczenia pokazuje emotikony opisujące panujące w nim warunki.",
+          "general_away_when_on": "Stan ON jednej wybranej encji wystarczy, aby włączyć tryb Poza domem nawet po wykryciu obecności.",
+          "general_away_when_off": "Stan OFF jednej wybranej encji wystarczy, aby włączyć tryb Poza domem nawet po wykryciu obecności."
         }
       },
       "room_occupancy": {

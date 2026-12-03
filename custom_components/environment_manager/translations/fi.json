@@ -301,7 +301,9 @@
           "general_proximity_trackers": "Valitse kullekin asukkaalle Home Assistantin henkilö tai GPS-paikannin.",
           "general_occupied_radius_m": "Koti katsotaan asutuksi niin kauan kuin joku on tällä etäisyydellä.",
           "general_arrival_radius_m": "Valmistelu alkaa, kun ensimmäinen asukas palaa alueelle kaikkien oltua sen ulkopuolella.",
-          "show_room_smileys": "Näyttää huoneen olosuhteita kuvaavat hymiöt kunkin huoneen nimen vieressä."
+          "show_room_smileys": "Näyttää huoneen olosuhteita kuvaavat hymiöt kunkin huoneen nimen vieressä.",
+          "general_away_when_on": "Yksi tilassa ON oleva valittu entiteetti riittää ottamaan Poissa-tilan käyttöön, vaikka läsnäolo havaittaisiin.",
+          "general_away_when_off": "Yksi tilassa OFF oleva valittu entiteetti riittää ottamaan Poissa-tilan käyttöön, vaikka läsnäolo havaittaisiin."
         }
       },
       "reconfigure": {
@@ -2364,7 +2366,9 @@
           "general_proximity_trackers": "Valitse kullekin asukkaalle Home Assistantin henkilö tai GPS-paikannin.",
           "general_occupied_radius_m": "Koti katsotaan asutuksi niin kauan kuin joku on tällä etäisyydellä.",
           "general_arrival_radius_m": "Valmistelu alkaa, kun ensimmäinen asukas palaa alueelle kaikkien oltua sen ulkopuolella.",
-          "show_room_smileys": "Näyttää huoneen olosuhteita kuvaavat hymiöt kunkin huoneen nimen vieressä."
+          "show_room_smileys": "Näyttää huoneen olosuhteita kuvaavat hymiöt kunkin huoneen nimen vieressä.",
+          "general_away_when_on": "Yksi tilassa ON oleva valittu entiteetti riittää ottamaan Poissa-tilan käyttöön, vaikka läsnäolo havaittaisiin.",
+          "general_away_when_off": "Yksi tilassa OFF oleva valittu entiteetti riittää ottamaan Poissa-tilan käyttöön, vaikka läsnäolo havaittaisiin."
         }
       },
       "room_occupancy": {
