@@ -246,3 +246,9 @@ class EquipmentEntity:
     def _equipment_update(self):
         if self._state_writes is not None:
             self._state_writes.request(self)
+
+    # The UI and automations still receive all live attributes. Recorder
+    # does not need the duplicated controller payload and help text.
+    _unrecorded_attributes = frozenset({
+        "controller_status", "configuration_help", "configuration_help_locales",
+    })

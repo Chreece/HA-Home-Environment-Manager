@@ -198,3 +198,5 @@ class AirQualityRecommendation(SensorEntity):
         self._dashboard_revision += 1
         self.async_write_ha_state()
 
+    # The dashboard revision is a live invalidation token, not history.
+    _unrecorded_attributes = frozenset({"dashboard_revision"})
