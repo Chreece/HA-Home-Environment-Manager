@@ -17,14 +17,6 @@ class EquipmentEntity:
     _attr_has_entity_name = False
     _attr_should_poll = False
 
-    # Keep the complete live payload for dashboards and automations, but do
-    # not persist redundant copies of volatile controller telemetry or help
-    # text on every equipment entity. The dedicated controller status sensor
-    # still publishes its own individual historical control metrics.
-    _unrecorded_attributes = frozenset({
-        "controller_status", "configuration_help", "configuration_help_locales",
-    })
-
     def _equipment_init(self, manager, spec, key, *, operating_mode=None):
         self._manager, self._spec, self._key = manager, spec, key
         self._operating_mode = operating_mode
@@ -254,3 +246,9 @@ class EquipmentEntity:
     def _equipment_update(self):
         if self._state_writes is not None:
             self._state_writes.request(self)
+
+    # The UI and automations still receive all live attributes. Recorder
+    # does not need the duplicated controller payload and help text.
+    _unrecorded_attributes = frozenset({
+        "controller_status", "configuration_help", "configuration_help_locales",
+    })
