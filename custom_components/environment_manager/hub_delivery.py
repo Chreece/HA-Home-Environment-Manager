@@ -155,6 +155,24 @@ async def async_submit_hub(hass: Any, payload: dict[str, Any], *, on_accepted=No
     return True
 
 
+async def async_cancel_hub_job(hass: Any, job_id: str) -> None:
+    """Cancel an owned Hub job, or succeed if it already left the queue.
+
+    Hub uses a validation error, not a status response, when the exact job
+    is no longer active or pending. Other exceptions must remain retryable.
+    """
+    try:
+        await async_call_notification(hass, HUB_DOMAIN, "cancel", {"job_id": job_id})
+    except (NotificationDeliveryUnavailable, asyncio.CancelledError):
+        raise
+    except Exception as err:
+        from homeassistant.exceptions import ServiceValidationError
+
+        if not (isinstance(err, ServiceValidationError)
+                and str(err) == f"Unknown active or pending job_id: {job_id}"):
+            raise
+
+
 async def async_system_notification(hass: Any, title: str, message: str, area_id: str) -> bool:
     """Final, built-in visual fallback when configured direct outputs fail."""
     if not delivery_allowed(hass):

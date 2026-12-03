@@ -18,6 +18,7 @@ import hashlib
 import logging
 import math
 import re
+from time import monotonic
 from typing import Any
 
 from .const import (
@@ -58,6 +59,8 @@ _LEVELS = {"critical": 3, "error": 2, "warning": 1}
 # Zigbee/source disconnects require independent, time-confirmed availability
 # alerts. Native manufacturer fault signatures intentionally remain separate.
 OFFLINE_NOTICE_DELAY_SECONDS = 180
+# Genuine Hub errors must not be retried on each controller state write.
+_HUB_CANCEL_RETRY_DELAYS = (30, 60, 120, 240, 480, 600)
 
 
 def _text(value: Any, limit: int = 160) -> str:
@@ -393,6 +396,7 @@ class NativeDeviceFaultMonitor:
         self._native_notified: dict[str, str] = {}
         self._queued_jobs: dict[str, dict] = {}
         self._cancelling_jobs: set[str] = set()
+        self._cancel_retry: dict[str, tuple[int, float]] = {}
         self._store = None
         self._store_restored = False
         self._store_lock = asyncio.Lock()
@@ -481,8 +485,10 @@ class NativeDeviceFaultMonitor:
             return
         if not self.hass.services.has_service("announcement_hub", "cancel"):
             return
+        now = monotonic()
         for job_id, job in tuple(self._queued_jobs.items()):
-            if job_id in self._cancelling_jobs:
+            retry = self._cancel_retry.get(job_id)
+            if job_id in self._cancelling_jobs or (retry is not None and now < retry[1]):
                 continue
             spec = self._specs.get(job.get("controller"))
             current = (self.notice_marker(spec, job.get("kind")) if spec is not None
@@ -497,20 +503,31 @@ class NativeDeviceFaultMonitor:
             )
             self._tasks.add(task)
             task.add_done_callback(self._tasks.discard)
+            # Also release the in-flight marker if cancelled before the task
+            # first runs (its coroutine's finally block would not execute).
+            task.add_done_callback(lambda _task, job_id=job_id: self._cancelling_jobs.discard(job_id))
 
     async def _cancel_notice(self, job_id: str) -> None:
+        from .hub_delivery import async_cancel_hub_job
+
         try:
-            await self.hass.services.async_call(
-                "announcement_hub", "cancel", {"job_id": job_id}, blocking=True,
-            )
-            self._queued_jobs.pop(job_id, None)
-            await self._save_notices()
+            await async_cancel_hub_job(self.hass, job_id)
+        except NotificationDeliveryUnavailable:
+            return  # Do not back off or log for a normal HA lifecycle transition.
         except asyncio.CancelledError:
             raise
         except Exception:
-            _LOGGER.warning("Unable to cancel obsolete HEM Hub notice %s", job_id, exc_info=True)
-        finally:
-            self._cancelling_jobs.discard(job_id)
+            prior = self._cancel_retry.get(job_id)
+            index = min(prior[0] + 1, len(_HUB_CANCEL_RETRY_DELAYS) - 1) if prior else 0
+            delay = _HUB_CANCEL_RETRY_DELAYS[index]
+            self._cancel_retry[job_id] = (index, monotonic() + delay)
+            log = _LOGGER.debug if prior else _LOGGER.warning
+            log("Unable to cancel obsolete HEM Hub notice %s; retry no sooner than %ss",
+                job_id, delay, exc_info=True)
+        else:
+            self._queued_jobs.pop(job_id, None)
+            self._cancel_retry.pop(job_id, None)
+            await self._save_notices()
 
     def start(self) -> None:
         if is_stopping(self.hass):
@@ -538,6 +555,7 @@ class NativeDeviceFaultMonitor:
         self._native_notified.clear()
         self._queued_jobs.clear()
         self._cancelling_jobs.clear()
+        self._cancel_retry.clear()
         self._offline_logged.clear()
         self._specs.clear()
         self._by_entity.clear()

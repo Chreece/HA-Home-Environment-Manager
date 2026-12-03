@@ -29,7 +29,12 @@ def stub(name, **values):
     return module
 
 
+class ServiceValidationError(Exception):
+    pass
+
+
 ha = stub("homeassistant", __path__=[])
+stub("homeassistant.exceptions", ServiceValidationError=ServiceValidationError)
 helpers = stub("homeassistant.helpers", __path__=[])
 areas = stub("homeassistant.helpers.area_registry", async_get=lambda hass: N(
     async_get_area=lambda area: N(name="Living room") if area == "room" else None))
@@ -242,6 +247,104 @@ class NotificationLifecycleTests(unittest.IsolatedAsyncioTestCase):
         manager.hass.hub_installed = True
         manager.hass.services.after_call = lambda: setattr(manager.hass, "state", "stopping")
         self.assertTrue(await hub.async_submit_hub(manager.hass, {"text": "Message"}))
+
+    def _fault_cancellation_fixture(self):
+        manager, spec, _ = fixture()
+        monitor = faults.NativeDeviceFaultMonitor(manager)
+        monitor.active = True
+        monitor._specs[spec.identifier] = spec
+        monitor._store = N()
+        monitor._store_restored = True
+        snapshots = []
+
+        async def save(data):
+            snapshots.append(data)
+
+        monitor._store.async_save = save
+        return monitor, spec, snapshots
+
+    async def _reconcile_and_drain(self, monitor):
+        monitor.reconcile_queued_notices()
+        await asyncio.gather(*monitor._tasks)
+
+    async def test_completed_hub_job_is_retired_and_never_resubmitted(self):
+        monitor, spec, snapshots = self._fault_cancellation_fixture()
+        job_id = "1" * 32
+        cancel = ("announcement_hub", "cancel")
+        services = monitor.hass.services
+
+        def job_already_completed():
+            raise ServiceValidationError(f"Unknown active or pending job_id: {job_id}")
+
+        services.after_call = job_already_completed
+        # A missing Hub route is not proof the job is gone.
+        await monitor.remember_job(spec, "native_fault", "cleared", job_id)
+        self.assertIn(job_id, snapshots[-1]["queued_jobs"])
+        self.assertEqual(services.calls, [])
+        services.available.add(cancel)
+        with self.assertNoLogs(faults._LOGGER, level="WARNING"):
+            await self._reconcile_and_drain(monitor)
+            for _ in range(12):
+                await self._reconcile_and_drain(monitor)
+        self.assertEqual(services.calls, [(*cancel, {"job_id": job_id}, {"blocking": True})])
+        self.assertEqual(snapshots[-1]["queued_jobs"], {})
+        self.assertFalse(monitor._cancelling_jobs)
+
+    async def test_cancel_retries_real_errors_with_backoff_and_one_warning(self):
+        monitor, spec, snapshots = self._fault_cancellation_fixture()
+        job_id = "2" * 32
+        cancel = ("announcement_hub", "cancel")
+        services = monitor.hass.services
+        services.available.add(cancel)
+
+        def unrelated_validation_error():
+            # Only the exact Hub terminal result for this job can retire it.
+            raise ServiceValidationError("Unknown active or pending job_id: other-job")
+
+        services.after_call = unrelated_validation_error
+        with patch.object(faults, "monotonic", return_value=100) as clock:
+            with self.assertLogs(faults._LOGGER, level="WARNING") as warnings:
+                await monitor.remember_job(spec, "native_fault", "cleared", job_id)
+                await asyncio.gather(*monitor._tasks)
+                for _ in range(15):
+                    await self._reconcile_and_drain(monitor)
+                self.assertEqual(len(services.calls), 1)
+                self.assertIn(job_id, snapshots[-1]["queued_jobs"])
+                for now, delay in ((130, 60), (190, 120), (310, 240), (550, 480),
+                                   (1030, 600), (1630, 600), (2230, 600)):
+                    clock.return_value = now - 1
+                    await self._reconcile_and_drain(monitor)
+                    before = len(services.calls)
+                    clock.return_value = now
+                    await self._reconcile_and_drain(monitor)
+                    self.assertEqual(len(services.calls), before + 1)
+                    self.assertEqual(monitor._cancel_retry[job_id][1], now + delay)
+                self.assertEqual(len(warnings.output), 1)
+            services.after_call = None
+            clock.return_value = 2830
+            await self._reconcile_and_drain(monitor)
+            self.assertEqual(snapshots[-1]["queued_jobs"], {})
+            self.assertFalse(monitor._cancel_retry)
+
+    async def test_hub_cancel_honors_timeout_and_never_cancels_current_notice(self):
+        monitor, spec, _ = self._fault_cancellation_fixture()
+        stale_id, current_id = "3" * 32, "4" * 32
+        cancel = ("announcement_hub", "cancel")
+        services = monitor.hass.services
+        monitor._fingerprints[spec.identifier] = (("climate.unit", "fault", "", "error"),)
+        marker = monitor.notice_marker(spec, "native_fault")
+        self.assertIsNotNone(marker)
+        await monitor.remember_job(spec, "native_fault", marker, current_id)
+        await monitor.remember_job(spec, "native_fault", "cleared", stale_id)
+        services.available.add(cancel)
+        services.stalled.add(cancel)
+        with patch.object(delivery, "DIRECT_RESPONSE_TIMEOUT", .01):
+            with self.assertLogs(faults._LOGGER, level="WARNING"):
+                await asyncio.wait_for(self._reconcile_and_drain(monitor), .5)
+        self.assertEqual([data["job_id"] for _, _, data, _ in services.calls], [stale_id])
+        self.assertEqual(services.cancelled, [cancel])
+        self.assertEqual(set(monitor._queued_jobs), {stale_id, current_id})
+        self.assertIn(stale_id, monitor._cancel_retry)
 
     async def test_fault_quiesce_cancels_all_work_and_shutdown_drains_it(self):
         manager, _, _ = fixture()
