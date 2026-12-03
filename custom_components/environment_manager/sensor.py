@@ -50,6 +50,9 @@ class AirQualityRecommendation(SensorEntity):
     _attr_translation_key = "recommendation"
     _attr_device_class = SensorDeviceClass.ENUM
     _attr_options = ["open", "close", "idle", "blocked"]
+    # The revision is a live dashboard invalidation token, not history.
+    # Retain the actual recommendation state, reasons and window actions.
+    _unrecorded_attributes = frozenset({"dashboard_revision"})
     # icons.json supplies distinct Home Assistant icons for open/close/idle/blocked.
     _attr_should_poll = False
 
