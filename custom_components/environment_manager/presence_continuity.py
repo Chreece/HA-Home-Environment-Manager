@@ -151,7 +151,7 @@ class PresenceContinuity:
             self._changed()
 
         current, _, sources = home_presence(
-            self.hass, {**config, "away_cooldown_minutes": 0}
+            self.hass, {**config, "away_cooldown_minutes": 0}, apply_away_override=False
         )
         if current == "home":
             if self._since is not None:

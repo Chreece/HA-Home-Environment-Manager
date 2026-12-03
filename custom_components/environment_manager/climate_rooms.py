@@ -66,6 +66,7 @@ def gather(hass:Any,room:Any,settings:dict,*,prior_mode:str|None=None,
     tracker_ids=settings.get("away_entities",[])
     if not isinstance(tracker_ids,list): tracker_ids=[]
     trackers=[e for e in tracker_ids if isinstance(e,str) and e.startswith(("person.","device_tracker.","binary_sensor."))]
+    from .away_override import AWAY_OVERRIDE_REASON
     shared = isinstance(global_presence,dict) and bool(global_presence)
     if shared:
         from .occupancy_policy import room_presence, home_presence
@@ -235,6 +236,12 @@ def gather(hass:Any,room:Any,settings:dict,*,prior_mode:str|None=None,
         and getattr(item, "available", False) is True
     ]
     co2_values = [value for value in co2_values if value is not None]
+    forced_away = home_reason == AWAY_OVERRIDE_REASON
+    if forced_away and arrival_preparation:
+        arrival_preparation = {
+            **arrival_preparation, "arrival_preparing": False,
+            "arrival_preparation_expires_at": None, "room_preparation_deadline": None,
+        }
     preparing_room = bool(arrival_preparation and arrival_preparation.get("room_preparation_deadline"))
     door = observe_room_door(
         hass, area, settings, occupancy=profile_occupied,
@@ -252,7 +259,8 @@ def gather(hass:Any,room:Any,settings:dict,*,prior_mode:str|None=None,
     result=policy(settings,temp_c=temp,capability=cap,at_home="home" if preparing_room else at_home,
                   occupied="occupied" if preparing_room else profile_occupied,sleeping=sleeping,
                   door_eco_active=door["eco_active"],
-                  manual_profile=settings.get("manual_profile"),prior_mode=prior_mode,
+                  manual_profile="away" if forced_away else settings.get("manual_profile"),
+                  prior_mode=prior_mode,
                   window_safe=window_safe,comfort_target_c=comfort_target_c,
                   comfort_humidity_rh=comfort_rh,
                   preparing_arrival=bool(arrival_preparation and
@@ -295,6 +303,7 @@ def gather(hass:Any,room:Any,settings:dict,*,prior_mode:str|None=None,
         "reason":result.reason,"controller":result.controller,
         "occupancy":occupied,"occupancy_evidence":occ_reason,
         "presence_entities":sensors,"away":at_home,"away_evidence":home_reason,
+        "forced_away":forced_away,
         "absence_delay_minutes":settings.get("unoccupied_delay_minutes",10),
         "sleep_schedule_active":sleeping,"sleep_schedule_evidence":sleep_evidence,
         "sleeping":sleeping if sleep_verified else None,

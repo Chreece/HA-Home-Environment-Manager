@@ -238,7 +238,9 @@
           "general_proximity_trackers": "Moradores a localizar",
           "general_occupied_radius_m": "Raio de presença (m, 0 = desativado)",
           "general_arrival_radius_m": "Raio de preparação (m, 0 = desativado)",
-          "show_room_smileys": "Mostrar emojis dos cômodos"
+          "show_room_smileys": "Mostrar emojis dos cômodos",
+          "general_away_when_on": "Forçar o modo Ausente se alguma entidade estiver em ON",
+          "general_away_when_off": "Forçar o modo Ausente se alguma entidade estiver em OFF"
         },
         "data_description": {
           "weather_entities": "Selecione: Clima e alertas · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -299,7 +301,9 @@
           "general_proximity_trackers": "Escolha uma pessoa do Home Assistant ou um rastreador GPS por morador.",
           "general_occupied_radius_m": "A casa é considerada ocupada enquanto alguém estiver dentro dessa distância.",
           "general_arrival_radius_m": "A preparação começa quando o primeiro morador entra no raio depois de todos terem ficado fora.",
-          "show_room_smileys": "Mostra ao lado do nome de cada cômodo emojis que indicam as condições do ambiente."
+          "show_room_smileys": "Mostra ao lado do nome de cada cômodo emojis que indicam as condições do ambiente.",
+          "general_away_when_on": "Uma única entidade selecionada no estado ON ativa o modo Ausente, mesmo que haja presença.",
+          "general_away_when_off": "Uma única entidade selecionada no estado OFF ativa o modo Ausente, mesmo que haja presença."
         }
       },
       "reconfigure": {
@@ -2297,7 +2301,9 @@
           "general_proximity_trackers": "Moradores a localizar",
           "general_occupied_radius_m": "Raio de presença (m, 0 = desativado)",
           "general_arrival_radius_m": "Raio de preparação (m, 0 = desativado)",
-          "show_room_smileys": "Mostrar emojis dos cômodos"
+          "show_room_smileys": "Mostrar emojis dos cômodos",
+          "general_away_when_on": "Forçar o modo Ausente se alguma entidade estiver em ON",
+          "general_away_when_off": "Forçar o modo Ausente se alguma entidade estiver em OFF"
         },
         "data_description": {
           "weather_entities": "Selecione: Clima e alertas · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -2360,7 +2366,9 @@
           "general_proximity_trackers": "Escolha uma pessoa do Home Assistant ou um rastreador GPS por morador.",
           "general_occupied_radius_m": "A casa é considerada ocupada enquanto alguém estiver dentro dessa distância.",
           "general_arrival_radius_m": "A preparação começa quando o primeiro morador entra no raio depois de todos terem ficado fora.",
-          "show_room_smileys": "Mostra ao lado do nome de cada cômodo emojis que indicam as condições do ambiente."
+          "show_room_smileys": "Mostra ao lado do nome de cada cômodo emojis que indicam as condições do ambiente.",
+          "general_away_when_on": "Uma única entidade selecionada no estado ON ativa o modo Ausente, mesmo que haja presença.",
+          "general_away_when_off": "Uma única entidade selecionada no estado OFF ativa o modo Ausente, mesmo que haja presença."
         }
       },
       "room_occupancy": {

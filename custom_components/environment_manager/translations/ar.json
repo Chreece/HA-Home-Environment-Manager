@@ -238,7 +238,9 @@
           "general_proximity_trackers": "السكان المراد تتبّعهم",
           "general_occupied_radius_m": "نطاق الإشغال (م، 0 = معطّل)",
           "general_arrival_radius_m": "نطاق التجهيز (م، 0 = معطّل)",
-          "show_room_smileys": "إظهار الوجوه التعبيرية للغرف"
+          "show_room_smileys": "إظهار الوجوه التعبيرية للغرف",
+          "general_away_when_on": "فرض وضع الغياب إذا كان أي كيان في حالة ON",
+          "general_away_when_off": "فرض وضع الغياب إذا كان أي كيان في حالة OFF"
         },
         "data_description": {
           "weather_entities": "اختر: الطقس والتحذيرات · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -299,7 +301,9 @@
           "general_proximity_trackers": "اختر شخصًا من Home Assistant أو جهاز تتبّع GPS لكل ساكن.",
           "general_occupied_radius_m": "يُعتبر المنزل مشغولًا ما دام أحد السكان ضمن هذه المسافة.",
           "general_arrival_radius_m": "يبدأ التجهيز عند دخول أول ساكن بعد أن كان الجميع خارج النطاق.",
-          "show_room_smileys": "عرض وجوه تعبّر عن ظروف الغرفة بجانب اسم كل غرفة."
+          "show_room_smileys": "عرض وجوه تعبّر عن ظروف الغرفة بجانب اسم كل غرفة.",
+          "general_away_when_on": "تكفي حالة ON لكيان واحد لتفعيل وضع الغياب حتى مع رصد وجود أشخاص.",
+          "general_away_when_off": "تكفي حالة OFF لكيان واحد لتفعيل وضع الغياب حتى مع رصد وجود أشخاص."
         }
       },
       "reconfigure": {
@@ -2297,7 +2301,9 @@
           "general_proximity_trackers": "السكان المراد تتبّعهم",
           "general_occupied_radius_m": "نطاق الإشغال (م، 0 = معطّل)",
           "general_arrival_radius_m": "نطاق التجهيز (م، 0 = معطّل)",
-          "show_room_smileys": "إظهار الوجوه التعبيرية للغرف"
+          "show_room_smileys": "إظهار الوجوه التعبيرية للغرف",
+          "general_away_when_on": "فرض وضع الغياب إذا كان أي كيان في حالة ON",
+          "general_away_when_off": "فرض وضع الغياب إذا كان أي كيان في حالة OFF"
         },
         "data_description": {
           "weather_entities": "اختر: الطقس والتحذيرات · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -2360,7 +2366,9 @@
           "general_proximity_trackers": "اختر شخصًا من Home Assistant أو جهاز تتبّع GPS لكل ساكن.",
           "general_occupied_radius_m": "يُعتبر المنزل مشغولًا ما دام أحد السكان ضمن هذه المسافة.",
           "general_arrival_radius_m": "يبدأ التجهيز عند دخول أول ساكن بعد أن كان الجميع خارج النطاق.",
-          "show_room_smileys": "عرض وجوه تعبّر عن ظروف الغرفة بجانب اسم كل غرفة."
+          "show_room_smileys": "عرض وجوه تعبّر عن ظروف الغرفة بجانب اسم كل غرفة.",
+          "general_away_when_on": "تكفي حالة ON لكيان واحد لتفعيل وضع الغياب حتى مع رصد وجود أشخاص.",
+          "general_away_when_off": "تكفي حالة OFF لكيان واحد لتفعيل وضع الغياب حتى مع رصد وجود أشخاص."
         }
       },
       "room_occupancy": {

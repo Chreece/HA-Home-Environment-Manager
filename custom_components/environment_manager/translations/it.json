@@ -238,7 +238,9 @@
           "general_proximity_trackers": "Residenti da localizzare",
           "general_occupied_radius_m": "Raggio di presenza (m, 0 = disattivato)",
           "general_arrival_radius_m": "Raggio di preparazione (m, 0 = disattivato)",
-          "show_room_smileys": "Mostra le faccine delle stanze"
+          "show_room_smileys": "Mostra le faccine delle stanze",
+          "general_away_when_on": "Forza la modalità Assente se un’entità è nello stato ON",
+          "general_away_when_off": "Forza la modalità Assente se un’entità è nello stato OFF"
         },
         "data_description": {
           "weather_entities": "Seleziona: Meteo e allerte · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -299,7 +301,9 @@
           "general_proximity_trackers": "Scegli una persona di Home Assistant o un localizzatore GPS per ogni residente.",
           "general_occupied_radius_m": "La casa è considerata occupata finché qualcuno si trova entro questa distanza.",
           "general_arrival_radius_m": "La preparazione inizia quando rientra il primo residente dopo che tutti erano fuori dal raggio.",
-          "show_room_smileys": "Mostra accanto al nome di ogni stanza le faccine che ne descrivono le condizioni."
+          "show_room_smileys": "Mostra accanto al nome di ogni stanza le faccine che ne descrivono le condizioni.",
+          "general_away_when_on": "Basta un’entità selezionata nello stato ON per attivare la modalità Assente, anche se viene rilevata una presenza.",
+          "general_away_when_off": "Basta un’entità selezionata nello stato OFF per attivare la modalità Assente, anche se viene rilevata una presenza."
         }
       },
       "reconfigure": {
@@ -2297,7 +2301,9 @@
           "general_proximity_trackers": "Residenti da localizzare",
           "general_occupied_radius_m": "Raggio di presenza (m, 0 = disattivato)",
           "general_arrival_radius_m": "Raggio di preparazione (m, 0 = disattivato)",
-          "show_room_smileys": "Mostra le faccine delle stanze"
+          "show_room_smileys": "Mostra le faccine delle stanze",
+          "general_away_when_on": "Forza la modalità Assente se un’entità è nello stato ON",
+          "general_away_when_off": "Forza la modalità Assente se un’entità è nello stato OFF"
         },
         "data_description": {
           "weather_entities": "Seleziona: Meteo e allerte · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -2360,7 +2366,9 @@
           "general_proximity_trackers": "Scegli una persona di Home Assistant o un localizzatore GPS per ogni residente.",
           "general_occupied_radius_m": "La casa è considerata occupata finché qualcuno si trova entro questa distanza.",
           "general_arrival_radius_m": "La preparazione inizia quando rientra il primo residente dopo che tutti erano fuori dal raggio.",
-          "show_room_smileys": "Mostra accanto al nome di ogni stanza le faccine che ne descrivono le condizioni."
+          "show_room_smileys": "Mostra accanto al nome di ogni stanza le faccine che ne descrivono le condizioni.",
+          "general_away_when_on": "Basta un’entità selezionata nello stato ON per attivare la modalità Assente, anche se viene rilevata una presenza.",
+          "general_away_when_off": "Basta un’entità selezionata nello stato OFF per attivare la modalità Assente, anche se viene rilevata una presenza."
         }
       },
       "room_occupancy": {

@@ -238,7 +238,9 @@
           "general_proximity_trackers": "Personen für die Standorterfassung",
           "general_occupied_radius_m": "Anwesenheitsradius (m, 0 = aus)",
           "general_arrival_radius_m": "Vorbereitungsradius (m, 0 = aus)",
-          "show_room_smileys": "Raum-Smileys anzeigen"
+          "show_room_smileys": "Raum-Smileys anzeigen",
+          "general_away_when_on": "Abwesenheit erzwingen, wenn eine Entität ON ist",
+          "general_away_when_off": "Abwesenheit erzwingen, wenn eine Entität OFF ist"
         },
         "data_description": {
           "weather_entities": "Mindestens eine Wetterentität ist erforderlich. Regen, Gewitter, starker Wind und extreme Temperaturen verhindern das Öffnen. Der Schimmelindikator nutzt das aktuelle Attribut temperature (°C/°F) einer ausgewählten Wetterentität als Außentemperatur. Wähle einen Anbieter mit Temperaturwerten.",
@@ -299,7 +301,9 @@
           "general_proximity_trackers": "Je Bewohner eine Home-Assistant-Person oder einen GPS-Tracker auswählen.",
           "general_occupied_radius_m": "Das Zuhause gilt als bewohnt, solange sich jemand innerhalb dieser Entfernung befindet.",
           "general_arrival_radius_m": "Die Ankunftsvorbereitung startet, sobald die erste Person in den Radius zurückkehrt, nachdem alle außerhalb waren.",
-          "show_room_smileys": "Zeigt neben jedem Raumnamen Smileys für das Raumklima an."
+          "show_room_smileys": "Zeigt neben jedem Raumnamen Smileys für das Raumklima an.",
+          "general_away_when_on": "Eine einzige ausgewählte Entität mit dem Zustand ON aktiviert Abwesenheit auch bei erkannter Anwesenheit.",
+          "general_away_when_off": "Eine einzige ausgewählte Entität mit dem Zustand OFF aktiviert Abwesenheit auch bei erkannter Anwesenheit."
         }
       },
       "reconfigure": {
@@ -2297,7 +2301,9 @@
           "general_proximity_trackers": "Personen für die Standorterfassung",
           "general_occupied_radius_m": "Anwesenheitsradius (m, 0 = aus)",
           "general_arrival_radius_m": "Vorbereitungsradius (m, 0 = aus)",
-          "show_room_smileys": "Raum-Smileys anzeigen"
+          "show_room_smileys": "Raum-Smileys anzeigen",
+          "general_away_when_on": "Abwesenheit erzwingen, wenn eine Entität ON ist",
+          "general_away_when_off": "Abwesenheit erzwingen, wenn eine Entität OFF ist"
         },
         "data_description": {
           "weather_entities": "Mindestens eine Wetterentität ist erforderlich. Regen, Gewitter, starker Wind und extreme Temperaturen verhindern das Öffnen. Der Schimmelindikator nutzt das aktuelle Attribut temperature (°C/°F) einer ausgewählten Wetterentität als Außentemperatur. Wähle einen Anbieter mit Temperaturwerten.",
@@ -2360,7 +2366,9 @@
           "general_proximity_trackers": "Je Bewohner eine Home-Assistant-Person oder einen GPS-Tracker auswählen.",
           "general_occupied_radius_m": "Das Zuhause gilt als bewohnt, solange sich jemand innerhalb dieser Entfernung befindet.",
           "general_arrival_radius_m": "Die Ankunftsvorbereitung startet, sobald die erste Person in den Radius zurückkehrt, nachdem alle außerhalb waren.",
-          "show_room_smileys": "Zeigt neben jedem Raumnamen Smileys für das Raumklima an."
+          "show_room_smileys": "Zeigt neben jedem Raumnamen Smileys für das Raumklima an.",
+          "general_away_when_on": "Eine einzige ausgewählte Entität mit dem Zustand ON aktiviert Abwesenheit auch bei erkannter Anwesenheit.",
+          "general_away_when_off": "Eine einzige ausgewählte Entität mit dem Zustand OFF aktiviert Abwesenheit auch bei erkannter Anwesenheit."
         }
       },
       "room_occupancy": {

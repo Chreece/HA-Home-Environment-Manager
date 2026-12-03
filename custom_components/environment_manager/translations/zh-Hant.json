@@ -238,7 +238,9 @@
           "general_proximity_trackers": "要定位的住戶",
           "general_occupied_radius_m": "判定有人在家的半徑（公尺，0 表示關閉）",
           "general_arrival_radius_m": "到家準備半徑（公尺，0 表示關閉）",
-          "show_room_smileys": "顯示房間表情"
+          "show_room_smileys": "顯示房間表情",
+          "general_away_when_on": "任一實體處於 ON 時強制使用離家模式",
+          "general_away_when_off": "任一實體處於 OFF 時強制使用離家模式"
         },
         "data_description": {
           "weather_entities": "請選擇: 天氣與警報 · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -299,7 +301,9 @@
           "general_proximity_trackers": "為每位住戶選擇一個 Home Assistant 人員實體或 GPS 追蹤器。",
           "general_occupied_radius_m": "只要有人在此距離內，就視為家中有人。",
           "general_arrival_radius_m": "所有人都在半徑外後，第一位住戶進入範圍時便開始到家準備。",
-          "show_room_smileys": "在每個房間名稱旁顯示代表室內狀況的表情。"
+          "show_room_smileys": "在每個房間名稱旁顯示代表室內狀況的表情。",
+          "general_away_when_on": "只要一個選取的實體處於 ON 狀態，即使偵測到有人在家，也會啟用離家模式。",
+          "general_away_when_off": "只要一個選取的實體處於 OFF 狀態，即使偵測到有人在家，也會啟用離家模式。"
         }
       },
       "reconfigure": {
@@ -2297,7 +2301,9 @@
           "general_proximity_trackers": "要定位的住戶",
           "general_occupied_radius_m": "判定有人在家的半徑（公尺，0 表示關閉）",
           "general_arrival_radius_m": "到家準備半徑（公尺，0 表示關閉）",
-          "show_room_smileys": "顯示房間表情"
+          "show_room_smileys": "顯示房間表情",
+          "general_away_when_on": "任一實體處於 ON 時強制使用離家模式",
+          "general_away_when_off": "任一實體處於 OFF 時強制使用離家模式"
         },
         "data_description": {
           "weather_entities": "請選擇: 天氣與警報 · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -2360,7 +2366,9 @@
           "general_proximity_trackers": "為每位住戶選擇一個 Home Assistant 人員實體或 GPS 追蹤器。",
           "general_occupied_radius_m": "只要有人在此距離內，就視為家中有人。",
           "general_arrival_radius_m": "所有人都在半徑外後，第一位住戶進入範圍時便開始到家準備。",
-          "show_room_smileys": "在每個房間名稱旁顯示代表室內狀況的表情。"
+          "show_room_smileys": "在每個房間名稱旁顯示代表室內狀況的表情。",
+          "general_away_when_on": "只要一個選取的實體處於 ON 狀態，即使偵測到有人在家，也會啟用離家模式。",
+          "general_away_when_off": "只要一個選取的實體處於 OFF 狀態，即使偵測到有人在家，也會啟用離家模式。"
         }
       },
       "room_occupancy": {

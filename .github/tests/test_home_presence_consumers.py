@@ -360,6 +360,24 @@ class CrossRoomArrivalTests(unittest.IsolatedAsyncioTestCase):
             self.hass, AREA, self.config["climate_rooms"][AREA], plan, self.device,
         )
 
+    async def test_configured_away_suspends_arrival_without_extending_deadline(self):
+        override = "input_boolean.trip"
+        self.config["occupancy_global"]["away_when_on"] = [override]
+        self.hass.put(override, "off")
+        await self.helper.async_prepare()
+        deadline = self.helper.expires_at
+        self.assertTrue(self.plan()["arrival_preparing"])
+        self.hass.put(override, "on")
+        self.helper.observe_current()
+        facts = self.plan()
+        self.assertEqual(self.profile(facts), "away")
+        self.assertFalse(facts["arrival_preparing"])
+        self.assertFalse(self.helper.rooms.enabled(AREA))
+        self.assertEqual(self.helper.expires_at, deadline)
+        self.hass.put(override, "off")
+        self.assertTrue(self.plan()["arrival_preparing"])
+        self.assertEqual(self.helper.expires_at, deadline)
+
     async def test_other_room_tracker_governs_prepare_and_expiry_without_changing_room_presence(self):
         original = deepcopy(self.config)
         cached = deepcopy(self.cached)

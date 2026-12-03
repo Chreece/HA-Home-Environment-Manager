@@ -238,7 +238,9 @@
           "general_proximity_trackers": "Residentes que se localizarán",
           "general_occupied_radius_m": "Radio de ocupación (m, 0 = desactivado)",
           "general_arrival_radius_m": "Radio de preparación (m, 0 = desactivado)",
-          "show_room_smileys": "Mostrar emoticonos de las habitaciones"
+          "show_room_smileys": "Mostrar emoticonos de las habitaciones",
+          "general_away_when_on": "Forzar el modo Ausente si alguna entidad está en ON",
+          "general_away_when_off": "Forzar el modo Ausente si alguna entidad está en OFF"
         },
         "data_description": {
           "weather_entities": "Se requiere al menos una entidad meteorológica. La lluvia, las tormentas, el viento fuerte y las temperaturas extremas impiden abrir. El indicador de moho obtiene la temperatura exterior del atributo temperature (°C/°F) de una entidad meteorológica seleccionada. Elige una fuente que proporcione la temperatura.",
@@ -299,7 +301,9 @@
           "general_proximity_trackers": "Elige una persona de Home Assistant o un localizador GPS por residente.",
           "general_occupied_radius_m": "La casa se considera ocupada mientras alguien esté dentro de esta distancia.",
           "general_arrival_radius_m": "La preparación comienza cuando entra el primer residente después de que todos hayan estado fuera del radio.",
-          "show_room_smileys": "Muestra junto al nombre de cada habitación emoticonos que indican sus condiciones."
+          "show_room_smileys": "Muestra junto al nombre de cada habitación emoticonos que indican sus condiciones.",
+          "general_away_when_on": "Basta con que una entidad seleccionada esté en ON para activar el modo Ausente, aunque se detecte presencia.",
+          "general_away_when_off": "Basta con que una entidad seleccionada esté en OFF para activar el modo Ausente, aunque se detecte presencia."
         }
       },
       "reconfigure": {
@@ -2297,7 +2301,9 @@
           "general_proximity_trackers": "Residentes que se localizarán",
           "general_occupied_radius_m": "Radio de ocupación (m, 0 = desactivado)",
           "general_arrival_radius_m": "Radio de preparación (m, 0 = desactivado)",
-          "show_room_smileys": "Mostrar emoticonos de las habitaciones"
+          "show_room_smileys": "Mostrar emoticonos de las habitaciones",
+          "general_away_when_on": "Forzar el modo Ausente si alguna entidad está en ON",
+          "general_away_when_off": "Forzar el modo Ausente si alguna entidad está en OFF"
         },
         "data_description": {
           "weather_entities": "Se requiere al menos una entidad meteorológica. La lluvia, las tormentas, el viento fuerte y las temperaturas extremas impiden abrir. El indicador de moho obtiene la temperatura exterior del atributo temperature (°C/°F) de una entidad meteorológica seleccionada. Elige una fuente que proporcione la temperatura.",
@@ -2360,7 +2366,9 @@
           "general_proximity_trackers": "Elige una persona de Home Assistant o un localizador GPS por residente.",
           "general_occupied_radius_m": "La casa se considera ocupada mientras alguien esté dentro de esta distancia.",
           "general_arrival_radius_m": "La preparación comienza cuando entra el primer residente después de que todos hayan estado fuera del radio.",
-          "show_room_smileys": "Muestra junto al nombre de cada habitación emoticonos que indican sus condiciones."
+          "show_room_smileys": "Muestra junto al nombre de cada habitación emoticonos que indican sus condiciones.",
+          "general_away_when_on": "Basta con que una entidad seleccionada esté en ON para activar el modo Ausente, aunque se detecte presencia.",
+          "general_away_when_off": "Basta con que una entidad seleccionada esté en OFF para activar el modo Ausente, aunque se detecte presencia."
         }
       },
       "room_occupancy": {

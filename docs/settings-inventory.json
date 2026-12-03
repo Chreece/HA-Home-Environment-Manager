@@ -10,7 +10,7 @@
   ],
   "counts": {
     "native_catalog": 184,
-    "form_catalog": 752,
+    "form_catalog": 756,
     "dynamic_door": 4,
     "dynamic_device": 7,
     "dynamic_mode_target": 18,
@@ -24,7 +24,7 @@
     },
     "home_option_keys": {
       "advanced": 18,
-      "basic": 41,
+      "basic": 43,
       "expert": 2
     },
     "room_source_groups": {
@@ -259,6 +259,8 @@
       "away_windows_target_people": "basic",
       "general_arrival_radius_m": "basic",
       "general_away_cooldown_minutes": "basic",
+      "general_away_when_on": "basic",
+      "general_away_when_off": "basic",
       "general_home_policy": "basic",
       "general_home_trackers": "basic",
       "general_occupied_radius_m": "basic",
@@ -422,6 +424,8 @@
         "away_windows_delivery_channels",
         "away_windows_target_people",
         "general_away_cooldown_minutes",
+        "general_away_when_on",
+        "general_away_when_off",
         "general_home_policy",
         "general_home_trackers",
         "general_occupied_rooms_attribute",
@@ -696,7 +700,7 @@
       "same_property_options_alias": null,
       "catalog_path": "strings.json/entity/number/global_threshold_min_outdoor_temp",
       "literal_references": [
-        "custom_components/environment_manager/room_setup.py:699"
+        "custom_components/environment_manager/room_setup.py:722"
       ],
       "consumer_status": "capability_and_registry_dependent_native_control"
     },
@@ -2586,7 +2590,7 @@
       "literal_references": [
         "custom_components/environment_manager/const.py:11",
         "custom_components/environment_manager/door_coordination.py:177",
-        "custom_components/environment_manager/equipment_model.py:1231",
+        "custom_components/environment_manager/equipment_model.py:1236",
         "custom_components/environment_manager/equipment_power_switch.py:657"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
@@ -2741,7 +2745,7 @@
         "custom_components/environment_manager/ai_rewrite.py:101",
         "custom_components/environment_manager/ai_rewrite.py:263",
         "custom_components/environment_manager/aqi_sources.py:90",
-        "custom_components/environment_manager/away_windows.py:212"
+        "custom_components/environment_manager/away_windows.py:213"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -3086,7 +3090,7 @@
         "custom_components/environment_manager/dashboard.py:251",
         "custom_components/environment_manager/device_controls.py:103",
         "custom_components/environment_manager/device_controls.py:107",
-        "custom_components/environment_manager/equipment_model.py:1339"
+        "custom_components/environment_manager/equipment_model.py:1344"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -3189,7 +3193,7 @@
         "custom_components/environment_manager/device_controls.py:103",
         "custom_components/environment_manager/device_controls.py:107",
         "custom_components/environment_manager/mold_control_demand.py:65",
-        "custom_components/environment_manager/room_setup.py:691"
+        "custom_components/environment_manager/room_setup.py:714"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -3240,8 +3244,8 @@
       "literal_references": [
         "custom_components/environment_manager/ai_rewrite.py:116",
         "custom_components/environment_manager/area_entities.py:137",
-        "custom_components/environment_manager/away_windows.py:115",
-        "custom_components/environment_manager/away_windows.py:159",
+        "custom_components/environment_manager/away_windows.py:116",
+        "custom_components/environment_manager/away_windows.py:160",
         "custom_components/environment_manager/climate_commissioning.py:143",
         "custom_components/environment_manager/climate_window.py:206"
       ],
@@ -3331,8 +3335,8 @@
         "custom_components/environment_manager/device_controls.py:355",
         "custom_components/environment_manager/device_hierarchy.py:179",
         "custom_components/environment_manager/device_hierarchy.py:195",
-        "custom_components/environment_manager/manager.py:1345",
-        "custom_components/environment_manager/manager.py:722"
+        "custom_components/environment_manager/manager.py:1348",
+        "custom_components/environment_manager/manager.py:725"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -3396,7 +3400,7 @@
       "literal_references": [
         "custom_components/environment_manager/compact_options.py:369",
         "custom_components/environment_manager/compact_options.py:438",
-        "custom_components/environment_manager/room_setup.py:576"
+        "custom_components/environment_manager/room_setup.py:599"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -3414,7 +3418,7 @@
         "custom_components/environment_manager/room_setup.py:398",
         "custom_components/environment_manager/room_setup.py:430",
         "custom_components/environment_manager/room_setup.py:461",
-        "custom_components/environment_manager/room_setup.py:525"
+        "custom_components/environment_manager/room_setup.py:544"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -3430,8 +3434,8 @@
         "custom_components/environment_manager/compact_options.py:371",
         "custom_components/environment_manager/compact_options.py:440",
         "custom_components/environment_manager/room_setup.py:412",
-        "custom_components/environment_manager/room_setup.py:786",
-        "custom_components/environment_manager/room_setup.py:790"
+        "custom_components/environment_manager/room_setup.py:811",
+        "custom_components/environment_manager/room_setup.py:815"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -3461,8 +3465,8 @@
         "custom_components/environment_manager/compact_options.py:372",
         "custom_components/environment_manager/compact_options.py:451",
         "custom_components/environment_manager/room_setup.py:413",
-        "custom_components/environment_manager/room_setup.py:786",
-        "custom_components/environment_manager/room_setup.py:790"
+        "custom_components/environment_manager/room_setup.py:811",
+        "custom_components/environment_manager/room_setup.py:815"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -3548,7 +3552,7 @@
         "custom_components/environment_manager/ai_rewrite.py:101",
         "custom_components/environment_manager/ai_rewrite.py:263",
         "custom_components/environment_manager/aqi_sources.py:90",
-        "custom_components/environment_manager/away_windows.py:212"
+        "custom_components/environment_manager/away_windows.py:213"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -3563,7 +3567,7 @@
       "literal_references": [
         "custom_components/environment_manager/const.py:11",
         "custom_components/environment_manager/door_coordination.py:177",
-        "custom_components/environment_manager/equipment_model.py:1231",
+        "custom_components/environment_manager/equipment_model.py:1236",
         "custom_components/environment_manager/equipment_power_switch.py:657"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
@@ -3580,9 +3584,9 @@
         "custom_components/environment_manager/environment_extended.py:239",
         "custom_components/environment_manager/room_setup.py:344",
         "custom_components/environment_manager/room_setup.py:416",
-        "custom_components/environment_manager/room_setup.py:471",
-        "custom_components/environment_manager/room_setup.py:513",
-        "custom_components/environment_manager/room_setup.py:514"
+        "custom_components/environment_manager/room_setup.py:490",
+        "custom_components/environment_manager/room_setup.py:532",
+        "custom_components/environment_manager/room_setup.py:533"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -3609,12 +3613,12 @@
       "presentation": "native_flow_unchanged",
       "catalog_path": "strings.json/config/step/setup_general/data/general_away_cooldown_minutes",
       "literal_references": [
-        "custom_components/environment_manager/room_setup.py:526",
-        "custom_components/environment_manager/room_setup.py:617",
-        "custom_components/environment_manager/room_setup.py:619",
-        "custom_components/environment_manager/room_setup.py:622",
-        "custom_components/environment_manager/room_setup.py:768",
-        "custom_components/environment_manager/room_setup.py:813"
+        "custom_components/environment_manager/room_setup.py:549",
+        "custom_components/environment_manager/room_setup.py:640",
+        "custom_components/environment_manager/room_setup.py:642",
+        "custom_components/environment_manager/room_setup.py:645",
+        "custom_components/environment_manager/room_setup.py:793",
+        "custom_components/environment_manager/room_setup.py:838"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -3842,7 +3846,7 @@
       "presentation": "native_flow_unchanged",
       "catalog_path": "strings.json/config/step/setup_general/data/global_threshold_min_outdoor_temp",
       "literal_references": [
-        "custom_components/environment_manager/room_setup.py:699"
+        "custom_components/environment_manager/room_setup.py:722"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -3965,10 +3969,10 @@
       "catalog_path": "strings.json/config/step/setup_general/data/general_source_stale_minutes",
       "literal_references": [
         "custom_components/environment_manager/compact_options.py:383",
-        "custom_components/environment_manager/room_setup.py:527",
-        "custom_components/environment_manager/room_setup.py:636",
-        "custom_components/environment_manager/room_setup.py:640",
-        "custom_components/environment_manager/room_setup.py:821"
+        "custom_components/environment_manager/room_setup.py:550",
+        "custom_components/environment_manager/room_setup.py:659",
+        "custom_components/environment_manager/room_setup.py:663",
+        "custom_components/environment_manager/room_setup.py:846"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -3983,10 +3987,10 @@
       "literal_references": [
         "custom_components/environment_manager/compact_options.py:430",
         "custom_components/environment_manager/compact_options.py:431",
-        "custom_components/environment_manager/room_setup.py:530",
-        "custom_components/environment_manager/room_setup.py:633",
-        "custom_components/environment_manager/room_setup.py:634",
-        "custom_components/environment_manager/room_setup.py:773"
+        "custom_components/environment_manager/room_setup.py:553",
+        "custom_components/environment_manager/room_setup.py:656",
+        "custom_components/environment_manager/room_setup.py:657",
+        "custom_components/environment_manager/room_setup.py:798"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -4000,9 +4004,9 @@
       "catalog_path": "strings.json/config/step/setup_general/data/general_wake_alarm_entity",
       "literal_references": [
         "custom_components/environment_manager/room_setup.py:414",
-        "custom_components/environment_manager/room_setup.py:531",
-        "custom_components/environment_manager/room_setup.py:602",
-        "custom_components/environment_manager/room_setup.py:787"
+        "custom_components/environment_manager/room_setup.py:554",
+        "custom_components/environment_manager/room_setup.py:625",
+        "custom_components/environment_manager/room_setup.py:812"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -4016,10 +4020,10 @@
       "catalog_path": "strings.json/config/step/setup_general/data/general_wake_lead_minutes_entity",
       "literal_references": [
         "custom_components/environment_manager/room_setup.py:415",
-        "custom_components/environment_manager/room_setup.py:532",
-        "custom_components/environment_manager/room_setup.py:603",
-        "custom_components/environment_manager/room_setup.py:604",
-        "custom_components/environment_manager/room_setup.py:787"
+        "custom_components/environment_manager/room_setup.py:555",
+        "custom_components/environment_manager/room_setup.py:626",
+        "custom_components/environment_manager/room_setup.py:627",
+        "custom_components/environment_manager/room_setup.py:812"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -4106,10 +4110,10 @@
       "catalog_path": "strings.json/config/step/setup_general/data/general_proximity_trackers",
       "literal_references": [
         "custom_components/environment_manager/room_setup.py:466",
-        "custom_components/environment_manager/room_setup.py:522",
-        "custom_components/environment_manager/room_setup.py:544",
-        "custom_components/environment_manager/room_setup.py:766",
-        "custom_components/environment_manager/room_setup.py:786"
+        "custom_components/environment_manager/room_setup.py:541",
+        "custom_components/environment_manager/room_setup.py:567",
+        "custom_components/environment_manager/room_setup.py:789",
+        "custom_components/environment_manager/room_setup.py:811"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -4122,8 +4126,8 @@
       "presentation": "native_flow_unchanged",
       "catalog_path": "strings.json/config/step/setup_general/data/general_occupied_radius_m",
       "literal_references": [
-        "custom_components/environment_manager/room_setup.py:523",
-        "custom_components/environment_manager/room_setup.py:809"
+        "custom_components/environment_manager/room_setup.py:542",
+        "custom_components/environment_manager/room_setup.py:834"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -4136,8 +4140,8 @@
       "presentation": "native_flow_unchanged",
       "catalog_path": "strings.json/config/step/setup_general/data/general_arrival_radius_m",
       "literal_references": [
-        "custom_components/environment_manager/room_setup.py:524",
-        "custom_components/environment_manager/room_setup.py:809"
+        "custom_components/environment_manager/room_setup.py:543",
+        "custom_components/environment_manager/room_setup.py:834"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -4151,6 +4155,32 @@
       "catalog_path": "strings.json/config/step/setup_general/data/show_room_smileys",
       "literal_references": [
         "custom_components/environment_manager/const.py:31"
+      ],
+      "consumer_status": "catalog_only_step_reachability_not_proven"
+    },
+    {
+      "kind": "form_catalog",
+      "surface": "config",
+      "step": "setup_general",
+      "key": "general_away_when_on",
+      "name": "Force Away when any selected entity is ON",
+      "presentation": "native_flow_unchanged",
+      "catalog_path": "strings.json/config/step/setup_general/data/general_away_when_on",
+      "literal_references": [
+        "custom_components/environment_manager/room_setup.py:470"
+      ],
+      "consumer_status": "catalog_only_step_reachability_not_proven"
+    },
+    {
+      "kind": "form_catalog",
+      "surface": "config",
+      "step": "setup_general",
+      "key": "general_away_when_off",
+      "name": "Force Away when any selected entity is OFF",
+      "presentation": "native_flow_unchanged",
+      "catalog_path": "strings.json/config/step/setup_general/data/general_away_when_off",
+      "literal_references": [
+        "custom_components/environment_manager/room_setup.py:470"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -5247,7 +5277,7 @@
         "custom_components/environment_manager/config_flow.py:838",
         "custom_components/environment_manager/device_controls.py:180",
         "custom_components/environment_manager/environment_extended.py:187",
-        "custom_components/environment_manager/equipment_model.py:1296",
+        "custom_components/environment_manager/equipment_model.py:1301",
         "custom_components/environment_manager/switch.py:120"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
@@ -6435,7 +6465,7 @@
         "custom_components/environment_manager/climate_direct.py:288",
         "custom_components/environment_manager/climate_direct.py:374",
         "custom_components/environment_manager/climate_direct.py:461",
-        "custom_components/environment_manager/climate_rooms.py:318"
+        "custom_components/environment_manager/climate_rooms.py:327"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -6683,7 +6713,7 @@
       "literal_references": [
         "custom_components/environment_manager/compact_options.py:369",
         "custom_components/environment_manager/compact_options.py:438",
-        "custom_components/environment_manager/room_setup.py:576"
+        "custom_components/environment_manager/room_setup.py:599"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -6699,8 +6729,8 @@
         "custom_components/environment_manager/compact_options.py:371",
         "custom_components/environment_manager/compact_options.py:440",
         "custom_components/environment_manager/room_setup.py:412",
-        "custom_components/environment_manager/room_setup.py:786",
-        "custom_components/environment_manager/room_setup.py:790"
+        "custom_components/environment_manager/room_setup.py:811",
+        "custom_components/environment_manager/room_setup.py:815"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -6732,7 +6762,7 @@
         "custom_components/environment_manager/room_setup.py:398",
         "custom_components/environment_manager/room_setup.py:430",
         "custom_components/environment_manager/room_setup.py:461",
-        "custom_components/environment_manager/room_setup.py:525"
+        "custom_components/environment_manager/room_setup.py:544"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -6747,10 +6777,10 @@
       "literal_references": [
         "custom_components/environment_manager/compact_options.py:430",
         "custom_components/environment_manager/compact_options.py:431",
-        "custom_components/environment_manager/room_setup.py:530",
-        "custom_components/environment_manager/room_setup.py:633",
-        "custom_components/environment_manager/room_setup.py:634",
-        "custom_components/environment_manager/room_setup.py:773"
+        "custom_components/environment_manager/room_setup.py:553",
+        "custom_components/environment_manager/room_setup.py:656",
+        "custom_components/environment_manager/room_setup.py:657",
+        "custom_components/environment_manager/room_setup.py:798"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -6766,8 +6796,8 @@
         "custom_components/environment_manager/compact_options.py:372",
         "custom_components/environment_manager/compact_options.py:451",
         "custom_components/environment_manager/room_setup.py:413",
-        "custom_components/environment_manager/room_setup.py:786",
-        "custom_components/environment_manager/room_setup.py:790"
+        "custom_components/environment_manager/room_setup.py:811",
+        "custom_components/environment_manager/room_setup.py:815"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -6795,10 +6825,10 @@
       "catalog_path": "strings.json/config/step/general_settings/data/general_source_stale_minutes",
       "literal_references": [
         "custom_components/environment_manager/compact_options.py:383",
-        "custom_components/environment_manager/room_setup.py:527",
-        "custom_components/environment_manager/room_setup.py:636",
-        "custom_components/environment_manager/room_setup.py:640",
-        "custom_components/environment_manager/room_setup.py:821"
+        "custom_components/environment_manager/room_setup.py:550",
+        "custom_components/environment_manager/room_setup.py:659",
+        "custom_components/environment_manager/room_setup.py:663",
+        "custom_components/environment_manager/room_setup.py:846"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -6812,9 +6842,9 @@
       "catalog_path": "strings.json/config/step/general_settings/data/general_wake_alarm_entity",
       "literal_references": [
         "custom_components/environment_manager/room_setup.py:414",
-        "custom_components/environment_manager/room_setup.py:531",
-        "custom_components/environment_manager/room_setup.py:602",
-        "custom_components/environment_manager/room_setup.py:787"
+        "custom_components/environment_manager/room_setup.py:554",
+        "custom_components/environment_manager/room_setup.py:625",
+        "custom_components/environment_manager/room_setup.py:812"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -6828,10 +6858,10 @@
       "catalog_path": "strings.json/config/step/general_settings/data/general_wake_lead_minutes_entity",
       "literal_references": [
         "custom_components/environment_manager/room_setup.py:415",
-        "custom_components/environment_manager/room_setup.py:532",
-        "custom_components/environment_manager/room_setup.py:603",
-        "custom_components/environment_manager/room_setup.py:604",
-        "custom_components/environment_manager/room_setup.py:787"
+        "custom_components/environment_manager/room_setup.py:555",
+        "custom_components/environment_manager/room_setup.py:626",
+        "custom_components/environment_manager/room_setup.py:627",
+        "custom_components/environment_manager/room_setup.py:812"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -6887,10 +6917,10 @@
       "catalog_path": "strings.json/config/step/general_settings/data/general_proximity_trackers",
       "literal_references": [
         "custom_components/environment_manager/room_setup.py:466",
-        "custom_components/environment_manager/room_setup.py:522",
-        "custom_components/environment_manager/room_setup.py:544",
-        "custom_components/environment_manager/room_setup.py:766",
-        "custom_components/environment_manager/room_setup.py:786"
+        "custom_components/environment_manager/room_setup.py:541",
+        "custom_components/environment_manager/room_setup.py:567",
+        "custom_components/environment_manager/room_setup.py:789",
+        "custom_components/environment_manager/room_setup.py:811"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -6903,8 +6933,8 @@
       "presentation": "native_flow_unchanged",
       "catalog_path": "strings.json/config/step/general_settings/data/general_occupied_radius_m",
       "literal_references": [
-        "custom_components/environment_manager/room_setup.py:523",
-        "custom_components/environment_manager/room_setup.py:809"
+        "custom_components/environment_manager/room_setup.py:542",
+        "custom_components/environment_manager/room_setup.py:834"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -6917,8 +6947,8 @@
       "presentation": "native_flow_unchanged",
       "catalog_path": "strings.json/config/step/general_settings/data/general_arrival_radius_m",
       "literal_references": [
-        "custom_components/environment_manager/room_setup.py:524",
-        "custom_components/environment_manager/room_setup.py:809"
+        "custom_components/environment_manager/room_setup.py:543",
+        "custom_components/environment_manager/room_setup.py:834"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -7453,7 +7483,7 @@
       "presentation": "native_flow_unchanged",
       "catalog_path": "strings.json/config/step/room_occupancy_sources/data/room_occupancy_sensors",
       "literal_references": [
-        "custom_components/environment_manager/away_windows.py:147",
+        "custom_components/environment_manager/away_windows.py:148",
         "custom_components/environment_manager/away_windows.py:82",
         "custom_components/environment_manager/compact_options.py:317",
         "custom_components/environment_manager/compact_options.py:338",
@@ -7491,8 +7521,8 @@
       "literal_references": [
         "custom_components/environment_manager/ai_rewrite.py:116",
         "custom_components/environment_manager/area_entities.py:137",
-        "custom_components/environment_manager/away_windows.py:115",
-        "custom_components/environment_manager/away_windows.py:159",
+        "custom_components/environment_manager/away_windows.py:116",
+        "custom_components/environment_manager/away_windows.py:160",
         "custom_components/environment_manager/climate_commissioning.py:143",
         "custom_components/environment_manager/climate_window.py:206"
       ],
@@ -7582,8 +7612,8 @@
         "custom_components/environment_manager/device_controls.py:355",
         "custom_components/environment_manager/device_hierarchy.py:179",
         "custom_components/environment_manager/device_hierarchy.py:195",
-        "custom_components/environment_manager/manager.py:1345",
-        "custom_components/environment_manager/manager.py:722"
+        "custom_components/environment_manager/manager.py:1348",
+        "custom_components/environment_manager/manager.py:725"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -7630,8 +7660,8 @@
       "literal_references": [
         "custom_components/environment_manager/ai_rewrite.py:116",
         "custom_components/environment_manager/area_entities.py:137",
-        "custom_components/environment_manager/away_windows.py:115",
-        "custom_components/environment_manager/away_windows.py:159",
+        "custom_components/environment_manager/away_windows.py:116",
+        "custom_components/environment_manager/away_windows.py:160",
         "custom_components/environment_manager/climate_commissioning.py:143",
         "custom_components/environment_manager/climate_window.py:206"
       ],
@@ -7721,8 +7751,8 @@
         "custom_components/environment_manager/device_controls.py:355",
         "custom_components/environment_manager/device_hierarchy.py:179",
         "custom_components/environment_manager/device_hierarchy.py:195",
-        "custom_components/environment_manager/manager.py:1345",
-        "custom_components/environment_manager/manager.py:722"
+        "custom_components/environment_manager/manager.py:1348",
+        "custom_components/environment_manager/manager.py:725"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -7755,9 +7785,9 @@
       "literal_references": [
         "custom_components/environment_manager/door_settings.py:21",
         "custom_components/environment_manager/equipment_door_policy.py:70",
-        "custom_components/environment_manager/equipment_model.py:1111",
-        "custom_components/environment_manager/manager.py:407",
-        "custom_components/environment_manager/manager.py:736",
+        "custom_components/environment_manager/equipment_model.py:1114",
+        "custom_components/environment_manager/manager.py:410",
+        "custom_components/environment_manager/manager.py:739",
         "custom_components/environment_manager/number.py:332"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
@@ -7808,7 +7838,7 @@
       "literal_references": [
         "custom_components/environment_manager/const.py:11",
         "custom_components/environment_manager/door_coordination.py:177",
-        "custom_components/environment_manager/equipment_model.py:1231",
+        "custom_components/environment_manager/equipment_model.py:1236",
         "custom_components/environment_manager/equipment_power_switch.py:657"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
@@ -7946,7 +7976,7 @@
         "custom_components/environment_manager/ai_rewrite.py:101",
         "custom_components/environment_manager/ai_rewrite.py:263",
         "custom_components/environment_manager/aqi_sources.py:90",
-        "custom_components/environment_manager/away_windows.py:212"
+        "custom_components/environment_manager/away_windows.py:213"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -8291,7 +8321,7 @@
         "custom_components/environment_manager/dashboard.py:251",
         "custom_components/environment_manager/device_controls.py:103",
         "custom_components/environment_manager/device_controls.py:107",
-        "custom_components/environment_manager/equipment_model.py:1339"
+        "custom_components/environment_manager/equipment_model.py:1344"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -8394,7 +8424,7 @@
         "custom_components/environment_manager/device_controls.py:103",
         "custom_components/environment_manager/device_controls.py:107",
         "custom_components/environment_manager/mold_control_demand.py:65",
-        "custom_components/environment_manager/room_setup.py:691"
+        "custom_components/environment_manager/room_setup.py:714"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -9491,7 +9521,7 @@
         "custom_components/environment_manager/config_flow.py:838",
         "custom_components/environment_manager/device_controls.py:180",
         "custom_components/environment_manager/environment_extended.py:187",
-        "custom_components/environment_manager/equipment_model.py:1296",
+        "custom_components/environment_manager/equipment_model.py:1301",
         "custom_components/environment_manager/switch.py:120"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
@@ -10665,7 +10695,7 @@
         "custom_components/environment_manager/climate_direct.py:288",
         "custom_components/environment_manager/climate_direct.py:374",
         "custom_components/environment_manager/climate_direct.py:461",
-        "custom_components/environment_manager/climate_rooms.py:318"
+        "custom_components/environment_manager/climate_rooms.py:327"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -10913,7 +10943,7 @@
       "literal_references": [
         "custom_components/environment_manager/compact_options.py:369",
         "custom_components/environment_manager/compact_options.py:438",
-        "custom_components/environment_manager/room_setup.py:576"
+        "custom_components/environment_manager/room_setup.py:599"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -10929,8 +10959,8 @@
         "custom_components/environment_manager/compact_options.py:371",
         "custom_components/environment_manager/compact_options.py:440",
         "custom_components/environment_manager/room_setup.py:412",
-        "custom_components/environment_manager/room_setup.py:786",
-        "custom_components/environment_manager/room_setup.py:790"
+        "custom_components/environment_manager/room_setup.py:811",
+        "custom_components/environment_manager/room_setup.py:815"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -10962,7 +10992,7 @@
         "custom_components/environment_manager/room_setup.py:398",
         "custom_components/environment_manager/room_setup.py:430",
         "custom_components/environment_manager/room_setup.py:461",
-        "custom_components/environment_manager/room_setup.py:525"
+        "custom_components/environment_manager/room_setup.py:544"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -10977,10 +11007,10 @@
       "literal_references": [
         "custom_components/environment_manager/compact_options.py:430",
         "custom_components/environment_manager/compact_options.py:431",
-        "custom_components/environment_manager/room_setup.py:530",
-        "custom_components/environment_manager/room_setup.py:633",
-        "custom_components/environment_manager/room_setup.py:634",
-        "custom_components/environment_manager/room_setup.py:773"
+        "custom_components/environment_manager/room_setup.py:553",
+        "custom_components/environment_manager/room_setup.py:656",
+        "custom_components/environment_manager/room_setup.py:657",
+        "custom_components/environment_manager/room_setup.py:798"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -10996,8 +11026,8 @@
         "custom_components/environment_manager/compact_options.py:372",
         "custom_components/environment_manager/compact_options.py:451",
         "custom_components/environment_manager/room_setup.py:413",
-        "custom_components/environment_manager/room_setup.py:786",
-        "custom_components/environment_manager/room_setup.py:790"
+        "custom_components/environment_manager/room_setup.py:811",
+        "custom_components/environment_manager/room_setup.py:815"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -11025,10 +11055,10 @@
       "catalog_path": "strings.json/options/step/general_settings/data/general_source_stale_minutes",
       "literal_references": [
         "custom_components/environment_manager/compact_options.py:383",
-        "custom_components/environment_manager/room_setup.py:527",
-        "custom_components/environment_manager/room_setup.py:636",
-        "custom_components/environment_manager/room_setup.py:640",
-        "custom_components/environment_manager/room_setup.py:821"
+        "custom_components/environment_manager/room_setup.py:550",
+        "custom_components/environment_manager/room_setup.py:659",
+        "custom_components/environment_manager/room_setup.py:663",
+        "custom_components/environment_manager/room_setup.py:846"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -11042,9 +11072,9 @@
       "catalog_path": "strings.json/options/step/general_settings/data/general_wake_alarm_entity",
       "literal_references": [
         "custom_components/environment_manager/room_setup.py:414",
-        "custom_components/environment_manager/room_setup.py:531",
-        "custom_components/environment_manager/room_setup.py:602",
-        "custom_components/environment_manager/room_setup.py:787"
+        "custom_components/environment_manager/room_setup.py:554",
+        "custom_components/environment_manager/room_setup.py:625",
+        "custom_components/environment_manager/room_setup.py:812"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -11058,10 +11088,10 @@
       "catalog_path": "strings.json/options/step/general_settings/data/general_wake_lead_minutes_entity",
       "literal_references": [
         "custom_components/environment_manager/room_setup.py:415",
-        "custom_components/environment_manager/room_setup.py:532",
-        "custom_components/environment_manager/room_setup.py:603",
-        "custom_components/environment_manager/room_setup.py:604",
-        "custom_components/environment_manager/room_setup.py:787"
+        "custom_components/environment_manager/room_setup.py:555",
+        "custom_components/environment_manager/room_setup.py:626",
+        "custom_components/environment_manager/room_setup.py:627",
+        "custom_components/environment_manager/room_setup.py:812"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -11117,10 +11147,10 @@
       "catalog_path": "strings.json/options/step/general_settings/data/general_proximity_trackers",
       "literal_references": [
         "custom_components/environment_manager/room_setup.py:466",
-        "custom_components/environment_manager/room_setup.py:522",
-        "custom_components/environment_manager/room_setup.py:544",
-        "custom_components/environment_manager/room_setup.py:766",
-        "custom_components/environment_manager/room_setup.py:786"
+        "custom_components/environment_manager/room_setup.py:541",
+        "custom_components/environment_manager/room_setup.py:567",
+        "custom_components/environment_manager/room_setup.py:789",
+        "custom_components/environment_manager/room_setup.py:811"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -11133,8 +11163,8 @@
       "presentation": "native_flow_unchanged",
       "catalog_path": "strings.json/options/step/general_settings/data/general_occupied_radius_m",
       "literal_references": [
-        "custom_components/environment_manager/room_setup.py:523",
-        "custom_components/environment_manager/room_setup.py:809"
+        "custom_components/environment_manager/room_setup.py:542",
+        "custom_components/environment_manager/room_setup.py:834"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -11147,8 +11177,8 @@
       "presentation": "native_flow_unchanged",
       "catalog_path": "strings.json/options/step/general_settings/data/general_arrival_radius_m",
       "literal_references": [
-        "custom_components/environment_manager/room_setup.py:524",
-        "custom_components/environment_manager/room_setup.py:809"
+        "custom_components/environment_manager/room_setup.py:543",
+        "custom_components/environment_manager/room_setup.py:834"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -11689,8 +11719,8 @@
       "literal_references": [
         "custom_components/environment_manager/ai_rewrite.py:116",
         "custom_components/environment_manager/area_entities.py:137",
-        "custom_components/environment_manager/away_windows.py:115",
-        "custom_components/environment_manager/away_windows.py:159",
+        "custom_components/environment_manager/away_windows.py:116",
+        "custom_components/environment_manager/away_windows.py:160",
         "custom_components/environment_manager/climate_commissioning.py:143",
         "custom_components/environment_manager/climate_window.py:206"
       ],
@@ -11780,8 +11810,8 @@
         "custom_components/environment_manager/device_controls.py:355",
         "custom_components/environment_manager/device_hierarchy.py:179",
         "custom_components/environment_manager/device_hierarchy.py:195",
-        "custom_components/environment_manager/manager.py:1345",
-        "custom_components/environment_manager/manager.py:722"
+        "custom_components/environment_manager/manager.py:1348",
+        "custom_components/environment_manager/manager.py:725"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -11845,7 +11875,7 @@
       "literal_references": [
         "custom_components/environment_manager/compact_options.py:369",
         "custom_components/environment_manager/compact_options.py:438",
-        "custom_components/environment_manager/room_setup.py:576"
+        "custom_components/environment_manager/room_setup.py:599"
       ],
       "consumer_status": "card_adapts_options_form"
     },
@@ -11863,7 +11893,7 @@
         "custom_components/environment_manager/room_setup.py:398",
         "custom_components/environment_manager/room_setup.py:430",
         "custom_components/environment_manager/room_setup.py:461",
-        "custom_components/environment_manager/room_setup.py:525"
+        "custom_components/environment_manager/room_setup.py:544"
       ],
       "consumer_status": "card_adapts_options_form"
     },
@@ -11879,8 +11909,8 @@
         "custom_components/environment_manager/compact_options.py:371",
         "custom_components/environment_manager/compact_options.py:440",
         "custom_components/environment_manager/room_setup.py:412",
-        "custom_components/environment_manager/room_setup.py:786",
-        "custom_components/environment_manager/room_setup.py:790"
+        "custom_components/environment_manager/room_setup.py:811",
+        "custom_components/environment_manager/room_setup.py:815"
       ],
       "consumer_status": "card_adapts_options_form"
     },
@@ -11910,8 +11940,8 @@
         "custom_components/environment_manager/compact_options.py:372",
         "custom_components/environment_manager/compact_options.py:451",
         "custom_components/environment_manager/room_setup.py:413",
-        "custom_components/environment_manager/room_setup.py:786",
-        "custom_components/environment_manager/room_setup.py:790"
+        "custom_components/environment_manager/room_setup.py:811",
+        "custom_components/environment_manager/room_setup.py:815"
       ],
       "consumer_status": "card_adapts_options_form"
     },
@@ -11997,7 +12027,7 @@
         "custom_components/environment_manager/ai_rewrite.py:101",
         "custom_components/environment_manager/ai_rewrite.py:263",
         "custom_components/environment_manager/aqi_sources.py:90",
-        "custom_components/environment_manager/away_windows.py:212"
+        "custom_components/environment_manager/away_windows.py:213"
       ],
       "consumer_status": "card_adapts_options_form"
     },
@@ -12012,7 +12042,7 @@
       "literal_references": [
         "custom_components/environment_manager/const.py:11",
         "custom_components/environment_manager/door_coordination.py:177",
-        "custom_components/environment_manager/equipment_model.py:1231",
+        "custom_components/environment_manager/equipment_model.py:1236",
         "custom_components/environment_manager/equipment_power_switch.py:657"
       ],
       "consumer_status": "card_adapts_options_form"
@@ -12029,9 +12059,9 @@
         "custom_components/environment_manager/environment_extended.py:239",
         "custom_components/environment_manager/room_setup.py:344",
         "custom_components/environment_manager/room_setup.py:416",
-        "custom_components/environment_manager/room_setup.py:471",
-        "custom_components/environment_manager/room_setup.py:513",
-        "custom_components/environment_manager/room_setup.py:514"
+        "custom_components/environment_manager/room_setup.py:490",
+        "custom_components/environment_manager/room_setup.py:532",
+        "custom_components/environment_manager/room_setup.py:533"
       ],
       "consumer_status": "card_adapts_options_form"
     },
@@ -12058,12 +12088,12 @@
       "presentation": "basic",
       "catalog_path": "strings.json/options/step/setup_general/data/general_away_cooldown_minutes",
       "literal_references": [
-        "custom_components/environment_manager/room_setup.py:526",
-        "custom_components/environment_manager/room_setup.py:617",
-        "custom_components/environment_manager/room_setup.py:619",
-        "custom_components/environment_manager/room_setup.py:622",
-        "custom_components/environment_manager/room_setup.py:768",
-        "custom_components/environment_manager/room_setup.py:813"
+        "custom_components/environment_manager/room_setup.py:549",
+        "custom_components/environment_manager/room_setup.py:640",
+        "custom_components/environment_manager/room_setup.py:642",
+        "custom_components/environment_manager/room_setup.py:645",
+        "custom_components/environment_manager/room_setup.py:793",
+        "custom_components/environment_manager/room_setup.py:838"
       ],
       "consumer_status": "card_adapts_options_form"
     },
@@ -12291,7 +12321,7 @@
       "presentation": "basic",
       "catalog_path": "strings.json/options/step/setup_general/data/global_threshold_min_outdoor_temp",
       "literal_references": [
-        "custom_components/environment_manager/room_setup.py:699"
+        "custom_components/environment_manager/room_setup.py:722"
       ],
       "consumer_status": "card_adapts_options_form"
     },
@@ -12414,10 +12444,10 @@
       "catalog_path": "strings.json/options/step/setup_general/data/general_source_stale_minutes",
       "literal_references": [
         "custom_components/environment_manager/compact_options.py:383",
-        "custom_components/environment_manager/room_setup.py:527",
-        "custom_components/environment_manager/room_setup.py:636",
-        "custom_components/environment_manager/room_setup.py:640",
-        "custom_components/environment_manager/room_setup.py:821"
+        "custom_components/environment_manager/room_setup.py:550",
+        "custom_components/environment_manager/room_setup.py:659",
+        "custom_components/environment_manager/room_setup.py:663",
+        "custom_components/environment_manager/room_setup.py:846"
       ],
       "consumer_status": "card_adapts_options_form"
     },
@@ -12432,10 +12462,10 @@
       "literal_references": [
         "custom_components/environment_manager/compact_options.py:430",
         "custom_components/environment_manager/compact_options.py:431",
-        "custom_components/environment_manager/room_setup.py:530",
-        "custom_components/environment_manager/room_setup.py:633",
-        "custom_components/environment_manager/room_setup.py:634",
-        "custom_components/environment_manager/room_setup.py:773"
+        "custom_components/environment_manager/room_setup.py:553",
+        "custom_components/environment_manager/room_setup.py:656",
+        "custom_components/environment_manager/room_setup.py:657",
+        "custom_components/environment_manager/room_setup.py:798"
       ],
       "consumer_status": "card_adapts_options_form"
     },
@@ -12449,9 +12479,9 @@
       "catalog_path": "strings.json/options/step/setup_general/data/general_wake_alarm_entity",
       "literal_references": [
         "custom_components/environment_manager/room_setup.py:414",
-        "custom_components/environment_manager/room_setup.py:531",
-        "custom_components/environment_manager/room_setup.py:602",
-        "custom_components/environment_manager/room_setup.py:787"
+        "custom_components/environment_manager/room_setup.py:554",
+        "custom_components/environment_manager/room_setup.py:625",
+        "custom_components/environment_manager/room_setup.py:812"
       ],
       "consumer_status": "card_adapts_options_form"
     },
@@ -12465,10 +12495,10 @@
       "catalog_path": "strings.json/options/step/setup_general/data/general_wake_lead_minutes_entity",
       "literal_references": [
         "custom_components/environment_manager/room_setup.py:415",
-        "custom_components/environment_manager/room_setup.py:532",
-        "custom_components/environment_manager/room_setup.py:603",
-        "custom_components/environment_manager/room_setup.py:604",
-        "custom_components/environment_manager/room_setup.py:787"
+        "custom_components/environment_manager/room_setup.py:555",
+        "custom_components/environment_manager/room_setup.py:626",
+        "custom_components/environment_manager/room_setup.py:627",
+        "custom_components/environment_manager/room_setup.py:812"
       ],
       "consumer_status": "card_adapts_options_form"
     },
@@ -12499,11 +12529,11 @@
       "presentation": "basic",
       "catalog_path": "strings.json/options/step/setup_general/data/general_source_freshness_mode",
       "literal_references": [
-        "custom_components/environment_manager/room_setup.py:528",
-        "custom_components/environment_manager/room_setup.py:641",
-        "custom_components/environment_manager/room_setup.py:642",
-        "custom_components/environment_manager/room_setup.py:770",
-        "custom_components/environment_manager/room_setup.py:817"
+        "custom_components/environment_manager/room_setup.py:551",
+        "custom_components/environment_manager/room_setup.py:664",
+        "custom_components/environment_manager/room_setup.py:665",
+        "custom_components/environment_manager/room_setup.py:795",
+        "custom_components/environment_manager/room_setup.py:842"
       ],
       "consumer_status": "card_adapts_options_form"
     },
@@ -12516,11 +12546,11 @@
       "presentation": "basic",
       "catalog_path": "strings.json/options/step/setup_general/data/global_threshold_max_age_mode",
       "literal_references": [
-        "custom_components/environment_manager/room_setup.py:529",
-        "custom_components/environment_manager/room_setup.py:643",
-        "custom_components/environment_manager/room_setup.py:644",
-        "custom_components/environment_manager/room_setup.py:762",
-        "custom_components/environment_manager/room_setup.py:829"
+        "custom_components/environment_manager/room_setup.py:552",
+        "custom_components/environment_manager/room_setup.py:666",
+        "custom_components/environment_manager/room_setup.py:667",
+        "custom_components/environment_manager/room_setup.py:785",
+        "custom_components/environment_manager/room_setup.py:854"
       ],
       "consumer_status": "card_adapts_options_form"
     },
@@ -12589,10 +12619,10 @@
       "catalog_path": "strings.json/options/step/setup_general/data/general_proximity_trackers",
       "literal_references": [
         "custom_components/environment_manager/room_setup.py:466",
-        "custom_components/environment_manager/room_setup.py:522",
-        "custom_components/environment_manager/room_setup.py:544",
-        "custom_components/environment_manager/room_setup.py:766",
-        "custom_components/environment_manager/room_setup.py:786"
+        "custom_components/environment_manager/room_setup.py:541",
+        "custom_components/environment_manager/room_setup.py:567",
+        "custom_components/environment_manager/room_setup.py:789",
+        "custom_components/environment_manager/room_setup.py:811"
       ],
       "consumer_status": "card_adapts_options_form"
     },
@@ -12605,8 +12635,8 @@
       "presentation": "basic",
       "catalog_path": "strings.json/options/step/setup_general/data/general_occupied_radius_m",
       "literal_references": [
-        "custom_components/environment_manager/room_setup.py:523",
-        "custom_components/environment_manager/room_setup.py:809"
+        "custom_components/environment_manager/room_setup.py:542",
+        "custom_components/environment_manager/room_setup.py:834"
       ],
       "consumer_status": "card_adapts_options_form"
     },
@@ -12619,8 +12649,8 @@
       "presentation": "basic",
       "catalog_path": "strings.json/options/step/setup_general/data/general_arrival_radius_m",
       "literal_references": [
-        "custom_components/environment_manager/room_setup.py:524",
-        "custom_components/environment_manager/room_setup.py:809"
+        "custom_components/environment_manager/room_setup.py:543",
+        "custom_components/environment_manager/room_setup.py:834"
       ],
       "consumer_status": "card_adapts_options_form"
     },
@@ -12634,6 +12664,32 @@
       "catalog_path": "strings.json/options/step/setup_general/data/show_room_smileys",
       "literal_references": [
         "custom_components/environment_manager/const.py:31"
+      ],
+      "consumer_status": "card_adapts_options_form"
+    },
+    {
+      "kind": "form_catalog",
+      "surface": "options",
+      "step": "setup_general",
+      "key": "general_away_when_on",
+      "name": "Force Away when any selected entity is ON",
+      "presentation": "basic",
+      "catalog_path": "strings.json/options/step/setup_general/data/general_away_when_on",
+      "literal_references": [
+        "custom_components/environment_manager/room_setup.py:470"
+      ],
+      "consumer_status": "card_adapts_options_form"
+    },
+    {
+      "kind": "form_catalog",
+      "surface": "options",
+      "step": "setup_general",
+      "key": "general_away_when_off",
+      "name": "Force Away when any selected entity is OFF",
+      "presentation": "basic",
+      "catalog_path": "strings.json/options/step/setup_general/data/general_away_when_off",
+      "literal_references": [
+        "custom_components/environment_manager/room_setup.py:470"
       ],
       "consumer_status": "card_adapts_options_form"
     },
@@ -12660,7 +12716,7 @@
       "presentation": "native_flow_unchanged",
       "catalog_path": "strings.json/options/step/room_occupancy_sources/data/room_occupancy_sensors",
       "literal_references": [
-        "custom_components/environment_manager/away_windows.py:147",
+        "custom_components/environment_manager/away_windows.py:148",
         "custom_components/environment_manager/away_windows.py:82",
         "custom_components/environment_manager/compact_options.py:317",
         "custom_components/environment_manager/compact_options.py:338",
@@ -12698,8 +12754,8 @@
       "literal_references": [
         "custom_components/environment_manager/ai_rewrite.py:116",
         "custom_components/environment_manager/area_entities.py:137",
-        "custom_components/environment_manager/away_windows.py:115",
-        "custom_components/environment_manager/away_windows.py:159",
+        "custom_components/environment_manager/away_windows.py:116",
+        "custom_components/environment_manager/away_windows.py:160",
         "custom_components/environment_manager/climate_commissioning.py:143",
         "custom_components/environment_manager/climate_window.py:206"
       ],
@@ -12789,8 +12845,8 @@
         "custom_components/environment_manager/device_controls.py:355",
         "custom_components/environment_manager/device_hierarchy.py:179",
         "custom_components/environment_manager/device_hierarchy.py:195",
-        "custom_components/environment_manager/manager.py:1345",
-        "custom_components/environment_manager/manager.py:722"
+        "custom_components/environment_manager/manager.py:1348",
+        "custom_components/environment_manager/manager.py:725"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -12837,8 +12893,8 @@
       "literal_references": [
         "custom_components/environment_manager/ai_rewrite.py:116",
         "custom_components/environment_manager/area_entities.py:137",
-        "custom_components/environment_manager/away_windows.py:115",
-        "custom_components/environment_manager/away_windows.py:159",
+        "custom_components/environment_manager/away_windows.py:116",
+        "custom_components/environment_manager/away_windows.py:160",
         "custom_components/environment_manager/climate_commissioning.py:143",
         "custom_components/environment_manager/climate_window.py:206"
       ],
@@ -12928,8 +12984,8 @@
         "custom_components/environment_manager/device_controls.py:355",
         "custom_components/environment_manager/device_hierarchy.py:179",
         "custom_components/environment_manager/device_hierarchy.py:195",
-        "custom_components/environment_manager/manager.py:1345",
-        "custom_components/environment_manager/manager.py:722"
+        "custom_components/environment_manager/manager.py:1348",
+        "custom_components/environment_manager/manager.py:725"
       ],
       "consumer_status": "card_adapts_options_form"
     },
@@ -12962,9 +13018,9 @@
       "literal_references": [
         "custom_components/environment_manager/door_settings.py:21",
         "custom_components/environment_manager/equipment_door_policy.py:70",
-        "custom_components/environment_manager/equipment_model.py:1111",
-        "custom_components/environment_manager/manager.py:407",
-        "custom_components/environment_manager/manager.py:736",
+        "custom_components/environment_manager/equipment_model.py:1114",
+        "custom_components/environment_manager/manager.py:410",
+        "custom_components/environment_manager/manager.py:739",
         "custom_components/environment_manager/number.py:332"
       ],
       "consumer_status": "card_adapts_options_form"

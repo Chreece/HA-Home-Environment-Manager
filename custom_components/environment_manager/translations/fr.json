@@ -238,7 +238,9 @@
           "general_proximity_trackers": "Résidents à localiser",
           "general_occupied_radius_m": "Rayon de présence (m, 0 = désactivé)",
           "general_arrival_radius_m": "Rayon de préparation (m, 0 = désactivé)",
-          "show_room_smileys": "Afficher les émojis des pièces"
+          "show_room_smileys": "Afficher les émojis des pièces",
+          "general_away_when_on": "Forcer le mode Absent si une entité est à l’état ON",
+          "general_away_when_off": "Forcer le mode Absent si une entité est à l’état OFF"
         },
         "data_description": {
           "weather_entities": "Au moins une entité météo est nécessaire. Pluie, orages, vent fort et températures extrêmes empêchent d'ouvrir les fenêtres. L'indicateur de moisissure utilise l'attribut temperature (°C/°F) d'une entité météo sélectionnée comme température extérieure. Sélectionnez une source qui fournit une température.",
@@ -299,7 +301,9 @@
           "general_proximity_trackers": "Choisissez une personne de Home Assistant ou un traceur GPS par résident.",
           "general_occupied_radius_m": "Le logement est considéré comme occupé tant que quelqu’un se trouve dans ce rayon.",
           "general_arrival_radius_m": "La préparation commence au retour du premier résident dans ce rayon après la sortie de tous.",
-          "show_room_smileys": "Affiche à côté du nom de chaque pièce des émojis qui décrivent les conditions ambiantes."
+          "show_room_smileys": "Affiche à côté du nom de chaque pièce des émojis qui décrivent les conditions ambiantes.",
+          "general_away_when_on": "Une seule entité sélectionnée à l’état ON suffit à activer le mode Absent, même si une présence est détectée.",
+          "general_away_when_off": "Une seule entité sélectionnée à l’état OFF suffit à activer le mode Absent, même si une présence est détectée."
         }
       },
       "reconfigure": {
@@ -2297,7 +2301,9 @@
           "general_proximity_trackers": "Résidents à localiser",
           "general_occupied_radius_m": "Rayon de présence (m, 0 = désactivé)",
           "general_arrival_radius_m": "Rayon de préparation (m, 0 = désactivé)",
-          "show_room_smileys": "Afficher les émojis des pièces"
+          "show_room_smileys": "Afficher les émojis des pièces",
+          "general_away_when_on": "Forcer le mode Absent si une entité est à l’état ON",
+          "general_away_when_off": "Forcer le mode Absent si une entité est à l’état OFF"
         },
         "data_description": {
           "weather_entities": "Au moins une entité météo est nécessaire. Pluie, orages, vent fort et températures extrêmes empêchent d'ouvrir les fenêtres. L'indicateur de moisissure utilise l'attribut temperature (°C/°F) d'une entité météo sélectionnée comme température extérieure. Sélectionnez une source qui fournit une température.",
@@ -2360,7 +2366,9 @@
           "general_proximity_trackers": "Choisissez une personne de Home Assistant ou un traceur GPS par résident.",
           "general_occupied_radius_m": "Le logement est considéré comme occupé tant que quelqu’un se trouve dans ce rayon.",
           "general_arrival_radius_m": "La préparation commence au retour du premier résident dans ce rayon après la sortie de tous.",
-          "show_room_smileys": "Affiche à côté du nom de chaque pièce des émojis qui décrivent les conditions ambiantes."
+          "show_room_smileys": "Affiche à côté du nom de chaque pièce des émojis qui décrivent les conditions ambiantes.",
+          "general_away_when_on": "Une seule entité sélectionnée à l’état ON suffit à activer le mode Absent, même si une présence est détectée.",
+          "general_away_when_off": "Une seule entité sélectionnée à l’état OFF suffit à activer le mode Absent, même si une présence est détectée."
         }
       },
       "room_occupancy": {

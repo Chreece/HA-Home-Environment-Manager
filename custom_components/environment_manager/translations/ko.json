@@ -238,7 +238,9 @@
           "general_proximity_trackers": "위치를 확인할 거주자",
           "general_occupied_radius_m": "재실 반경(m, 0 = 끄기)",
           "general_arrival_radius_m": "도착 준비 반경(m, 0 = 끄기)",
-          "show_room_smileys": "방 상태 이모지 표시"
+          "show_room_smileys": "방 상태 이모지 표시",
+          "general_away_when_on": "엔티티 하나라도 ON이면 외출 모드 강제 적용",
+          "general_away_when_off": "엔티티 하나라도 OFF이면 외출 모드 강제 적용"
         },
         "data_description": {
           "weather_entities": "선택하세요: 날씨 및 경보 · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -299,7 +301,9 @@
           "general_proximity_trackers": "거주자마다 Home Assistant의 사람 또는 GPS 추적기를 하나 선택하세요.",
           "general_occupied_radius_m": "누군가 이 거리 안에 있으면 집에 사람이 있는 것으로 간주합니다.",
           "general_arrival_radius_m": "모두 반경 밖에 있다가 첫 거주자가 안으로 들어오면 도착 준비를 시작합니다.",
-          "show_room_smileys": "각 방 이름 옆에 실내 상태를 나타내는 얼굴 이모지를 표시합니다."
+          "show_room_smileys": "각 방 이름 옆에 실내 상태를 나타내는 얼굴 이모지를 표시합니다.",
+          "general_away_when_on": "재실이 감지되더라도 선택한 엔티티 중 하나라도 ON이면 외출 모드가 활성화됩니다.",
+          "general_away_when_off": "재실이 감지되더라도 선택한 엔티티 중 하나라도 OFF이면 외출 모드가 활성화됩니다."
         }
       },
       "reconfigure": {
@@ -2297,7 +2301,9 @@
           "general_proximity_trackers": "위치를 확인할 거주자",
           "general_occupied_radius_m": "재실 반경(m, 0 = 끄기)",
           "general_arrival_radius_m": "도착 준비 반경(m, 0 = 끄기)",
-          "show_room_smileys": "방 상태 이모지 표시"
+          "show_room_smileys": "방 상태 이모지 표시",
+          "general_away_when_on": "엔티티 하나라도 ON이면 외출 모드 강제 적용",
+          "general_away_when_off": "엔티티 하나라도 OFF이면 외출 모드 강제 적용"
         },
         "data_description": {
           "weather_entities": "선택하세요: 날씨 및 경보 · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -2360,7 +2366,9 @@
           "general_proximity_trackers": "거주자마다 Home Assistant의 사람 또는 GPS 추적기를 하나 선택하세요.",
           "general_occupied_radius_m": "누군가 이 거리 안에 있으면 집에 사람이 있는 것으로 간주합니다.",
           "general_arrival_radius_m": "모두 반경 밖에 있다가 첫 거주자가 안으로 들어오면 도착 준비를 시작합니다.",
-          "show_room_smileys": "각 방 이름 옆에 실내 상태를 나타내는 얼굴 이모지를 표시합니다."
+          "show_room_smileys": "각 방 이름 옆에 실내 상태를 나타내는 얼굴 이모지를 표시합니다.",
+          "general_away_when_on": "재실이 감지되더라도 선택한 엔티티 중 하나라도 ON이면 외출 모드가 활성화됩니다.",
+          "general_away_when_off": "재실이 감지되더라도 선택한 엔티티 중 하나라도 OFF이면 외출 모드가 활성화됩니다."
         }
       },
       "room_occupancy": {

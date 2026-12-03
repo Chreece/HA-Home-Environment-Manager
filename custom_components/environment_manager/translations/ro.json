@@ -238,7 +238,9 @@
           "general_proximity_trackers": "Locatari urmăriți",
           "general_occupied_radius_m": "Rază de prezență (m, 0 = oprit)",
           "general_arrival_radius_m": "Rază de pregătire (m, 0 = oprit)",
-          "show_room_smileys": "Afișează emoticoanele camerelor"
+          "show_room_smileys": "Afișează emoticoanele camerelor",
+          "general_away_when_on": "Forțează modul Plecat dacă oricare entitate are starea ON",
+          "general_away_when_off": "Forțează modul Plecat dacă oricare entitate are starea OFF"
         },
         "data_description": {
           "weather_entities": "Alegeți: Vreme și avertizări · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -299,7 +301,9 @@
           "general_proximity_trackers": "Alegeți o persoană din Home Assistant sau un dispozitiv GPS pentru fiecare locatar.",
           "general_occupied_radius_m": "Locuința este considerată ocupată cât timp cineva se află în această rază.",
           "general_arrival_radius_m": "Pregătirea începe când primul locatar intră în rază după ce toți au fost în afara ei.",
-          "show_room_smileys": "Afișează lângă numele fiecărei camere emoticoane care descriu condițiile din cameră."
+          "show_room_smileys": "Afișează lângă numele fiecărei camere emoticoane care descriu condițiile din cameră.",
+          "general_away_when_on": "O singură entitate selectată în starea ON activează modul Plecat chiar dacă este detectată prezența.",
+          "general_away_when_off": "O singură entitate selectată în starea OFF activează modul Plecat chiar dacă este detectată prezența."
         }
       },
       "reconfigure": {
@@ -2297,7 +2301,9 @@
           "general_proximity_trackers": "Locatari urmăriți",
           "general_occupied_radius_m": "Rază de prezență (m, 0 = oprit)",
           "general_arrival_radius_m": "Rază de pregătire (m, 0 = oprit)",
-          "show_room_smileys": "Afișează emoticoanele camerelor"
+          "show_room_smileys": "Afișează emoticoanele camerelor",
+          "general_away_when_on": "Forțează modul Plecat dacă oricare entitate are starea ON",
+          "general_away_when_off": "Forțează modul Plecat dacă oricare entitate are starea OFF"
         },
         "data_description": {
           "weather_entities": "Alegeți: Vreme și avertizări · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -2360,7 +2366,9 @@
           "general_proximity_trackers": "Alegeți o persoană din Home Assistant sau un dispozitiv GPS pentru fiecare locatar.",
           "general_occupied_radius_m": "Locuința este considerată ocupată cât timp cineva se află în această rază.",
           "general_arrival_radius_m": "Pregătirea începe când primul locatar intră în rază după ce toți au fost în afara ei.",
-          "show_room_smileys": "Afișează lângă numele fiecărei camere emoticoane care descriu condițiile din cameră."
+          "show_room_smileys": "Afișează lângă numele fiecărei camere emoticoane care descriu condițiile din cameră.",
+          "general_away_when_on": "O singură entitate selectată în starea ON activează modul Plecat chiar dacă este detectată prezența.",
+          "general_away_when_off": "O singură entitate selectată în starea OFF activează modul Plecat chiar dacă este detectată prezența."
         }
       },
       "room_occupancy": {

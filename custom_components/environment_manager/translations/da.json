@@ -238,7 +238,9 @@
           "general_proximity_trackers": "Beboere, der skal spores",
           "general_occupied_radius_m": "Radius for tilstedeværelse (m, 0 = fra)",
           "general_arrival_radius_m": "Radius for klargøring (m, 0 = fra)",
-          "show_room_smileys": "Vis smileyer for rum"
+          "show_room_smileys": "Vis smileyer for rum",
+          "general_away_when_on": "Gennemtving Ude, hvis en entitet er ON",
+          "general_away_when_off": "Gennemtving Ude, hvis en entitet er OFF"
         },
         "data_description": {
           "weather_entities": "Vælg: Vejr og advarsler · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -299,7 +301,9 @@
           "general_proximity_trackers": "Vælg en person i Home Assistant eller en GPS-tracker pr. beboer.",
           "general_occupied_radius_m": "Hjemmet regnes som beboet, så længe nogen er inden for denne afstand.",
           "general_arrival_radius_m": "Klargøringen starter, når den første beboer kommer inden for radius, efter at alle har været udenfor.",
-          "show_room_smileys": "Vis smileyer for forholdene i rummet ved siden af hvert rumnavn."
+          "show_room_smileys": "Vis smileyer for forholdene i rummet ved siden af hvert rumnavn.",
+          "general_away_when_on": "Én valgt entitet i tilstanden ON er nok til at aktivere Ude, selv når nogen er hjemme.",
+          "general_away_when_off": "Én valgt entitet i tilstanden OFF er nok til at aktivere Ude, selv når nogen er hjemme."
         }
       },
       "reconfigure": {
@@ -2297,7 +2301,9 @@
           "general_proximity_trackers": "Beboere, der skal spores",
           "general_occupied_radius_m": "Radius for tilstedeværelse (m, 0 = fra)",
           "general_arrival_radius_m": "Radius for klargøring (m, 0 = fra)",
-          "show_room_smileys": "Vis smileyer for rum"
+          "show_room_smileys": "Vis smileyer for rum",
+          "general_away_when_on": "Gennemtving Ude, hvis en entitet er ON",
+          "general_away_when_off": "Gennemtving Ude, hvis en entitet er OFF"
         },
         "data_description": {
           "weather_entities": "Vælg: Vejr og advarsler · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -2360,7 +2366,9 @@
           "general_proximity_trackers": "Vælg en person i Home Assistant eller en GPS-tracker pr. beboer.",
           "general_occupied_radius_m": "Hjemmet regnes som beboet, så længe nogen er inden for denne afstand.",
           "general_arrival_radius_m": "Klargøringen starter, når den første beboer kommer inden for radius, efter at alle har været udenfor.",
-          "show_room_smileys": "Vis smileyer for forholdene i rummet ved siden af hvert rumnavn."
+          "show_room_smileys": "Vis smileyer for forholdene i rummet ved siden af hvert rumnavn.",
+          "general_away_when_on": "Én valgt entitet i tilstanden ON er nok til at aktivere Ude, selv når nogen er hjemme.",
+          "general_away_when_off": "Én valgt entitet i tilstanden OFF er nok til at aktivere Ude, selv når nogen er hjemme."
         }
       },
       "room_occupancy": {

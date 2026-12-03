@@ -238,7 +238,9 @@
           "general_proximity_trackers": "Boende att spåra",
           "general_occupied_radius_m": "Radie för närvaro (m, 0 = av)",
           "general_arrival_radius_m": "Radie för förberedelse (m, 0 = av)",
-          "show_room_smileys": "Visa smileys för rum"
+          "show_room_smileys": "Visa smileys för rum",
+          "general_away_when_on": "Tvinga läget Borta om någon entitet har tillståndet ON",
+          "general_away_when_off": "Tvinga läget Borta om någon entitet har tillståndet OFF"
         },
         "data_description": {
           "weather_entities": "Välj: Väder och varningar · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -299,7 +301,9 @@
           "general_proximity_trackers": "Välj en person i Home Assistant eller en GPS-spårare per boende.",
           "general_occupied_radius_m": "Hemmet räknas som bebott så länge någon befinner sig inom detta avstånd.",
           "general_arrival_radius_m": "Förberedelsen startar när den första boende kommer in i området efter att alla har varit utanför.",
-          "show_room_smileys": "Visa smileys som beskriver förhållandena i rummet bredvid varje rumsnamn."
+          "show_room_smileys": "Visa smileys som beskriver förhållandena i rummet bredvid varje rumsnamn.",
+          "general_away_when_on": "En enda vald entitet med tillståndet ON räcker för att aktivera Borta, även om närvaro upptäcks.",
+          "general_away_when_off": "En enda vald entitet med tillståndet OFF räcker för att aktivera Borta, även om närvaro upptäcks."
         }
       },
       "reconfigure": {
@@ -2297,7 +2301,9 @@
           "general_proximity_trackers": "Boende att spåra",
           "general_occupied_radius_m": "Radie för närvaro (m, 0 = av)",
           "general_arrival_radius_m": "Radie för förberedelse (m, 0 = av)",
-          "show_room_smileys": "Visa smileys för rum"
+          "show_room_smileys": "Visa smileys för rum",
+          "general_away_when_on": "Tvinga läget Borta om någon entitet har tillståndet ON",
+          "general_away_when_off": "Tvinga läget Borta om någon entitet har tillståndet OFF"
         },
         "data_description": {
           "weather_entities": "Välj: Väder och varningar · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -2360,7 +2366,9 @@
           "general_proximity_trackers": "Välj en person i Home Assistant eller en GPS-spårare per boende.",
           "general_occupied_radius_m": "Hemmet räknas som bebott så länge någon befinner sig inom detta avstånd.",
           "general_arrival_radius_m": "Förberedelsen startar när den första boende kommer in i området efter att alla har varit utanför.",
-          "show_room_smileys": "Visa smileys som beskriver förhållandena i rummet bredvid varje rumsnamn."
+          "show_room_smileys": "Visa smileys som beskriver förhållandena i rummet bredvid varje rumsnamn.",
+          "general_away_when_on": "En enda vald entitet med tillståndet ON räcker för att aktivera Borta, även om närvaro upptäcks.",
+          "general_away_when_off": "En enda vald entitet med tillståndet OFF räcker för att aktivera Borta, även om närvaro upptäcks."
         }
       },
       "room_occupancy": {

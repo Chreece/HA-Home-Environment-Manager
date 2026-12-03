@@ -238,7 +238,9 @@
           "general_proximity_trackers": "Te volgen bewoners",
           "general_occupied_radius_m": "Aanwezigheidsstraal (m, 0 = uit)",
           "general_arrival_radius_m": "Voorbereidingsstraal (m, 0 = uit)",
-          "show_room_smileys": "Smileys voor kamers tonen"
+          "show_room_smileys": "Smileys voor kamers tonen",
+          "general_away_when_on": "Forceer Afwezig zodra een entiteit op ON staat",
+          "general_away_when_off": "Forceer Afwezig zodra een entiteit op OFF staat"
         },
         "data_description": {
           "weather_entities": "Kies: Weer en waarschuwingen · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -299,7 +301,9 @@
           "general_proximity_trackers": "Kies per bewoner één persoon in Home Assistant of één GPS-tracker.",
           "general_occupied_radius_m": "De woning geldt als bezet zolang iemand binnen deze afstand is.",
           "general_arrival_radius_m": "De voorbereiding start zodra de eerste bewoner binnen de straal komt nadat iedereen erbuiten was.",
-          "show_room_smileys": "Toon naast elke kamernaam smileys die de omstandigheden in die kamer aangeven."
+          "show_room_smileys": "Toon naast elke kamernaam smileys die de omstandigheden in die kamer aangeven.",
+          "general_away_when_on": "Eén geselecteerde entiteit met de status ON zet het huis op Afwezig, ook als er iemand aanwezig is.",
+          "general_away_when_off": "Eén geselecteerde entiteit met de status OFF zet het huis op Afwezig, ook als er iemand aanwezig is."
         }
       },
       "reconfigure": {
@@ -2297,7 +2301,9 @@
           "general_proximity_trackers": "Te volgen bewoners",
           "general_occupied_radius_m": "Aanwezigheidsstraal (m, 0 = uit)",
           "general_arrival_radius_m": "Voorbereidingsstraal (m, 0 = uit)",
-          "show_room_smileys": "Smileys voor kamers tonen"
+          "show_room_smileys": "Smileys voor kamers tonen",
+          "general_away_when_on": "Forceer Afwezig zodra een entiteit op ON staat",
+          "general_away_when_off": "Forceer Afwezig zodra een entiteit op OFF staat"
         },
         "data_description": {
           "weather_entities": "Kies: Weer en waarschuwingen · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -2360,7 +2366,9 @@
           "general_proximity_trackers": "Kies per bewoner één persoon in Home Assistant of één GPS-tracker.",
           "general_occupied_radius_m": "De woning geldt als bezet zolang iemand binnen deze afstand is.",
           "general_arrival_radius_m": "De voorbereiding start zodra de eerste bewoner binnen de straal komt nadat iedereen erbuiten was.",
-          "show_room_smileys": "Toon naast elke kamernaam smileys die de omstandigheden in die kamer aangeven."
+          "show_room_smileys": "Toon naast elke kamernaam smileys die de omstandigheden in die kamer aangeven.",
+          "general_away_when_on": "Eén geselecteerde entiteit met de status ON zet het huis op Afwezig, ook als er iemand aanwezig is.",
+          "general_away_when_off": "Eén geselecteerde entiteit met de status OFF zet het huis op Afwezig, ook als er iemand aanwezig is."
         }
       },
       "room_occupancy": {

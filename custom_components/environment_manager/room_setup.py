@@ -464,6 +464,25 @@ class RoomSetupMixin:
             if isinstance(entity, str) and entity.startswith(("person.", "device_tracker.")):
                 proximity_choices.setdefault(entity, {"value": entity, "label": entity})
         options["general_proximity_trackers"] = list(proximity_choices.values())
+        from .room_sources import label, native
+        # The two lists intentionally accept switches, helpers and other
+        # actual HA entities exposing an exact on/off state.
+        away_fields = ("general_away_when_on", "general_away_when_off")
+        live_choices = {
+            state.entity_id: label(self.hass, state.entity_id)
+            for state in self.hass.states.async_all()
+            if state.state in ("on", "off") and native(self.hass, state.entity_id)
+        }
+        for away_field in away_fields:
+            retained = old.get(away_field.removeprefix("general_"))
+            choices = dict(live_choices)
+            for entity in retained if isinstance(retained, list) else ():
+                if isinstance(entity, str) and "." in entity and native(self.hass, entity):
+                    choices.setdefault(entity, label(self.hass, entity))
+            options[away_field] = sorted(
+                ({"value": entity, "label": title} for entity, title in choices.items()),
+                key=lambda option: (option["label"].casefold(), option["value"]),
+            )
         env = self._values.get(CONF_ENVIRONMENT_GLOBAL, {})
         env = env if isinstance(env, dict) else {}
         limits = self._values.get(CONF_THRESHOLDS, {})
@@ -523,6 +542,10 @@ class RoomSetupMixin:
             "general_occupied_radius_m": old.get("occupied_radius_m", 0),
             "general_arrival_radius_m": old.get("arrival_radius_m", 0),
             "general_home_trackers": old.get("home_trackers", []),
+            **{field: [entity for entity in old.get(field.removeprefix("general_"), [])
+                       if entity in {choice["value"] for choice in options[field]}]
+               if isinstance(old.get(field.removeprefix("general_"), []), list) else []
+               for field in away_fields},
             "general_away_cooldown_minutes": old.get("away_cooldown_minutes", 10),
             "general_source_stale_minutes": old.get("source_stale_minutes", 240),
             "general_source_freshness_mode": old.get("source_freshness_mode", "auto"),
@@ -541,7 +564,7 @@ class RoomSetupMixin:
                for prefix in ("occupied", "sleep")},
         }
         multi = {CONF_WEATHER, CONF_OUTDOOR, CONF_WARNINGS, CONF_NOTIFY_TARGETS, CONF_MEDIA_PLAYERS,
-                 "general_home_trackers", "general_proximity_trackers", "pollen_entities",
+                 "general_home_trackers", "general_proximity_trackers", "pollen_entities", *away_fields,
                   CONF_AWAY_WINDOWS_PERSONS, CONF_AWAY_WINDOWS_DELIVERY}
         errors = {}
         value = {**defaults, **(user_input or {})}
@@ -765,6 +788,8 @@ class RoomSetupMixin:
                 occupancy.update(radii)
                 occupancy["proximity_trackers"] = list(dict.fromkeys(value["general_proximity_trackers"]))
                 occupancy["home_trackers"] = list(dict.fromkeys(value["general_home_trackers"]))
+                for away_field in away_fields:
+                    occupancy[away_field.removeprefix("general_")] = list(dict.fromkeys(value[away_field]))
                 occupancy["away_cooldown_minutes"] = float(value["general_away_cooldown_minutes"])
                 occupancy["source_stale_minutes"] = source_age
                 occupancy["source_freshness_mode"] = value["general_source_freshness_mode"]
@@ -783,7 +808,7 @@ class RoomSetupMixin:
                 return await self._finish()
         fields = {}
         for key in (CONF_WEATHER, CONF_OUTDOOR, CONF_WARNINGS,
-                    "general_home_trackers", "general_proximity_trackers", "general_occupied_rooms_entity", "general_sleep_rooms_entity",
+                    "general_home_trackers", *away_fields, "general_proximity_trackers", "general_occupied_rooms_entity", "general_sleep_rooms_entity",
                     "general_wake_alarm_entity", "general_wake_lead_minutes_entity",
                     "pollen_entities", CONF_NOTIFY_TARGETS, CONF_MEDIA_PLAYERS, CONF_TTS_ENGINE, CONF_AI_AGENT):
             fields[field(key, value[key])] = select(options[key], multiple=key in multi)

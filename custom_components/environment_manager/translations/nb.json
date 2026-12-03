@@ -238,7 +238,9 @@
           "general_proximity_trackers": "Beboere som skal spores",
           "general_occupied_radius_m": "Radius for tilstedeværelse (m, 0 = av)",
           "general_arrival_radius_m": "Radius for klargjøring (m, 0 = av)",
-          "show_room_smileys": "Vis smilefjes for rom"
+          "show_room_smileys": "Vis smilefjes for rom",
+          "general_away_when_on": "Tving Borte hvis en entitet er ON",
+          "general_away_when_off": "Tving Borte hvis en entitet er OFF"
         },
         "data_description": {
           "weather_entities": "Velg: Vær og varsler · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -299,7 +301,9 @@
           "general_proximity_trackers": "Velg én person i Home Assistant eller én GPS-sporer per beboer.",
           "general_occupied_radius_m": "Boligen regnes som bebodd så lenge noen er innenfor denne avstanden.",
           "general_arrival_radius_m": "Klargjøringen starter når den første beboeren kommer innenfor radiusen etter at alle har vært utenfor.",
-          "show_room_smileys": "Vis smilefjes som beskriver forholdene i rommet ved siden av hvert romnavn."
+          "show_room_smileys": "Vis smilefjes som beskriver forholdene i rommet ved siden av hvert romnavn.",
+          "general_away_when_on": "Én valgt entitet i tilstanden ON er nok til å aktivere Borte, selv når noen er hjemme.",
+          "general_away_when_off": "Én valgt entitet i tilstanden OFF er nok til å aktivere Borte, selv når noen er hjemme."
         }
       },
       "reconfigure": {
@@ -2297,7 +2301,9 @@
           "general_proximity_trackers": "Beboere som skal spores",
           "general_occupied_radius_m": "Radius for tilstedeværelse (m, 0 = av)",
           "general_arrival_radius_m": "Radius for klargjøring (m, 0 = av)",
-          "show_room_smileys": "Vis smilefjes for rom"
+          "show_room_smileys": "Vis smilefjes for rom",
+          "general_away_when_on": "Tving Borte hvis en entitet er ON",
+          "general_away_when_off": "Tving Borte hvis en entitet er OFF"
         },
         "data_description": {
           "weather_entities": "Velg: Vær og varsler · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -2360,7 +2366,9 @@
           "general_proximity_trackers": "Velg én person i Home Assistant eller én GPS-sporer per beboer.",
           "general_occupied_radius_m": "Boligen regnes som bebodd så lenge noen er innenfor denne avstanden.",
           "general_arrival_radius_m": "Klargjøringen starter når den første beboeren kommer innenfor radiusen etter at alle har vært utenfor.",
-          "show_room_smileys": "Vis smilefjes som beskriver forholdene i rommet ved siden av hvert romnavn."
+          "show_room_smileys": "Vis smilefjes som beskriver forholdene i rommet ved siden av hvert romnavn.",
+          "general_away_when_on": "Én valgt entitet i tilstanden ON er nok til å aktivere Borte, selv når noen er hjemme.",
+          "general_away_when_off": "Én valgt entitet i tilstanden OFF er nok til å aktivere Borte, selv når noen er hjemme."
         }
       },
       "room_occupancy": {

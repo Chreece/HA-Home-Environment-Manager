@@ -238,7 +238,9 @@
           "general_proximity_trackers": "Stanari za praćenje",
           "general_occupied_radius_m": "Polumjer prisutnosti (m, 0 = isključeno)",
           "general_arrival_radius_m": "Polumjer pripreme (m, 0 = isključeno)",
-          "show_room_smileys": "Prikaži smajliće za prostorije"
+          "show_room_smileys": "Prikaži smajliće za prostorije",
+          "general_away_when_on": "Prisilno uključi način Odsutan ako je bilo koji entitet u stanju ON",
+          "general_away_when_off": "Prisilno uključi način Odsutan ako je bilo koji entitet u stanju OFF"
         },
         "data_description": {
           "weather_entities": "Odaberite: Vrijeme i upozorenja · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -299,7 +301,9 @@
           "general_proximity_trackers": "Za svakog stanara odaberite osobu u Home Assistantu ili GPS uređaj za praćenje.",
           "general_occupied_radius_m": "Dom se smatra zauzetim dok je netko unutar ove udaljenosti.",
           "general_arrival_radius_m": "Priprema počinje kada prvi stanar uđe u krug nakon što su svi bili izvan njega.",
-          "show_room_smileys": "Uz naziv svake prostorije prikazuje smajliće koji opisuju uvjete u njoj."
+          "show_room_smileys": "Uz naziv svake prostorije prikazuje smajliće koji opisuju uvjete u njoj.",
+          "general_away_when_on": "Dovoljan je jedan odabrani entitet u stanju ON da se uključi način Odsutan čak i ako je netko kod kuće.",
+          "general_away_when_off": "Dovoljan je jedan odabrani entitet u stanju OFF da se uključi način Odsutan čak i ako je netko kod kuće."
         }
       },
       "reconfigure": {
@@ -2297,7 +2301,9 @@
           "general_proximity_trackers": "Stanari za praćenje",
           "general_occupied_radius_m": "Polumjer prisutnosti (m, 0 = isključeno)",
           "general_arrival_radius_m": "Polumjer pripreme (m, 0 = isključeno)",
-          "show_room_smileys": "Prikaži smajliće za prostorije"
+          "show_room_smileys": "Prikaži smajliće za prostorije",
+          "general_away_when_on": "Prisilno uključi način Odsutan ako je bilo koji entitet u stanju ON",
+          "general_away_when_off": "Prisilno uključi način Odsutan ako je bilo koji entitet u stanju OFF"
         },
         "data_description": {
           "weather_entities": "Odaberite: Vrijeme i upozorenja · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -2360,7 +2366,9 @@
           "general_proximity_trackers": "Za svakog stanara odaberite osobu u Home Assistantu ili GPS uređaj za praćenje.",
           "general_occupied_radius_m": "Dom se smatra zauzetim dok je netko unutar ove udaljenosti.",
           "general_arrival_radius_m": "Priprema počinje kada prvi stanar uđe u krug nakon što su svi bili izvan njega.",
-          "show_room_smileys": "Uz naziv svake prostorije prikazuje smajliće koji opisuju uvjete u njoj."
+          "show_room_smileys": "Uz naziv svake prostorije prikazuje smajliće koji opisuju uvjete u njoj.",
+          "general_away_when_on": "Dovoljan je jedan odabrani entitet u stanju ON da se uključi način Odsutan čak i ako je netko kod kuće.",
+          "general_away_when_off": "Dovoljan je jedan odabrani entitet u stanju OFF da se uključi način Odsutan čak i ako je netko kod kuće."
         }
       },
       "room_occupancy": {

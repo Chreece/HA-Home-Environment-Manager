@@ -238,7 +238,9 @@
           "general_proximity_trackers": "İzlenecek hane üyeleri",
           "general_occupied_radius_m": "Evde sayılma yarıçapı (m, 0 = kapalı)",
           "general_arrival_radius_m": "Hazırlık yarıçapı (m, 0 = kapalı)",
-          "show_room_smileys": "Oda emojilerini göster"
+          "show_room_smileys": "Oda emojilerini göster",
+          "general_away_when_on": "Herhangi bir varlık ON durumundaysa Dışarıda modunu zorla",
+          "general_away_when_off": "Herhangi bir varlık OFF durumundaysa Dışarıda modunu zorla"
         },
         "data_description": {
           "weather_entities": "Seçin: Hava durumu ve uyarılar · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -299,7 +301,9 @@
           "general_proximity_trackers": "Her hane üyesi için bir Home Assistant kişisi veya GPS izleyicisi seçin.",
           "general_occupied_radius_m": "Bu mesafe içinde biri bulunduğu sürece ev dolu sayılır.",
           "general_arrival_radius_m": "Herkes yarıçapın dışındayken ilk kişi içeri girdiğinde varış hazırlığı başlar.",
-          "show_room_smileys": "Her odanın adının yanında odadaki koşulları gösteren yüz emojileri görüntüler."
+          "show_room_smileys": "Her odanın adının yanında odadaki koşulları gösteren yüz emojileri görüntüler.",
+          "general_away_when_on": "Evde biri algılansa bile, seçili varlıklardan birinin ON durumunda olması Dışarıda modunu etkinleştirir.",
+          "general_away_when_off": "Evde biri algılansa bile, seçili varlıklardan birinin OFF durumunda olması Dışarıda modunu etkinleştirir."
         }
       },
       "reconfigure": {
@@ -2297,7 +2301,9 @@
           "general_proximity_trackers": "İzlenecek hane üyeleri",
           "general_occupied_radius_m": "Evde sayılma yarıçapı (m, 0 = kapalı)",
           "general_arrival_radius_m": "Hazırlık yarıçapı (m, 0 = kapalı)",
-          "show_room_smileys": "Oda emojilerini göster"
+          "show_room_smileys": "Oda emojilerini göster",
+          "general_away_when_on": "Herhangi bir varlık ON durumundaysa Dışarıda modunu zorla",
+          "general_away_when_off": "Herhangi bir varlık OFF durumundaysa Dışarıda modunu zorla"
         },
         "data_description": {
           "weather_entities": "Seçin: Hava durumu ve uyarılar · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -2360,7 +2366,9 @@
           "general_proximity_trackers": "Her hane üyesi için bir Home Assistant kişisi veya GPS izleyicisi seçin.",
           "general_occupied_radius_m": "Bu mesafe içinde biri bulunduğu sürece ev dolu sayılır.",
           "general_arrival_radius_m": "Herkes yarıçapın dışındayken ilk kişi içeri girdiğinde varış hazırlığı başlar.",
-          "show_room_smileys": "Her odanın adının yanında odadaki koşulları gösteren yüz emojileri görüntüler."
+          "show_room_smileys": "Her odanın adının yanında odadaki koşulları gösteren yüz emojileri görüntüler.",
+          "general_away_when_on": "Evde biri algılansa bile, seçili varlıklardan birinin ON durumunda olması Dışarıda modunu etkinleştirir.",
+          "general_away_when_off": "Evde biri algılansa bile, seçili varlıklardan birinin OFF durumunda olması Dışarıda modunu etkinleştirir."
         }
       },
       "room_occupancy": {

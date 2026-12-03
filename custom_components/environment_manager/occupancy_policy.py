@@ -19,6 +19,8 @@ from typing import Any
 
 from .discovery import entity_area, _device_class
 
+from .away_override import AWAY_OVERRIDE_REASON, matching_away_overrides
+
 
 def _fresh(state: Any, max_age_minutes: float | None = 240, *, allow_empty: bool = False) -> bool:
     if state is None or (getattr(state, "attributes", {}) or {}).get("restored") is True:
@@ -232,8 +234,9 @@ def shared_home_settings(global_settings: Any, rooms: Any) -> dict:
 
 
 def home_presence(hass: Any, global_settings: Mapping,
-                  fallback_trackers: list[str] | None = None) -> tuple[str, str, list[str]]:
-    """Resolve configured whole-home sources before consulting any room.
+                  fallback_trackers: list[str] | None = None, *,
+                  apply_away_override: bool = True) -> tuple[str, str, list[str]]:
+    """Apply explicit Away rules, then resolve home and room presence.
 
     An available positive direct source means Home. Otherwise all direct
     sources must be negative to establish Away; a missing/unknown one leaves
@@ -243,6 +246,8 @@ def home_presence(hass: Any, global_settings: Mapping,
     its existing absence cooldown. Return the sources that decided presence,
     so room sensors cannot become home trackers at a later control check.
     """
+    if apply_away_override and (matched := matching_away_overrides(hass, global_settings)):
+        return "away", AWAY_OVERRIDE_REASON, matched
     from .freshness_policy import configured_limit
     fresh_limit = configured_limit(global_settings, family="home_presence",
         minutes_key="source_stale_minutes", mode_key="source_freshness_mode")
@@ -669,6 +674,8 @@ def live_device_permission(hass: Any, area: str, room_config: Mapping,
     """
     global_settings = plan.get("global_presence")
     area_ids = plan.get("known_presence_areas")
+    planned_override = plan.get("away_evidence") == AWAY_OVERRIDE_REASON
+
     def permission(room, home, sleeping, sleep_evidence):
         from .arrival_preparation import live_preparation, room_eligible
         preparing, problem = live_preparation(
@@ -689,8 +696,15 @@ def live_device_permission(hass: Any, area: str, room_config: Mapping,
     if isinstance(global_settings, Mapping) and global_settings:
         known = (set(area_ids) if isinstance(area_ids, (tuple,list,set))
                  else {area})
-        home,_,_=home_presence(hass,global_settings,
+        home,home_evidence,_=home_presence(hass,global_settings,
                                room_config.get("away_entities"))
+        live_override = home_evidence == AWAY_OVERRIDE_REASON
+        if live_override != planned_override:
+            return "held", "configured_away_override_changed"
+        if live_override:
+            if plan.get("arrival_preparing") or plan.get("room_preparation_deadline"):
+                return "held", "arrival_preparation_changed"
+            return device_permission(device, "unoccupied", "away", False)
         room,_,_=room_presence(hass,area,room_config,global_settings,
                                known_areas=known or {area},home_status=home)
         from time import time as _time
@@ -705,6 +719,8 @@ def live_device_permission(hass: Any, area: str, room_config: Mapping,
             inherit_household=device.get("sleep_when_everyone_asleep") is True, now=now,
         )
         return permission(room,home,sleeping,sleep_evidence)
+    if planned_override:
+        return "held", "configured_away_override_changed"
     home=plan.get("away","unknown")
     trackers=room_config.get("away_entities",plan.get("tracker_entities"))
     if isinstance(trackers,list) and trackers:

@@ -238,7 +238,9 @@
           "general_proximity_trackers": "যেসব বাসিন্দার অবস্থান দেখা হবে",
           "general_occupied_radius_m": "উপস্থিতির ব্যাসার্ধ (মি, ০ = বন্ধ)",
           "general_arrival_radius_m": "প্রস্তুতির ব্যাসার্ধ (মি, ০ = বন্ধ)",
-          "show_room_smileys": "ঘরের ইমোজি দেখান"
+          "show_room_smileys": "ঘরের ইমোজি দেখান",
+          "general_away_when_on": "যেকোনো সত্তা ON হলে অনুপস্থিত মোড বাধ্যতামূলক",
+          "general_away_when_off": "যেকোনো সত্তা OFF হলে অনুপস্থিত মোড বাধ্যতামূলক"
         },
         "data_description": {
           "weather_entities": "নির্বাচন করুন: আবহাওয়া ও সতর্কতা · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -299,7 +301,9 @@
           "general_proximity_trackers": "প্রতি বাসিন্দার জন্য Home Assistant থেকে একজন ব্যক্তি বা একটি GPS ট্র্যাকার বেছে নিন।",
           "general_occupied_radius_m": "কেউ এই দূরত্বের মধ্যে থাকলে বাড়িতে লোক আছে বলে ধরা হবে।",
           "general_arrival_radius_m": "সবাই বাইরে থাকার পর প্রথম বাসিন্দা এই সীমার মধ্যে এলে প্রস্তুতি শুরু হবে।",
-          "show_room_smileys": "প্রতিটি ঘরের নামের পাশে সেখানকার অবস্থা বোঝাতে ইমোজি দেখায়।"
+          "show_room_smileys": "প্রতিটি ঘরের নামের পাশে সেখানকার অবস্থা বোঝাতে ইমোজি দেখায়।",
+          "general_away_when_on": "উপস্থিতি শনাক্ত হলেও নির্বাচিত যেকোনো সত্তা ON হলে অনুপস্থিত মোড চালু হয়।",
+          "general_away_when_off": "উপস্থিতি শনাক্ত হলেও নির্বাচিত যেকোনো সত্তা OFF হলে অনুপস্থিত মোড চালু হয়।"
         }
       },
       "reconfigure": {
@@ -2297,7 +2301,9 @@
           "general_proximity_trackers": "যেসব বাসিন্দার অবস্থান দেখা হবে",
           "general_occupied_radius_m": "উপস্থিতির ব্যাসার্ধ (মি, ০ = বন্ধ)",
           "general_arrival_radius_m": "প্রস্তুতির ব্যাসার্ধ (মি, ০ = বন্ধ)",
-          "show_room_smileys": "ঘরের ইমোজি দেখান"
+          "show_room_smileys": "ঘরের ইমোজি দেখান",
+          "general_away_when_on": "যেকোনো সত্তা ON হলে অনুপস্থিত মোড বাধ্যতামূলক",
+          "general_away_when_off": "যেকোনো সত্তা OFF হলে অনুপস্থিত মোড বাধ্যতামূলক"
         },
         "data_description": {
           "weather_entities": "নির্বাচন করুন: আবহাওয়া ও সতর্কতা · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -2360,7 +2366,9 @@
           "general_proximity_trackers": "প্রতি বাসিন্দার জন্য Home Assistant থেকে একজন ব্যক্তি বা একটি GPS ট্র্যাকার বেছে নিন।",
           "general_occupied_radius_m": "কেউ এই দূরত্বের মধ্যে থাকলে বাড়িতে লোক আছে বলে ধরা হবে।",
           "general_arrival_radius_m": "সবাই বাইরে থাকার পর প্রথম বাসিন্দা এই সীমার মধ্যে এলে প্রস্তুতি শুরু হবে।",
-          "show_room_smileys": "প্রতিটি ঘরের নামের পাশে সেখানকার অবস্থা বোঝাতে ইমোজি দেখায়।"
+          "show_room_smileys": "প্রতিটি ঘরের নামের পাশে সেখানকার অবস্থা বোঝাতে ইমোজি দেখায়।",
+          "general_away_when_on": "উপস্থিতি শনাক্ত হলেও নির্বাচিত যেকোনো সত্তা ON হলে অনুপস্থিত মোড চালু হয়।",
+          "general_away_when_off": "উপস্থিতি শনাক্ত হলেও নির্বাচিত যেকোনো সত্তা OFF হলে অনুপস্থিত মোড চালু হয়।"
         }
       },
       "room_occupancy": {

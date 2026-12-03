@@ -1,0 +1,38 @@
+ar|تكفي حالة {state} لكيان واحد لتفعيل وضع الغياب حتى مع رصد وجود أشخاص.
+bg|Достатъчно е един избран обект да е в състояние {state}, за да се включи режимът на отсъствие дори при установено присъствие.
+bn|উপস্থিতি শনাক্ত হলেও নির্বাচিত যেকোনো সত্তা {state} হলে অনুপস্থিত মোড চালু হয়।
+cs|Stav {state} u jediné vybrané entity stačí k zapnutí režimu Mimo domov i při zjištěné přítomnosti.
+da|Én valgt entitet i tilstanden {state} er nok til at aktivere Ude, selv når nogen er hjemme.
+de|Eine einzige ausgewählte Entität mit dem Zustand {state} aktiviert Abwesenheit auch bei erkannter Anwesenheit.
+el|Αρκεί μία επιλεγμένη οντότητα να είναι {state} για να ενεργοποιηθεί η Απουσία, ακόμη κι αν ανιχνεύεται παρουσία.
+en|One selected entity in the {state} state is enough to activate Away, even when presence is detected.
+es|Basta con que una entidad seleccionada esté en {state} para activar el modo Ausente, aunque se detecte presencia.
+fa|اگر حتی یکی از موجودیت‌های انتخاب‌شده در وضعیت {state} باشد، حالت غیبت حتی هنگام تشخیص حضور فعال می‌شود.
+fi|Yksi tilassa {state} oleva valittu entiteetti riittää ottamaan Poissa-tilan käyttöön, vaikka läsnäolo havaittaisiin.
+fr|Une seule entité sélectionnée à l’état {state} suffit à activer le mode Absent, même si une présence est détectée.
+he|די בישות נבחרת אחת במצב {state} כדי להפעיל מצב לא בבית, אפילו אם זוהתה נוכחות.
+hi|चुनी गई एक भी इकाई {state} हो तो उपस्थिति का पता चलने पर भी अनुपस्थिति मोड सक्रिय होता है।
+hr|Dovoljan je jedan odabrani entitet u stanju {state} da se uključi način Odsutan čak i ako je netko kod kuće.
+hu|Már egyetlen kiválasztott entitás {state} állapota is elég a Távollét módhoz, akkor is, ha a rendszer jelenlétet észlel.
+id|Satu entitas terpilih yang berstatus {state} sudah cukup untuk mengaktifkan mode Pergi, meski kehadiran terdeteksi.
+it|Basta un’entità selezionata nello stato {state} per attivare la modalità Assente, anche se viene rilevata una presenza.
+ja|在宅を検知していても、選択したエンティティのうち1つが {state} なら不在モードを適用します。
+ko|재실이 감지되더라도 선택한 엔티티 중 하나라도 {state}이면 외출 모드가 활성화됩니다.
+nb|Én valgt entitet i tilstanden {state} er nok til å aktivere Borte, selv når noen er hjemme.
+nl|Eén geselecteerde entiteit met de status {state} zet het huis op Afwezig, ook als er iemand aanwezig is.
+pl|Stan {state} jednej wybranej encji wystarczy, aby włączyć tryb Poza domem nawet po wykryciu obecności.
+pt-BR|Uma única entidade selecionada no estado {state} ativa o modo Ausente, mesmo que haja presença.
+pt|Basta uma entidade selecionada estar no estado {state} para ativar o modo Ausente, mesmo que seja detetada presença.
+ro|O singură entitate selectată în starea {state} activează modul Plecat chiar dacă este detectată prezența.
+ru|Достаточно одной выбранной сущности в состоянии {state}, чтобы включился режим «Вне дома» даже при обнаружении присутствия.
+sk|Stav {state} jedinej vybratej entity stačí na aktiváciu režimu Mimo domu aj pri zistenej prítomnosti.
+sr|Довољно је да један изабрани ентитет буде у стању {state} да се режим Одсутан укључи чак и кад је неко присутан.
+sv|En enda vald entitet med tillståndet {state} räcker för att aktivera Borta, även om närvaro upptäcks.
+ta|இருப்பு கண்டறியப்பட்டாலும் தேர்ந்தெடுத்த ஓர் உருப்படி {state} நிலையில் இருந்தால் வெளியே பயன்முறை செயல்படும்.
+th|เอนทิตีที่เลือกเพียงหนึ่งรายการอยู่ในสถานะ {state} ก็เปิดโหมดไม่อยู่บ้าน แม้จะตรวจพบคนอยู่
+tr|Evde biri algılansa bile, seçili varlıklardan birinin {state} durumunda olması Dışarıda modunu etkinleştirir.
+uk|Стану {state} однієї вибраної сутності достатньо, щоб увімкнути режим «Поза домом», навіть якщо виявлено присутність.
+ur|موجودگی کا پتا چلنے پر بھی ایک منتخب اینٹٹی کی حالت {state} ہو تو غیر موجودگی کا موڈ فعال ہو جاتا ہے۔
+vi|Chỉ cần một thực thể đã chọn ở trạng thái {state} là chế độ Vắng nhà sẽ bật, ngay cả khi phát hiện có người.
+zh-Hans|只要一个选定实体处于 {state} 状态，即使检测到有人在家，也会启用离家模式。
+zh-Hant|只要一個選取的實體處於 {state} 狀態，即使偵測到有人在家，也會啟用離家模式。

@@ -238,7 +238,9 @@
           "general_proximity_trackers": "Sledovaní obyvatelia",
           "general_occupied_radius_m": "Polomer prítomnosti (m, 0 = vypnuté)",
           "general_arrival_radius_m": "Polomer prípravy (m, 0 = vypnuté)",
-          "show_room_smileys": "Zobraziť smajlíky miestností"
+          "show_room_smileys": "Zobraziť smajlíky miestností",
+          "general_away_when_on": "Vynútiť režim Mimo domu, ak je niektorá entita v stave ON",
+          "general_away_when_off": "Vynútiť režim Mimo domu, ak je niektorá entita v stave OFF"
         },
         "data_description": {
           "weather_entities": "Vyberte: Počasie a výstrahy · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -299,7 +301,9 @@
           "general_proximity_trackers": "Pre každého obyvateľa vyberte osobu v Home Assistante alebo GPS sledovač.",
           "general_occupied_radius_m": "Domácnosť sa považuje za obsadenú, kým je niekto v tejto vzdialenosti.",
           "general_arrival_radius_m": "Príprava sa začne, keď prvý obyvateľ vstúpi do okruhu po tom, čo boli všetci mimo neho.",
-          "show_room_smileys": "Vedľa názvu každej miestnosti zobrazí smajlíky vyjadrujúce podmienky v miestnosti."
+          "show_room_smileys": "Vedľa názvu každej miestnosti zobrazí smajlíky vyjadrujúce podmienky v miestnosti.",
+          "general_away_when_on": "Stav ON jedinej vybratej entity stačí na aktiváciu režimu Mimo domu aj pri zistenej prítomnosti.",
+          "general_away_when_off": "Stav OFF jedinej vybratej entity stačí na aktiváciu režimu Mimo domu aj pri zistenej prítomnosti."
         }
       },
       "reconfigure": {
@@ -2297,7 +2301,9 @@
           "general_proximity_trackers": "Sledovaní obyvatelia",
           "general_occupied_radius_m": "Polomer prítomnosti (m, 0 = vypnuté)",
           "general_arrival_radius_m": "Polomer prípravy (m, 0 = vypnuté)",
-          "show_room_smileys": "Zobraziť smajlíky miestností"
+          "show_room_smileys": "Zobraziť smajlíky miestností",
+          "general_away_when_on": "Vynútiť režim Mimo domu, ak je niektorá entita v stave ON",
+          "general_away_when_off": "Vynútiť režim Mimo domu, ak je niektorá entita v stave OFF"
         },
         "data_description": {
           "weather_entities": "Vyberte: Počasie a výstrahy · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -2360,7 +2366,9 @@
           "general_proximity_trackers": "Pre každého obyvateľa vyberte osobu v Home Assistante alebo GPS sledovač.",
           "general_occupied_radius_m": "Domácnosť sa považuje za obsadenú, kým je niekto v tejto vzdialenosti.",
           "general_arrival_radius_m": "Príprava sa začne, keď prvý obyvateľ vstúpi do okruhu po tom, čo boli všetci mimo neho.",
-          "show_room_smileys": "Vedľa názvu každej miestnosti zobrazí smajlíky vyjadrujúce podmienky v miestnosti."
+          "show_room_smileys": "Vedľa názvu každej miestnosti zobrazí smajlíky vyjadrujúce podmienky v miestnosti.",
+          "general_away_when_on": "Stav ON jedinej vybratej entity stačí na aktiváciu režimu Mimo domu aj pri zistenej prítomnosti.",
+          "general_away_when_off": "Stav OFF jedinej vybratej entity stačí na aktiváciu režimu Mimo domu aj pri zistenej prítomnosti."
         }
       },
       "room_occupancy": {

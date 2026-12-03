@@ -238,7 +238,9 @@
           "general_proximity_trackers": "Thành viên cần theo dõi",
           "general_occupied_radius_m": "Bán kính tính là có người (m, 0 = tắt)",
           "general_arrival_radius_m": "Bán kính chuẩn bị (m, 0 = tắt)",
-          "show_room_smileys": "Hiển thị biểu tượng cảm xúc của phòng"
+          "show_room_smileys": "Hiển thị biểu tượng cảm xúc của phòng",
+          "general_away_when_on": "Bắt buộc chế độ Vắng nhà nếu có thực thể ở trạng thái ON",
+          "general_away_when_off": "Bắt buộc chế độ Vắng nhà nếu có thực thể ở trạng thái OFF"
         },
         "data_description": {
           "weather_entities": "Chọn: Thời tiết và cảnh báo · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -299,7 +301,9 @@
           "general_proximity_trackers": "Chọn một người trong Home Assistant hoặc một thiết bị định vị GPS cho mỗi thành viên.",
           "general_occupied_radius_m": "Nhà được xem là có người khi còn ai đó trong khoảng cách này.",
           "general_arrival_radius_m": "Bắt đầu chuẩn bị khi người đầu tiên vào trong bán kính sau khi tất cả đã ở ngoài.",
-          "show_room_smileys": "Hiển thị biểu tượng khuôn mặt mô tả điều kiện trong phòng bên cạnh tên mỗi phòng."
+          "show_room_smileys": "Hiển thị biểu tượng khuôn mặt mô tả điều kiện trong phòng bên cạnh tên mỗi phòng.",
+          "general_away_when_on": "Chỉ cần một thực thể đã chọn ở trạng thái ON là chế độ Vắng nhà sẽ bật, ngay cả khi phát hiện có người.",
+          "general_away_when_off": "Chỉ cần một thực thể đã chọn ở trạng thái OFF là chế độ Vắng nhà sẽ bật, ngay cả khi phát hiện có người."
         }
       },
       "reconfigure": {
@@ -2297,7 +2301,9 @@
           "general_proximity_trackers": "Thành viên cần theo dõi",
           "general_occupied_radius_m": "Bán kính tính là có người (m, 0 = tắt)",
           "general_arrival_radius_m": "Bán kính chuẩn bị (m, 0 = tắt)",
-          "show_room_smileys": "Hiển thị biểu tượng cảm xúc của phòng"
+          "show_room_smileys": "Hiển thị biểu tượng cảm xúc của phòng",
+          "general_away_when_on": "Bắt buộc chế độ Vắng nhà nếu có thực thể ở trạng thái ON",
+          "general_away_when_off": "Bắt buộc chế độ Vắng nhà nếu có thực thể ở trạng thái OFF"
         },
         "data_description": {
           "weather_entities": "Chọn: Thời tiết và cảnh báo · weather.* · 🌧️/⛈️/💨 → 🪟🔒 🌡️ weather.* · temperature (°C/°F) → 🧊",
@@ -2360,7 +2366,9 @@
           "general_proximity_trackers": "Chọn một người trong Home Assistant hoặc một thiết bị định vị GPS cho mỗi thành viên.",
           "general_occupied_radius_m": "Nhà được xem là có người khi còn ai đó trong khoảng cách này.",
           "general_arrival_radius_m": "Bắt đầu chuẩn bị khi người đầu tiên vào trong bán kính sau khi tất cả đã ở ngoài.",
-          "show_room_smileys": "Hiển thị biểu tượng khuôn mặt mô tả điều kiện trong phòng bên cạnh tên mỗi phòng."
+          "show_room_smileys": "Hiển thị biểu tượng khuôn mặt mô tả điều kiện trong phòng bên cạnh tên mỗi phòng.",
+          "general_away_when_on": "Chỉ cần một thực thể đã chọn ở trạng thái ON là chế độ Vắng nhà sẽ bật, ngay cả khi phát hiện có người.",
+          "general_away_when_off": "Chỉ cần một thực thể đã chọn ở trạng thái OFF là chế độ Vắng nhà sẽ bật, ngay cả khi phát hiện có người."
         }
       },
       "room_occupancy": {

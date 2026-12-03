@@ -1066,6 +1066,7 @@ def plan_for(manager: Any, spec: ManagedDevice) -> dict:
                   area: value.get("occupancy_freshness_mode", "auto")
                   for area, value in rooms.items() if isinstance(value, dict)
               }}
+    from .away_override import AWAY_OVERRIDE_REASON
     from .occupancy_policy import room_presence, home_presence, controlled_sleep_presence
     from .climate_schedule import scheduled_sleep
     import time
@@ -1088,13 +1089,15 @@ def plan_for(manager: Any, spec: ManagedDevice) -> dict:
     )
     # A per-device policy must not mutate the room plan shared by its peers.
     # Re-reading before dispatch also catches a wake boundary crossed during IO.
-    facts = {"away": home, "away_evidence": home_evidence, "sleeping": sleeping,
+    forced_away = home_evidence == AWAY_OVERRIDE_REASON
+    facts = {"away": home, "away_evidence": home_evidence, "forced_away": forced_away,
+             "sleeping": sleeping,
              "sleep_schedule_evidence": sleep_evidence,
              "occupancy": occupancy, "occupancy_evidence": evidence,
              "presence_entities": sensors, "tracker_entities": trackers,
              "global_presence": shared, "known_presence_areas": sorted(known)}
     preparation = getattr(manager, "arrival_preparation", None)
-    if preparation is not None:
+    if preparation is not None and not forced_away:
         from .arrival_preparation import automatic_eligible
         facts.update(preparation.context(home, eligible=automatic_eligible(cfg)))
         rooms_control = getattr(preparation, "rooms", None)
@@ -1188,6 +1191,8 @@ def automatic_profile_reason(config: dict, plan: dict) -> str | None:
 
 
 def profile_name(config: dict, plan: dict) -> str:
+    if plan.get("forced_away") is True:
+        return "away"
     requested = config.get("preset", "none")
     if requested != "none" and requested in PRESETS:
         return requested

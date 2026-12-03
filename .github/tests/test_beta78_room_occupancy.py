@@ -60,11 +60,14 @@ class Hass:
 pkg=ModuleType('hem_beta78_occupancy')
 pkg.__path__=[str(ROOT/'custom_components/environment_manager')]
 sys.modules[pkg.__name__]=pkg
+away_override=__import__(pkg.__name__+'.away_override',fromlist=['AWAY_OVERRIDE_REASON'])
 ns={'__name__':pkg.__name__+'.occupancy_policy', '__package__':pkg.__name__,
     'ast':ast,'json':json,'math':math,'re':re,
     'unicodedata':unicodedata,'Mapping':Mapping,
     'datetime':datetime,'timezone':timezone,
     'Any':object,
+    'AWAY_OVERRIDE_REASON':away_override.AWAY_OVERRIDE_REASON,
+    'matching_away_overrides':away_override.matching_away_overrides,
     'entity_area':lambda hass,eid:hass.areas.get(eid),
     '_device_class':lambda hass,s:s.attributes.get('device_class') or s.registry_class or '',
     '_area_aliases':lambda hass,known:{

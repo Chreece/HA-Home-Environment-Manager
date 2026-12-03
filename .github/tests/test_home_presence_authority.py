@@ -176,6 +176,56 @@ def device(requirement="occupied", **values):
 
 
 class HomeAuthorityTests(unittest.TestCase):
+    def test_explicit_away_or_precedes_presence_and_clears_live(self):
+        hass = Hass()
+        hass.put(PERSON, "home")
+        on, off = "input_boolean.vacation", "switch.house_open"
+        config = room_config(home_trackers=[PERSON], away_when_on=[on], away_when_off=[off])
+        for a, b, expected in (
+            ("off", "on", []), ("on", "on", [on]), ("off", "off", [off]),
+            ("on", "off", [on, off]), ("off", "unavailable", []),
+            ("unknown", "unknown", []),
+        ):
+            with self.subTest(a=a, b=b):
+                hass.put(on, a, age=10000)
+                hass.put(off, b, age=10000)
+                self.assertEqual(occupancy.matching_away_overrides(hass, config), expected)
+                home, why, _ = occupancy.home_presence(hass, config)
+                self.assertEqual((home, why), (
+                    ("away", occupancy.AWAY_OVERRIDE_REASON) if expected
+                    else ("home", "any_home_policy")))
+                self.assertEqual(occupancy.home_presence(
+                    hass, config, apply_away_override=False)[0], "home")
+        hass.put(off, "off", attributes={"restored": True})
+        del hass.states.data[on]
+        self.assertEqual(occupancy.home_presence(hass, config)[0], "home")
+
+    def test_away_override_rejects_stale_device_commands_and_preparation(self):
+        hass = Hass()
+        hass.put(PERSON, "home")
+        override = "input_boolean.vacation"
+        hass.put(override, "on")
+        shared = room_config(home_trackers=[PERSON], away_when_on=[override])
+        config = {"enabled": True, "controller": "environment", "manual_profile": "comfort"}
+        report, tracked = climate.gather(
+            hass, N(area_id=AREA, windows=[], readings=[]), config,
+            global_presence=shared, known_areas={AREA, "bath"},
+            arrival_preparation={"arrival_preparing": True, "room_preparation_deadline": NOW.timestamp()+60},
+        )
+        self.assertIn(override, tracked)
+        self.assertEqual((report["away"], report["occupancy"], report["profile"]),
+                         ("away", "unoccupied", "away"))
+        self.assertFalse(report["arrival_preparing"])
+        self.assertIsNone(report["room_preparation_deadline"])
+        self.assertEqual(occupancy.live_device_permission(
+            hass, AREA, config, report, device("absent"))[0], "eligible")
+        stale = {**report, "away": "home", "away_evidence": "any_home_policy"}
+        self.assertEqual(occupancy.live_device_permission(
+            hass, AREA, config, stale, device("always"))[0], "held")
+        hass.put(override, "off")
+        self.assertEqual(occupancy.live_device_permission(
+            hass, AREA, config, report, device("always"))[0], "held")
+
     def test_verified_away_ignores_every_room_source_state(self):
         room_states = (
             ("Living room", 1, "on", 1),
