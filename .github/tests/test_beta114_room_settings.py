@@ -296,42 +296,38 @@ def browser_checks(card_source):
         assert popup.count() == 0
         page.close()
 
-        # The same complete data handling is used when HA's ha-form is loaded.
+        # The HEM multi-select also owns the room card when HA has loaded ha-form.
         native = new_page(native=True)
         native.evaluate("card._openRoomSettings114('room0')")
         popup = native.locator('.hem-room-options114')
-        assert popup.locator('ha-form').count() == len(KEYS)
+        assert popup.locator('ha-form').count() == 0
+        assert popup.locator('[data-hem-multi-choices]').count() == len(KEYS)
         assert popup.locator('[data-room-detect-shades115]').count() == 1
         assert native.evaluate("calls.length") == 2
         shades = popup.locator('[data-room-options-group114="shades"]')
-        assert shades.locator('ha-form').evaluate("node=>node.data.shades") == []
+        assert shades.locator('input:checked').evaluate_all("items=>items.map(item=>item.value)") == []
         reveal_source(shades)
         shades.locator("summary").click()
-        native.evaluate("""cover=>{
-          const form=card._roomSettingsDialog114.node.querySelector(
-            '[data-room-options-group114="shades"] ha-form');
-          form.dispatchEvent(new CustomEvent('value-changed',{
-            detail:{value:{shades:[cover]}},bubbles:true}));
-        }""", COVERS[1])
+        shades.locator(f'input[value="{COVERS[1]}"]').check()
+        assert shades.locator('[data-room-option114]').first.input_value() == COVERS[1]
         shades.locator('[data-room-detect-shades115]').click()
-        assert shades.locator('ha-form').evaluate("node=>node.data.shades") == cover_selection
+        assert shades.locator('input:checked').evaluate_all("items=>items.map(item=>item.value)") == COVERS
         assert shades.locator('[data-room-options-count114]').inner_text() == "2"
         assert native.evaluate("card._roomSettingsDialog114.draft.shades") == cover_selection
         native.wait_for_function('card._roomSettingsDialog114.optionsAutosave?.dirty.size===0')
         assert native.evaluate('committed') == native.evaluate('card._roomSettingsDialog114.draft')
         shades.locator('[data-room-clear114]').click()
-        assert shades.locator('ha-form').evaluate("node=>node.data.shades") == []
+        assert shades.locator('input:checked').evaluate_all("items=>items.map(item=>item.value)") == []
         assert shades.locator('[data-room-options-count114]').inner_text() == "0"
         assert native.evaluate("card._roomSettingsDialog114.draft") == DEFAULTS
         native.wait_for_function('card._roomSettingsDialog114.optionsAutosave?.dirty.size===0')
         assert native.evaluate('committed') == native.evaluate('card._roomSettingsDialog114.draft')
         shades.locator('[data-room-detect-shades115]').click()
-        assert shades.locator('ha-form').evaluate("node=>node.data.shades") == COVERS
-        native.evaluate("""()=>{
-          const form=card._roomSettingsDialog114.node.querySelector(
-            '[data-room-options-group114="humidity"] ha-form');
-          form.dispatchEvent(new CustomEvent('value-changed',{detail:{value:{}},bubbles:true}));
-        }""")
+        assert shades.locator('input:checked').evaluate_all("items=>items.map(item=>item.value)") == COVERS
+        humidity = popup.locator('[data-room-options-group114="humidity"]')
+        reveal_source(humidity)
+        humidity.locator("summary").click()
+        humidity.locator('[data-room-clear114]').click()
         native.wait_for_function('card._roomSettingsDialog114.optionsAutosave?.dirty.size===0')
         assert native.evaluate('card._roomSettingsDialog114.finished') is False
         expected = deepcopy(DEFAULTS)

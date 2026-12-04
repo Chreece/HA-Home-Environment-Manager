@@ -134,8 +134,8 @@ with sync_playwright() as pw:
         for key in room['KEYS']:
             field=dialog.locator(f'[data-room-options-group114="{key}"]')
             check_panel(page,dialog,field.locator(':scope > summary [data-setting-info-b9]'))
-            if native:
-                assert field.locator('ha-form').evaluate('n=>n.computeHelper()')==''
+            assert field.locator('ha-form').count()==0
+            assert field.locator('[data-hem-multi-choices]').count()==1
         assert page.evaluate('JSON.stringify({writes,optionWrites,homeData,committed})')==before
         # Validation is not explanatory help: it must remain visible even
         # while the help panel is closed.

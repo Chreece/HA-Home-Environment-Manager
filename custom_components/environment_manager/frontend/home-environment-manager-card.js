@@ -9249,6 +9249,52 @@
   }
   const hemSearchOptionsInputB14=event=>
     hemFilterOptionsB14(event.target?.closest?.('[data-hem-option-search-b14]'));
+  // Partition the actual DOM, not just its visual order: keyboard navigation
+  // and assistive technologies should encounter the same selected-first list.
+  // Remember the original order so deselecting restores a row to its place.
+  const hemMultiChoiceOrder=new WeakMap();
+  const hemMultiCheckedValues=list=>(hemMultiChoiceOrder.get(list)||[])
+    .map(row=>row.querySelector('input[type="checkbox"]'))
+    .filter(input=>input.checked).map(input=>input.value);
+  function hemSortMultiChoices(list,changed){
+    if(!list)return;
+    const rows=[...list.children].filter(row=>row.querySelector('input[type="checkbox"]'));
+    if(!hemMultiChoiceOrder.has(list))hemMultiChoiceOrder.set(list,rows);
+    const original=hemMultiChoiceOrder.get(list),checked=[],unchecked=[];
+    for(const row of original)
+      (row.querySelector('input[type="checkbox"]').checked?checked:unchecked).push(row);
+    const ordered=checked.concat(unchecked);
+    if(ordered.every((row,i)=>row===rows[i]))return;
+
+    const active=list.getRootNode().activeElement;
+    const focused=list.contains(active)?active:null;
+    const positions=[];
+    if(list.isConnected)for(let el=list;el;el=el.parentElement||el.getRootNode().host){
+      if(el.scrollTop||el.scrollLeft||el.scrollHeight>el.clientHeight||
+         el.scrollWidth>el.clientWidth)positions.push([el,el.scrollTop,el.scrollLeft]);
+    }
+    const move=(row,before)=>{
+      if(typeof list.moveBefore==="function")list.moveBefore(row,before);
+      else list.insertBefore(row,before);
+    };
+    // A single toggle should move only its own row, even in a long list.
+    const changedRow=changed?.closest('[data-hem-multi-choices] > *');
+    const otherRows=changedRow?rows.filter(row=>row!==changedRow):[];
+    if(changedRow&&original.includes(changedRow)&&
+       ordered.filter(row=>row!==changedRow).every((row,i)=>row===otherRows[i])){
+      move(changedRow,ordered[ordered.indexOf(changedRow)+1]||null);
+    }else{
+      for(let i=0;i<ordered.length;i++){
+        const row=ordered[i],before=list.children[i];
+        if(row!==before)move(row,before);
+      }
+    }
+    if(focused&&list.getRootNode().activeElement!==focused)focused.focus({preventScroll:true});
+    for(const [el,top,left] of positions)
+      if(el.scrollTop!==top||el.scrollLeft!==left)el.scrollTo({top,left,behavior:"instant"});
+  }
+  const hemSortMultiLists=root=>
+    root.querySelectorAll('[data-hem-multi-choices]').forEach(list=>hemSortMultiChoices(list));
   const _roomOptionsLocalized114=(card,key,placeholders)=>{
     try{
       const text=card._hass?.localize?.(key,placeholders);
@@ -9369,7 +9415,6 @@
     for(const input of saved.node.querySelectorAll(
         '[data-room-option114],[data-room-options-search114],[data-room-clear114],[data-room-detect-shades115]'))
       input.disabled=blocked;
-    for(const native of saved.nativeForms||[])native.disabled=blocked;
     const save=saved.node.querySelector('[data-room-options-save114]');
     if(save){
       save.disabled=blocked||!saved.fields||saved.clientErrors.size>0;
@@ -9391,7 +9436,7 @@
     this._roomSettingsBusy114(saved,false);
     this._roomSettingsStatus114(saved,message,true);
   };
-  _roomOptionsProto114._roomSettingsSelection114=function(saved,name,values){
+  _roomOptionsProto114._roomSettingsSelection114=function(saved,name,values,changed){
     if(!_roomOptionsActive114(this,saved)||saved.busy||saved.failed||saved.finished)return;
     const field=saved.fields?.find(item=>item.name===name);
     if(!field||!Array.isArray(values)||values.some(value=>typeof value!=='string'))return;
@@ -9419,8 +9464,7 @@
     peek.title=labels.join(', ');
     for(const input of group.querySelectorAll('[data-room-option114]'))
       input.checked=next.includes(input.value);
-    const native=group.querySelector('ha-form');
-    if(native)native.data={[name]:[...next]};
+    hemSortMultiChoices(group.querySelector('[data-hem-multi-choices]'),changed);
     if(!saved.clientErrors.size)this._roomSettingsStatus114(saved,'');
     this._roomSettingsBusy114(saved,false);
   };
@@ -9437,7 +9481,7 @@
       throw new Error('Room settings flow identity changed');
     const open=new Set([...saved.node.querySelectorAll('details[open]')].map(
       node=>node.getAttribute('data-room-options-group114')));
-    saved.fields=fields;saved.form=form;saved.nativeForms=[];saved.clientErrors.clear();
+    saved.fields=fields;saved.form=form;saved.clientErrors.clear();
     if(!keepDraft)saved.draft=Object.fromEntries(fields.map(
       field=>[field.name,[...field.defaults]]));
     const groups=saved.node.querySelector('[data-room-options-groups114]');
@@ -9477,42 +9521,24 @@
           ' · '+label)+'">'+escape(_roomOptionsWord114(this,'clear'))+'</button></div>';
       groups.appendChild(group);
       const mount=group.querySelector('[data-room-options-mount114]');
-      if(customElements.get('ha-form')&&!orphan.length){
-        const native=document.createElement('ha-form');
-        native.hass=this._hass;
-        native.schema=[field.schema];
-        native.data={[name]:[...selected]};
-        native.computeLabel=()=>label;
-        // HEM owns the help disclosure; ha-form must not repeat it inline.
-        native.computeHelper=()=>"";
-        native.computeError=error=>_roomOptionsError114(this,error,form);
-        native.addEventListener('value-changed',event=>{
-          event.stopPropagation();
-          const data=event.detail?.value;
-          if(!data||typeof data!=='object'||Array.isArray(data))return;
-          this._roomSettingsSelection114(saved,name,
-            Object.prototype.hasOwnProperty.call(data,name)?data[name]:[]);
-        });
-        mount.appendChild(native);saved.nativeForms.push(native);
-      }else{
-        const choices=[...field.options,...orphan.map(value=>({value,
-          label:value+' · '+_roomOptionsWord114(this,'unavailable')}))];
-        mount.innerHTML='<input type="search" class="hem-room-options-search114" '+
-          'data-room-options-search114="'+name+'" autocomplete="off" '+
-          'placeholder="'+escape(_roomOptionsWord114(this,'search'))+'" aria-label="'+
-          escape(_roomOptionsWord114(this,'search')+' · '+label)+'">'+
-          '<div class="hem-room-options-choices114" role="group" aria-label="'+escape(label)+'">'+
-          choices.map(option=>'<label class="hem-room-options-choice114" '+
-            'data-room-options-choice114="'+escape((option.label+' '+option.value).toLocaleLowerCase())+'">'+
-            '<input type="checkbox" data-room-option114="'+name+'" value="'+
-            escape(option.value)+'" '+(selected.includes(option.value)?'checked':'')+'>'+
-            '<span><strong>'+escape(option.label)+'</strong>'+
-            (option.label!==option.value?'<small>'+escape(option.value)+'</small>':'')+
-            '</span></label>').join('')+'</div>'+
-          '<p class="hem-room-options-empty114" data-room-options-empty114 '+
-          (choices.length?'hidden':'')+'>'+escape(_roomOptionsWord114(this,
-            choices.length?'noMatches':'none'))+'</p>';
-      }
+      const choices=[...field.options,...orphan.map(value=>({value,
+        label:value+' · '+_roomOptionsWord114(this,'unavailable')}))];
+      mount.innerHTML='<input type="search" class="hem-room-options-search114" '+
+        'data-room-options-search114="'+name+'" autocomplete="off" '+
+        'placeholder="'+escape(_roomOptionsWord114(this,'search'))+'" aria-label="'+
+        escape(_roomOptionsWord114(this,'search')+' · '+label)+'">'+
+        '<div class="hem-room-options-choices114" data-hem-multi-choices role="group" aria-label="'+escape(label)+'">'+
+        choices.map(option=>'<label class="hem-room-options-choice114" '+
+          'data-room-options-choice114="'+escape((option.label+' '+option.value).toLocaleLowerCase())+'">'+
+          '<input type="checkbox" data-room-option114="'+name+'" value="'+
+          escape(option.value)+'" '+(selected.includes(option.value)?'checked':'')+'>'+
+          '<span><strong>'+escape(option.label)+'</strong>'+
+          (option.label!==option.value?'<small>'+escape(option.value)+'</small>':'')+
+          '</span></label>').join('')+'</div>'+
+        '<p class="hem-room-options-empty114" data-room-options-empty114 '+
+        (choices.length?'hidden':'')+'>'+escape(_roomOptionsWord114(this,
+          choices.length?'noMatches':'none'))+'</p>';
+      hemSortMultiLists(mount);
       if(orphan.length)this._roomSettingsFieldError114(saved,name,
         _roomOptionsWord114(this,'invalidSelection'));
       if(form.errors?.[name])this._roomSettingsFieldError114(saved,name,
@@ -9584,7 +9610,7 @@
     node.dir=RTL_LANGUAGES.has(this._language())?'rtl':'ltr';
     const saved={...context,area,node,api:this._hass.callApi.bind(this._hass),
       connection:this._hass.connection,returnFocus:_roomOptionsDeepFocus114(),
-      flowId:null,fields:null,nativeForms:[],draft:{},clientErrors:new Set(),
+      flowId:null,fields:null,draft:{},clientErrors:new Set(),
       busy:true,disposed:false,failed:false,finished:false};
     this._roomSettingsDialog114=saved;
     node.innerHTML='<header class="hem-room-options-head114"><div><small>'+
@@ -9652,7 +9678,7 @@
       const prior=saved.draft[name];
       if(!Array.isArray(prior))return;
       this._roomSettingsSelection114(saved,name,input.checked
-        ?[...prior,input.value]:prior.filter(value=>value!==input.value));
+        ?[...prior,input.value]:prior.filter(value=>value!==input.value),input);
     });
     node.addEventListener('input',event=>{
       const input=event.target?.closest?.('[data-room-options-search114]');
@@ -9713,7 +9739,6 @@
       saved.node.removeAttribute('open');this.shadowRoot.appendChild(saved.node);
       try{saved.node.showModal();}catch{saved.node.setAttribute('open','');}
     }
-    for(const native of saved.nativeForms)native.hass=this._hass;
   };
   const _roomOptionsOldRender114=_roomOptionsProto114._renderContent;
   _roomOptionsProto114._renderContent=function(force=false){
@@ -9776,7 +9801,7 @@
     .hem-room-options-group-body114{padding:3px 10px 10px;min-width:0}
     .hem-room-options-helper115{font-size:12px;line-height:1.5;margin:7px 2px 10px;
       color:var(--secondary-text-color,#aebbc8);overflow-wrap:anywhere;white-space:pre-line}
-    .hem-room-options-group-body114 ha-form{display:block;min-width:0;width:100%;max-width:100%}
+    [data-hem-multi-choices]{overflow-anchor:none}
     .hem-room-options-search114{width:100%;min-width:0;height:35px;border-radius:8px;
       border:1px solid var(--divider-color,#455463);padding:6px 9px;font:inherit;font-size:12px;
       background:var(--card-background-color,#18212b);color:var(--primary-text-color,#e8edf3);
@@ -11605,7 +11630,7 @@
           options.push({value:orphan,label:orphan+" · "+_roomOptionsWord114(this,"unavailable")});
       }
       if(multiple){
-        editor='<div class="hem-home-choices128" role="group" aria-label="'+escape(label)+'">'+
+        editor='<div class="hem-home-choices128" data-hem-multi-choices role="group" aria-label="'+escape(label)+'">'+
           options.map(option=>'<label class="hem-room-options-choice114" data-hem-option-choice-b14="'+
             escape(option.value)+'"><input type="checkbox" '+
             inputName+' value="'+escape(option.value)+'" '+
@@ -11680,6 +11705,7 @@
           records.map(field=>this._homeFieldHtml128(field,form)).join("")+
         '</div></details>';
     }).join("");
+    hemSortMultiLists(root);
     const problem=fields.find(field=>form.errors?.[field.name]||!field.kind);
     if(problem)root.querySelector('[data-hem-home-category128="'+problem.category+'"]').open=true;
     const baseError=form.errors?.base;
@@ -11696,8 +11722,9 @@
     const row=input.closest("[data-hem-home-field128]");
     if(!field||!row||row.getAttribute("data-hem-home-field128")!==name)return;
     if(field.kind==="select"&&field.schema.selector.select?.multiple===true){
-      saved.draft[name]=[...row.querySelectorAll('[data-hem-home-input128]:checked')]
-        .map(item=>item.value);
+      const list=input.closest("[data-hem-multi-choices]");
+      saved.draft[name]=hemMultiCheckedValues(list);
+      hemSortMultiChoices(list,input);
     }else if(field.kind==="boolean"){
       saved.draft[name]=input.checked;
     }else if(field.kind==="number"){
@@ -12131,12 +12158,13 @@
         a.floor_id===floorId).length+'</span>'+settingHelpButtonB9(this,"floor","members",words.members)+'</summary>'+
       settingHelpPanelB9(this,"floor","members",words.note)+
       hemSearchableOptionsB14(this,words.members,
-        '<div class="hem-floor-room-choices140">'+(rooms||'<small>'+
+        '<div class="hem-floor-room-choices140" data-hem-multi-choices>'+(rooms||'<small>'+
         escape(words.empty)+'</small>')+'</div>',ctx.areas.length)+'</details>'+
       '<p class="hem-floor-status140" data-floor-status140 role="status" aria-live="polite"></p>'+
       '</div><footer class="hem-floor-dialog-actions140">'+
       '<button type="button" data-floor-close140>'+escape(words.close)+'</button>'+
       '<button type="button" data-floor-save140 hidden>'+escape(words.save)+'</button></footer>';
+    hemSortMultiLists(node);
     const saved={...ctx,node,id:floorId,busy:false,
       returnFocus:this.shadowRoot.activeElement};
     this._floorDialog140=saved;
@@ -13592,9 +13620,9 @@ if (!window.customCards.some(card=>card.type==='home-environment-manager-card'))
     });
   };
   const settingsRoomSelectionBefore=settingsProto._roomSettingsSelection114;
-  settingsProto._roomSettingsSelection114=function(saved,name,values){
+  settingsProto._roomSettingsSelection114=function(saved,name,values,changed){
     const old=JSON.stringify(saved.draft?.[name]);
-    const result=settingsRoomSelectionBefore.call(this,saved,name,values);
+    const result=settingsRoomSelectionBefore.call(this,saved,name,values,changed);
     if(old!==JSON.stringify(saved.draft?.[name])&&!saved.clientErrors?.has(name))
       this._settingsOptionsEdit(saved,"room",name,saved.draft[name]);
     return result;
@@ -13666,6 +13694,7 @@ if (!window.customCards.some(card=>card.type==='home-environment-manager-card'))
       const id=input.getAttribute('data-floor-area140');
       if(!pending.has('area:'+id))input.checked=ctx.areas.some(area=>area.area_id===id&&area.floor_id===saved.id);
     }
+    hemSortMultiLists(saved.node);
     if(saved.floorEdits)this._settingsFloorStatus(saved);
   };
   settingsProto._settingsFloorEdit=function(saved,input,immediate=false){
@@ -13747,7 +13776,10 @@ if (!window.customCards.some(card=>card.type==='home-environment-manager-card'))
       const input=event.target.closest?.(selector);if(input)this._settingsFloorEdit(saved,input);
     });
     saved.node.addEventListener('change',event=>{
-      const input=event.target.closest?.(selector);if(input)this._settingsFloorEdit(saved,input,true);
+      const input=event.target.closest?.(selector);
+      if(!input)return;
+      if(input.hasAttribute('data-floor-area140'))hemSortMultiChoices(input.closest('[data-hem-multi-choices]'),input);
+      this._settingsFloorEdit(saved,input,true);
     });
     return result;
   };
@@ -14422,11 +14454,11 @@ if (!window.customCards.some(card=>card.type==='home-environment-manager-card'))
       node=document.createElement('dialog');node.className='hem-room-options114 hem-settings-rooms-b10';
       node.setAttribute('aria-label',words.manage);
       const choices=optionsList.map(option=>'<label class="hem-room-options-choice114" data-hem-option-choice-b14="'+
-        escape(option.value)+'"><input type="checkbox" data-room-member-b10="'+escape(option.value)+'" '+
+        escape(option.value)+'"><input type="checkbox" data-room-member-b10="'+escape(option.value)+'" value="'+escape(option.value)+'" '+
         (originally.has(option.value)?'checked ':'')+'><span>'+escape(option.label)+'</span></label>').join('');
       node.innerHTML='<header class="hem-room-options-head114"><h2>'+escape(words.manage)+'</h2></header>'+
         '<div class="hem-room-options-body114"><p>'+escape(words.remove)+'</p>'+
-        hemSearchableOptionsB14(this,words.manage,'<div class="hem-room-options-choices114">'+
+        hemSearchableOptionsB14(this,words.manage,'<div class="hem-room-options-choices114" data-hem-multi-choices>'+
           choices+'</div>',optionsList.length)+
         '<label data-settings-removal-confirm-b10 hidden><input type="checkbox" data-settings-removal-ack-b10> '+escape(words.confirm)+'</label>'+
         '<p role="status" data-settings-room-status-b10></p></div><footer class="hem-room-options-footer114">'+
@@ -14439,7 +14471,7 @@ if (!window.customCards.some(card=>card.type==='home-environment-manager-card'))
         if(active()&&manageButton?.isConnected)manageButton.disabled=false;};
       saved.closeRoomManagerB10=close;
       node.addEventListener('cancel',e=>{e.preventDefault();close();});
-      const current=()=>[...node.querySelectorAll('[data-room-member-b10]:checked')].map(el=>el.getAttribute('data-room-member-b10'));
+      const current=()=>hemMultiCheckedValues(node.querySelector('[data-hem-multi-choices]'));
       const status=node.querySelector('[data-settings-room-status-b10]');
       const render=()=>{
         const selected=current(),removed=[...originally].filter(a=>!selected.includes(a));
@@ -14450,7 +14482,12 @@ if (!window.customCards.some(card=>card.type==='home-environment-manager-card'))
         status.textContent=!selected.length?words.none:removed.length?words.remove:'';
       };
       node.addEventListener('input',hemSearchOptionsInputB14);
-      node.addEventListener('change',render);
+      hemSortMultiLists(node);
+      node.addEventListener('change',event=>{
+        if(event.target.matches('[data-room-member-b10]'))
+          hemSortMultiChoices(event.target.closest('[data-hem-multi-choices]'),event.target);
+        render();
+      });
       node.addEventListener('click',async event=>{
         const button=event.target?.closest?.('button');if(!button)return;
         event.stopPropagation();
