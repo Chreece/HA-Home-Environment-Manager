@@ -351,6 +351,35 @@ def browser_checks(states):
         assert popup.count() == 0
         assert page.locator('[data-room-fold87="humidify"]').get_attribute("open") is None
         assert page.evaluate("calls") == []
+
+        # A visible PM2.5 room reading is not a substitute for missing
+        # control feedback beside this purifier's own threshold.
+        page.evaluate('''() => {
+          card._roomsExpanded87.add('air');
+          const states=structuredClone(card._hass.states);
+          const room=states['sensor.hem'].attributes.dashboard.rooms.find(r=>r.area_id==='air');
+          room.readings.find(r=>r.metric==='pm25').value=31;
+          const a=states['climate.managed_purifier'].attributes;
+          a.overview_targets={pm25:10};a.measurements.pm25=null;
+          a.controller_status={status:'control_measurement_missing_or_stale'};
+          card.hass={...card._hass,states};card._renderContent(true);
+        }''')
+        headers = page.locator('[data-device-fold87="climate.managed_purifier"] > summary')
+        header_pm = headers.locator('.hem-device-reading87[title*="PM2.5"]')
+        assert header_pm.count() == 1
+        assert '—' in header_pm.inner_text() and '31' not in header_pm.inner_text()
+        assert '10' in headers.locator('.hem-controller-target').inner_text()
+        page.evaluate('''() => {
+          const states=structuredClone(card._hass.states);
+          const a=states['climate.managed_purifier'].attributes;
+          a.measurements.pm25=31;
+          a.controller_status={status:'pid_output_inactive',demand_percent:0,
+            pid_control_metric:'pm25',pid_control_measurement:31,pid_control_target:10};
+          card.hass={...card._hass,states};card._renderContent(true);
+        }''')
+        assert '31' in header_pm.inner_text()
+        assert '10' in headers.locator('.hem-controller-target').inner_text()
+        assert page.evaluate("calls") == []
         assert not errors, errors
         browser.close()
     print("BETA112_COMPUTED_ROOM_ACTIVITY_COLOURS_NATIVE_UPDATES_LAYOUT=PASS")

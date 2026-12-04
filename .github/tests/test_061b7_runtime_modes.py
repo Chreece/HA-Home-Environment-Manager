@@ -534,6 +534,36 @@ class RuntimeModeTests(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(any(c['service'] in ('set_temperature', 'set_humidity') for c in r.calls))
         self.assertEqual(r._memory[SPEC.identifier][0][0], 'pm25')
 
+    async def test_above_pm25_threshold_with_zero_pid_output_is_not_within_target(self):
+        for stages in (["1", "2", "3"], ["low", "medium", "high"]):
+            with self.subTest(stages=stages):
+                profile = {**scoped(), "requested_mode": "fan_only"}
+                profile["mode_settings"]["fan_only"] = {
+                    "control_mode": "pid", "kp": 0, "ki": 0, "kd": 0,
+                }
+                r = Runtime(profile=profile, device={
+                    "fan_purpose": "filtration", "sensor_verified": True,
+                })
+                r.state.attributes.update(hvac_modes=["off", "fan_only"],
+                    supported_features=model.FAN, fan_modes=stages, fan_mode=stages[0])
+                r.manager.plan.update(air_evidence_at=r.now, air_actions={
+                    "thresholds": {"pm25_short_term_action_ug_m3": 10},
+                })
+                r.readings.update(pm25=31)
+                await r.evaluate()
+                self.assertEqual(r.status["status"], "pid_output_inactive")
+                self.assertEqual(r.status["pid_control_measurement"], 31)
+                self.assertEqual(r.status["pid_control_target"], 10)
+                self.assertEqual(r.status["demand_percent"], 0)
+                self.assertEqual(r.calls, [])
+                if stages[0] == "low":
+                    self.assertIsNone(r.status["pid_pwm_state"],
+                                      "A staged fan has no binary PWM cycle")
+                r.readings.update(pm25=8)
+                await r.evaluate()
+                self.assertEqual(r.status["status"], "within_target_band")
+                self.assertEqual(r.calls, [])
+
     async def test_offline_scoped_edit_needs_exact_cached_physical_identity(self):
         r = Runtime(profile=scoped())
         await r.evaluate()

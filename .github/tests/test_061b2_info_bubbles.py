@@ -230,9 +230,31 @@ def browser_checks(data):
                 device.locator(":scope > summary > ha-icon:last-child").click()
                 expect(device).to_have_attribute("open", "")
                 assert page.evaluate("info") == []
-                open_bubble(page, DEVICE_KEY)
+                expect(device.locator('[data-hem-pm25-verification]')).to_have_count(0)
+                # Reproduce the exact blocked-device status in a live card
+                # update. Published room readings must not confirm the source.
+                page.evaluate('''() => {
+                    const states=structuredClone(card._hass.states);
+                    states['climate.hem_heater'].attributes.controller_status={
+                      status:'particle_sensor_not_verified'};
+                    card.hass={...card._hass,states};
+                }''')
+                advice=device.locator('[data-hem-pm25-verification]')
+                expect(advice).to_be_visible()
+                expect(advice).to_contain_text("Επιβεβαιωμένη μέτρηση PM2.5")
+                expect(advice).to_contain_text("µg/m³")
+                expect(advice).to_contain_text("AQI")
+                bubble=open_bubble(page, DEVICE_KEY)
+                expect(bubble.locator('[data-hem-pm25-verification-help]')).to_contain_text("αυτόματη φίλτρανση")
+                assert not page.evaluate("calls")
                 page.locator("#outside").click()
                 assert_closed(page, DEVICE_KEY)
+                page.evaluate('''() => {
+                    const states=structuredClone(card._hass.states);
+                    states['climate.hem_heater'].attributes.controller_status={status:'controlling'};
+                    card.hass={...card._hass,states};
+                }''')
+                expect(advice).to_have_count(0)
                 bubble = open_bubble(page, HELP_KEY)
                 help_text = bubble.locator(".hem-help-text116")
                 assert help_text.text_content() == HELP_TEXT

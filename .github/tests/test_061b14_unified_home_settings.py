@@ -80,8 +80,7 @@ with sync_playwright() as pw:
                 options:[
                   {value:"input_boolean.vacation",label:"Διακοπές"},
                   {value:"binary_sensor.gate",label:"Garden gate"},
-                  ...(state==="off"?["switch.spare_1","switch.spare_2","switch.spare_3",
-                    "switch.spare_4","switch.spare_5"]:[])
+                  ...(state==="off"?Array.from({length:25},(_,i)=>"switch.spare_"+(i+1)):[])
                 ]}}
             })),
             {name:"pollen_avoid_ventilation",default:false,selector:{boolean:{}}},
@@ -150,7 +149,7 @@ with sync_playwright() as pw:
         search = away.get_by_role("searchbox")
         expect(search).to_be_visible()
         choices = away.locator('input[type="checkbox"]')
-        expect(choices).to_have_count(2 if state == "on" else 7)
+        expect(choices).to_have_count(2 if state == "on" else 27)
         search.fill("ΔΙΑΚΟΠΕΣ")
         expect(choices.filter(visible=True)).to_have_count(1)
         away.locator('input[value="input_boolean.vacation"]').check()
@@ -164,6 +163,31 @@ with sync_playwright() as pw:
         expect(away.get_by_text("No matching entities")).to_be_visible()
         search.fill("")
         expect(away.locator('input:checked')).to_have_count(2)
+    # Toggle a far-down option with the keyboard while both scroll containers
+    # are partway down. The selection moves, not the viewport or focus.
+    long_picker = dialog.locator('[data-hem-home-field128="general_away_when_off"]')
+    listbox = long_picker.get_by_role("group")
+    candidate = long_picker.locator('[value="switch.spare_17"]')
+    candidate.scroll_into_view_if_needed()
+    candidate.evaluate("el => el.focus({preventScroll:true})")
+    scroll_state = """list => [list.scrollTop,
+        list.closest('.hem-room-options-body114').scrollTop, window.scrollY]"""
+    before = listbox.evaluate(scroll_state)
+    assert before[0] > 0 and before[1] > 0, before
+    original = listbox.locator('input').evaluate_all("rows => rows.map(row => row.value)")
+    assert original[:2] == ["input_boolean.vacation", "switch.spare_3"], original
+    page.keyboard.press("Space")
+    grouped = listbox.locator('input').evaluate_all("rows => rows.map(row => row.value)")
+    assert grouped[:3] == ["input_boolean.vacation", "switch.spare_3", "switch.spare_17"], grouped
+    page.evaluate("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+    assert listbox.evaluate(scroll_state) == before
+    expect(candidate).to_be_focused()
+    # Browsers without Element.moveBefore use the focus-preserving fallback.
+    listbox.evaluate("el => el.moveBefore = undefined")
+    page.keyboard.press("Space")
+    assert listbox.locator('input').evaluate_all("rows => rows.map(row => row.value)") == original
+    assert listbox.evaluate(scroll_state) == before
+    expect(candidate).to_be_focused()
     dialog.locator('[data-hem-home-category128="alerts"] > summary').click()
     tts = dialog.locator('[data-hem-home-field128="tts_engine"]')
     search = tts.get_by_role("searchbox")

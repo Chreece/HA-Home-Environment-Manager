@@ -228,6 +228,26 @@ HELP = {
      '\n'
      'Betrifft nur die verfügbaren nativen Lüfterfunktionen dieses Geräts. Raumsollwerte, Ein/Aus-Zeiten des '
      'Geräts, Betriebsfreigabe und Geräteschutz bleiben unabhängig davon.'),
+    "fan_mode": (
+        "Sets the normal fan speed or preset for this operating mode. Choices come from the physical device; a number is not necessarily a percentage. Quiet rules, fan limits and PID may adjust the actual speed. This setting does not start the fan.",
+        "Ορίζει την κανονική ταχύτητα ή την προρύθμιση του ανεμιστήρα για αυτή τη λειτουργία. Οι επιλογές προέρχονται από τη φυσική συσκευή· ένας αριθμός δεν δηλώνει απαραίτητα ποσοστό. Οι κανόνες ησυχίας, τα όρια και το PID μπορούν να προσαρμόσουν την πραγματική ταχύτητα. Η ρύθμιση δεν εκκινεί τον ανεμιστήρα.",
+        "Legt die normale Lüfterstufe oder das Lüfterprogramm für diese Betriebsart fest. Die Optionen stammen vom Gerät; eine Zahl ist nicht unbedingt ein Prozentwert. Ruhefunktionen, Lüftergrenzen und PID können die tatsächliche Drehzahl ändern. Die Einstellung startet den Lüfter nicht.",
+    ),
+    "preset": (
+        "Automatic (recommended) selects HEM targets using presence, sleep and Away. A named profile uses that profile's targets for this operating mode. Forced Away still takes priority; a profile does not start the device or bypass protections.",
+        "Το Αυτόματο (συνιστάται) επιλέγει στόχους HEM με βάση την παρουσία, τον ύπνο και την Απουσία. Ένα συγκεκριμένο προφίλ χρησιμοποιεί τους δικούς του στόχους για αυτή τη λειτουργία. Η εξαναγκασμένη Απουσία έχει πάντα προτεραιότητα· το προφίλ δεν εκκινεί τη συσκευή ούτε παρακάμπτει τις προστασίες.",
+        "Automatisch (empfohlen) wählt HEM-Sollwerte anhand von Anwesenheit, Schlaf und Abwesenheit. Ein fest gewähltes Profil nutzt seine eigenen Sollwerte für diese Betriebsart. Erzwungene Abwesenheit hat Vorrang; ein Profil startet das Gerät nicht und umgeht keinen Schutz.",
+    ),
+    "swing_mode": (
+        "Sets the physical device's airflow swing for this operating mode. The device supplies the choices, which can include fixed or oscillating louvers. It does not change fan speed or start the device.",
+        "Ρυθμίζει την κίνηση των περσίδων της φυσικής συσκευής για αυτή τη λειτουργία. Η συσκευή παρέχει τις επιλογές, που μπορεί να περιλαμβάνουν σταθερή θέση ή ταλάντωση. Δεν αλλάζει την ταχύτητα του ανεμιστήρα ούτε εκκινεί τη συσκευή.",
+        "Legt die Luftstrom-Schwenkfunktion des Geräts in dieser Betriebsart fest. Welche festen oder schwenkenden Lamellenpositionen verfügbar sind, bestimmt das Gerät. Weder Lüfterdrehzahl noch Gerätestart werden dadurch geändert.",
+    ),
+    "swing_horizontal_mode": (
+        "Sets the left–right airflow swing for this operating mode, if the device supports separate horizontal control. The device supplies the positions and swing choices. It does not change fan speed or start the device.",
+        "Ρυθμίζει την κίνηση του αέρα αριστερά–δεξιά για αυτή τη λειτουργία, εφόσον η συσκευή υποστηρίζει ξεχωριστό οριζόντιο έλεγχο. Η συσκευή παρέχει τις θέσεις και τις επιλογές ταλάντωσης. Δεν αλλάζει την ταχύτητα του ανεμιστήρα ούτε εκκινεί τη συσκευή.",
+        "Legt das Schwenken nach links und rechts für diese Betriebsart fest, falls das Gerät eine separate horizontale Steuerung unterstützt. Das Gerät gibt die Positionen und Schwenkoptionen vor. Die Lüfterdrehzahl bleibt unverändert; das Gerät wird nicht gestartet.",
+    ),
     "quiet_fan_mode": (
         "Choose the device's native fan mode to use when an enabled quiet condition applies, such as sleeping or an occupied room.",
         "Επίλεξε την πραγματική λειτουργία ανεμιστήρα της συσκευής για τις ενεργοποιημένες συνθήκες ησυχίας, όπως ύπνος ή παρουσία στο δωμάτιο.",

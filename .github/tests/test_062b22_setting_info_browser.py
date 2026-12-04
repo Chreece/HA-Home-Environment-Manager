@@ -18,6 +18,13 @@ SRC = ROOT / "custom_components/environment_manager"
 CARD = SRC / "frontend/home-environment-manager-card.js"
 option_help = runpy.run_path(str(SRC / "setting_option_explanations.py"))["option_help_locales"]
 door_words = runpy.run_path(str(SRC / "equipment_door_policy.py"))["WORDS"]
+equipment_help = runpy.run_path(str(SRC / "equipment_help.py"))["equipment_configuration_help"]
+control_fields = {
+    "fan_mode": ["1", "2", "turbo"],
+    "preset": ["none", "home", "comfort", "away", "sleep", "eco"],
+    "swing_mode": ["off", "vertical", "both"],
+    "swing_horizontal_mode": ["off", "wide", "left", "right"],
+}
 browser_path = os.getenv("CHROME_BIN") or shutil.which("chromium") or shutil.which("google-chrome")
 assert browser_path, "Chromium missing"
 
@@ -40,6 +47,10 @@ with sync_playwright() as playwright:
             "texts": door_words,
             "options": option_help("equipment_door_start_coordination"),
             "watchdog": option_help("equipment_off_state_watchdog_mode"),
+            # Mimic English-only server metadata so the bundled card
+            # translations have to supply the independent viewer language.
+            "controllerHelp": {key: {"options": values, "en": equipment_help(key, "en")}
+                               for key, values in control_fields.items()},
         }
         page.evaluate(r"""payload => {
           const card = document.createElement('home-environment-manager-card');
@@ -83,7 +94,16 @@ with sync_playwright() as playwright:
           card.shadowRoot.innerHTML=card._styles()+'<div style="padding:8px" id="info-fixture22">'+
             card._hemFullRow127(field,'device')+
             card._hemFullRow127(numberField,'device')+
-            card._hemFullRow127(dynamicField,'device')+'</div>';
+            card._hemFullRow127(dynamicField,'device')+
+            Object.entries(payload.controllerHelp).map(([key,{options,en}])=>
+              card._hemFullRow127({
+                id:'select.hem_'+key,domain:'select',reg:{translation_key:'equipment_'+key},
+                disabled:key==='fan_mode',label:key,state:{
+                  state:key==='fan_mode'?'unavailable':options[0],
+                  attributes:{options,configuration_help:en,configuration_help_locales:{en},
+                    settings_scope:'operating_mode',operating_mode:'fan_only',setting_key:key}
+                }
+              },'device')).join('')+'</div>';
         }""", payload)
         row = page.locator('[data-hem-full-row127="select.test_door_coordination"]')
         expect(row.locator('.hem-full-help-body127')).to_be_hidden()
@@ -106,6 +126,14 @@ with sync_playwright() as playwright:
         native.locator('summary').click()
         assert native.locator('[data-hem-option-help127]').count() == 0
         assert 'native fan mode' in native.locator('.hem-full-help-body127').inner_text()
+        for key in control_fields:
+            setting = page.locator(f'[data-hem-full-row127="select.hem_{key}"]')
+            setting.locator('summary').click()
+            expect(setting.locator('.hem-full-help-body127')).to_contain_text(equipment_help(key, locale))
+            if key == 'fan_mode':
+                expect(setting.locator('select')).to_be_disabled()
+                assert setting.locator('[data-hem-option-help127]').count() == 0
+            setting.locator('summary').click()
         assert page.evaluate('calls.length') == 0
         # A known English source uses its reviewed bundled translation even
         # when incoming localized metadata has been replaced.
