@@ -592,6 +592,95 @@ class HomeAuthorityTests(unittest.TestCase):
             controller, spec, {"quiet_sleep": False, "quiet_occupied": True},
             {**plan, "global_presence": None}))
 
+    def test_forced_away_does_not_skip_live_presence_or_sleep_for_fan_quiet(self):
+        hass = Hass()
+        hass.put(PERSON, "home")
+        hass.put(ROOMS, "Living room")
+        sleeping_rooms = "input_text.sleeping_rooms"
+        hass.put(sleeping_rooms, "Living room")
+        unused_on, active_on = "switch.first_on", "input_boolean.force_away"
+        unused_off, active_off = "switch.first_off", "switch.house_open"
+        hass.put(unused_on, "off")
+        hass.put(unused_off, "on")
+        shared = room_config(home_trackers=[PERSON], sleep_rooms_entity=sleeping_rooms,
+                             away_when_on=[unused_on, active_on],
+                             away_when_off=[unused_off, active_off])
+        room = {"occupancy_sensors": [MOTION]}
+        manager = N(settings={"climate_rooms": {AREA: room}})
+        controller = N(hass=hass, manager=manager, clock=lambda: NOW.timestamp())
+        spec = N(area_id=AREA)
+        plan = {"global_presence": shared, "known_presence_areas": [AREA],
+                "away": "away", "occupancy": "unoccupied", "sleeping": False}
+        for on, off in (("on", "on"), ("off", "off"), ("on", "off")):
+            with self.subTest(on=on, off=off):
+                hass.put(active_on, on)
+                hass.put(active_off, off)
+                self.assertEqual(occupancy.home_presence(hass, shared)[:2],
+                                 ("away", occupancy.AWAY_OVERRIDE_REASON))
+                for rule in ("quiet_occupied", "quiet_sleep"):
+                    cfg = {"quiet_occupied": False, "quiet_sleep": False, rule: True}
+                    self.assertTrue(runtime._quiet_context(controller, spec, cfg, plan), rule)
+        self.assertFalse(runtime._quiet_context(
+            controller, spec, {"quiet_occupied": False, "quiet_sleep": False}, plan))
+        # Genuine absence still takes precedence, even over stale room and sleep readings.
+        hass.put(PERSON, "not_home")
+        hass.forbid_room_reads()
+        self.assertFalse(runtime._quiet_context(
+            controller, spec, {"quiet_occupied": True, "quiet_sleep": True}, plan))
+        # While the override remains active, the fan's policy follows a live wake/vacancy.
+        hass.put(PERSON, "home")
+        hass.states.blocked.clear()
+        hass.states.forbid_discovery = False
+        hass.put(ROOMS, "")
+        hass.put(sleeping_rooms, "")
+        self.assertFalse(runtime._quiet_context(
+            controller, spec, {"quiet_occupied": True, "quiet_sleep": True}, plan))
+        self.assertEqual(occupancy.home_presence(hass, shared)[0], "away")
+
+    def test_forced_away_does_not_reset_wake_episode_for_quiet_fan(self):
+        wake = importlib.import_module(PACKAGE + ".wake_alarm")
+        hass = Hass()
+        now = NOW.timestamp()
+        sleeping_rooms = "input_text.sleeping_rooms"
+        trigger, alarm, lead = "input_boolean.away", "sensor.alarm", "input_number.lead"
+        for entity, state in ((PERSON, "home"), (ROOMS, "Living room"),
+                              (sleeping_rooms, "Living room"), (trigger, "off"),
+                              (alarm, (NOW - timedelta(seconds=1)).isoformat()), (lead, "10")):
+            hass.put(entity, state)
+        shared = room_config(home_trackers=[PERSON], sleep_rooms_entity=sleeping_rooms,
+                             away_when_on=[trigger], wake_alarm_entity=alarm,
+                             wake_lead_minutes_entity=lead, _wake_entry_id="entry")
+        tracker = wake.WakeAlarm()
+        hass.data = {wake._TRACKERS: {"entry": tracker}}
+        scope = "room:" + AREA
+        self.assertTrue(wake.wake_override(hass, shared, scope, True, now=now - 20))
+        hass.put(trigger, "on")
+        hass.put(alarm, "unavailable")
+        effective, _, _ = occupancy.home_presence(hass, shared)
+        self.assertEqual(effective, "away")
+        # A forced-Away device/dashboard evaluation must still use Away sleep
+        # semantics without ending the real person's active wake episode.
+        self.assertFalse(occupancy.controlled_sleep_presence(
+            hass, AREA, shared, {AREA}, home_status=effective,
+            room_status="unoccupied", now=now + 1)[0])
+        self.assertIn(scope, tracker.active)
+        # The background observer also receives the equipment's Away snapshot.
+        def observe():
+            wake.observe_wake_episodes(
+                hass, "entry", shared, {AREA}, home_status=effective,
+                room_settings={AREA: {}}, observed_rooms={AREA: ("unoccupied", "", [])},
+                now=now + 2,
+            )
+        observe()
+        controller = N(hass=hass, manager=N(settings={}), clock=lambda: now + 3)
+        self.assertFalse(runtime._quiet_context(
+            controller, N(area_id=AREA), {"quiet_occupied": False, "quiet_sleep": True},
+            {"global_presence": shared, "known_presence_areas": [AREA]}))
+        # A real departure ends the episode even if the override is still set.
+        hass.put(PERSON, "not_home")
+        observe()
+        self.assertNotIn(scope, tracker.active)
+
     def test_fallback_device_plan_includes_real_legacy_home_sources(self):
         hass = Hass()
         hass.put(PERSON, "not_home")

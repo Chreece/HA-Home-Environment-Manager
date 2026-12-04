@@ -299,9 +299,16 @@ def observe_wake_episodes(hass, entry_id, settings, known_areas, *,
     if _number(stamp) is None:
         return
     from .occupancy_policy import (
-        controlled_sleep_presence, household_sleep_presence, room_presence,
+        controlled_sleep_presence, home_presence, household_sleep_presence, room_presence,
     )
+    from .away_override import matching_away_overrides
     from .climate_schedule import scheduled_sleep
+
+    if home_status == 'away' and matching_away_overrides(hass, settings):
+        # The manager's observations describe the forced equipment profile,
+        # not actual vacancy. Alarm latches must track real sleep episodes.
+        home_status, _, _ = home_presence(hass, settings, apply_away_override=False)
+        observed_rooms = None
 
     # Reuse the raw policy without applying wake suppression a second time.
     raw_settings = {key: value for key, value in settings.items()

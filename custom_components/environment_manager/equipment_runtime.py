@@ -4864,19 +4864,19 @@ class EquipmentRuntime:
         occupied = plan.get("occupancy", "unknown")
         sleeping = plan.get("sleeping")
         from .occupancy_policy import controlled_sleep_presence, home_presence
-        # Home trackers come from configuration, never the plan's combined
-        # evidence list, which can also contain room-presence sources.
+        # Quiet fan limits protect real occupants even when an explicit rule
+        # forces the equipment profile to Away. Keep that override on the
+        # operation/target path; do not treat it as evidence nobody is here.
         home, _, _ = home_presence(
-            self.hass, shared, room.get("away_entities", []))
-        # A previous Away plan has no room readings. Re-resolve from the
-        # configured room on return, even without shared presence settings.
+            self.hass, shared, room.get("away_entities", []), apply_away_override=False)
+        # Re-read configured room sources instead of using an Away plan's
+        # derived vacancy, including during return from genuine absence.
         occupied, _, _ = room_presence(self.hass, spec.area_id, room, shared,
                                         known_areas=known or {spec.area_id},
                                         home_status=home)
         if shared:
-            # Fan quiet behavior and the heating gate must evaluate the same
-            # refreshed sleep facts. A failed optional sleep source while
-            # everyone is verified away is not proof of a sleeping occupant.
+            # Reuse the live sleep policy (including the alarm and selected
+            # household sleep scope), but with the actual home and room facts.
             from .climate_schedule import scheduled_sleep
             zone = getattr(getattr(self.hass, "config", None), "time_zone", None) or "UTC"
             local_sleep, local_reason = scheduled_sleep(room, self.clock(), zone)

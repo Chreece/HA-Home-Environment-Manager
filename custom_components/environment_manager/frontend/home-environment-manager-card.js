@@ -9118,7 +9118,8 @@
     en:{title:'Room settings',loading:'Loading room settings…',
       save:'Save',saving:'Saving…',saved:'Room settings saved.',close:'Close',
       done:'Done',retry:'Reload settings',controls:'Room controls',
-      search:'Search entities',clear:'Clear selection',selected:'selected',
+      search:'Search entities',searchOptions:'Search options',noOptionsMatch:'No matching options',
+      clear:'Clear selection',selected:'selected',
       detectShades:'Select detected covers',
       none:'No available entities',noMatches:'No matching entities',
       unavailable:'Unavailable selection',
@@ -9133,7 +9134,8 @@
     de:{title:'Raumeinstellungen',loading:'Raumeinstellungen werden geladen…',
       save:'Speichern',saving:'Wird gespeichert…',saved:'Raumeinstellungen gespeichert.',
       close:'Schließen',done:'Fertig',retry:'Einstellungen neu laden',
-      controls:'Raumsteuerung',search:'Entitäten suchen',clear:'Auswahl leeren',
+      controls:'Raumsteuerung',search:'Entitäten suchen',searchOptions:'Optionen suchen',
+      noOptionsMatch:'Keine passenden Optionen',clear:'Auswahl leeren',
       detectShades:'Erkannte Beschattungen auswählen',
       selected:'ausgewählt',none:'Keine verfügbaren Entitäten',
       noMatches:'Keine passenden Entitäten',unavailable:'Nicht verfügbare Auswahl',
@@ -9148,7 +9150,8 @@
     el:{title:'Ρυθμίσεις χώρου',loading:'Φόρτωση ρυθμίσεων χώρου…',
       save:'Αποθήκευση',saving:'Αποθήκευση…',saved:'Οι ρυθμίσεις χώρου αποθηκεύτηκαν.',
       close:'Κλείσιμο',done:'Τέλος',retry:'Επαναφόρτωση ρυθμίσεων',
-      controls:'Έλεγχοι χώρου',search:'Αναζήτηση οντοτήτων',clear:'Εκκαθάριση επιλογής',
+      controls:'Έλεγχοι χώρου',search:'Αναζήτηση οντοτήτων',searchOptions:'Αναζήτηση επιλογών',
+      noOptionsMatch:'Δεν βρέθηκαν επιλογές',clear:'Εκκαθάριση επιλογής',
       detectShades:'Επιλογή εντοπισμένων σκιάστρων',
       selected:'επιλεγμένα',none:'Δεν υπάρχουν διαθέσιμες οντότητες',
       noMatches:'Δεν βρέθηκαν οντότητες',unavailable:'Μη διαθέσιμη επιλογή',
@@ -9163,6 +9166,40 @@
   },"_roomOptionsWords114:8119");
   const _roomOptionsWord114=(card,key)=>
     (_roomOptionsWords114[card._language()]||_roomOptionsWords114.en)[key]||key;
+  const HEM_OPTION_SEARCH_MIN_B14=6;
+  const hemOptionSearchTextB14=value=>String(value??"").normalize("NFD")
+    .replace(/\p{M}/gu,"").toLocaleLowerCase().replaceAll("ς","σ");
+  function hemSearchableOptionsB14(card,label,editor,count,{entities=false,always=false,disabled=false}={}){
+    if(!always&&count<HEM_OPTION_SEARCH_MIN_B14)return editor;
+    const hint=_roomOptionsWord114(card,entities?"search":"searchOptions");
+    const empty=_roomOptionsWord114(card,entities?"noMatches":"noOptionsMatch");
+    return '<div class="hem-option-picker-b14" data-hem-option-picker-b14>'+
+      '<input type="search" class="hem-room-options-search114" data-hem-option-search-b14 '+
+      'autocomplete="off" placeholder="'+escape(hint)+'" aria-label="'+
+      escape(hint+' · '+label)+'" '+(disabled?"disabled":"")+'>'+
+      editor+'<p class="hem-room-options-empty114" role="status" data-hem-option-empty-b14 hidden>'+
+      escape(empty)+'</p></div>';
+  }
+  function hemFilterOptionsB14(search){
+    const picker=search?.closest('[data-hem-option-picker-b14]');
+    if(!picker)return;
+    const words=hemOptionSearchTextB14(search.value).trim().split(/\s+/u).filter(Boolean);
+    const choices=picker.querySelectorAll('option,[data-hem-option-choice-b14]');
+    let matches=0;
+    for(const choice of choices){
+      const value=choice.getAttribute('data-hem-option-choice-b14')??choice.value;
+      const text=hemOptionSearchTextB14(choice.textContent+' '+value);
+      const match=words.every(word=>text.includes(word));
+      // Checkboxes stay checked even when filtering conceals the row. For a
+      // single select keep the current option visible so it remains clear
+      // which value is saved and filtering never changes the select value.
+      choice.hidden=!match&&!(choice.tagName==="OPTION"&&choice.selected);
+      if(match)matches++;
+    }
+    picker.querySelector('[data-hem-option-empty-b14]').hidden=!words.length||matches>0;
+  }
+  const hemSearchOptionsInputB14=event=>
+    hemFilterOptionsB14(event.target?.closest?.('[data-hem-option-search-b14]'));
   const _roomOptionsLocalized114=(card,key,placeholders)=>{
     try{
       const text=card._hass?.localize?.(key,placeholders);
@@ -9697,6 +9734,13 @@
       margin:1px 0 6px}
     .hem-room-options-choice114{display:flex;align-items:flex-start;gap:9px;padding:8px 6px;
       min-width:0;border-radius:7px;cursor:pointer}
+    .hem-room-options-choice114[hidden],[data-hem-option-choice-b14][hidden],[data-hem-option-empty-b14][hidden],
+    [data-hem-option-picker-b14] option[hidden]{display:none!important}
+    .hem-option-picker-b14{min-width:0;width:100%}
+    .hem-option-picker-b14>.hem-room-options-search114,.hem-option-picker-b14>select{
+      box-sizing:border-box;min-width:0;max-width:100%;width:100%}
+    .hem-option-picker-b14>select{padding:8px;border:1px solid var(--aqa-edge);
+      border-radius:8px;background:var(--secondary-background-color,#27333b);color:inherit}
     .hem-room-options-choice114:hover{background:color-mix(in srgb,var(--primary-color,#53b8ee),transparent 92%)}
     .hem-room-options-choice114 input{margin:2px 0 0;flex:0 0 17px;width:17px;height:17px;
       accent-color:var(--primary-color,#53b8ee)}
@@ -10959,6 +11003,7 @@
         options.map(option=>'<option value="'+escape(option)+'" '+
         (option===value?"selected":"")+'>'+
         escape(this._hemFullOptionLabel129(field,option))+'</option>').join("")+'</select>';
+      input=hemSearchableOptionsB14(this,field.label,input,options.length,{disabled:!enabled});
     }else if(domain==="time"){
       input='<input type="time" data-hem-full-value127="'+escape(field.id)+'" '+
         'value="'+(enabled?escape(value.slice(0,5)):"")+'" '+(enabled?"":"disabled")+'>';
@@ -11035,10 +11080,14 @@
     const oldEditor=old.querySelector('.hem-full-editor127');
     const newEditor=next.querySelector('.hem-full-editor127');
     if(oldEditor&&newEditor){
-      const oldField=oldEditor.querySelector('input,select');
-      const newField=newEditor.querySelector('input,select');
-      if(oldField&&newField&&oldField.tagName===newField.tagName&&oldField.type===newField.type){
+      const oldField=oldEditor.querySelector('[data-hem-full-value127]');
+      const newField=newEditor.querySelector('[data-hem-full-value127]');
+      const oldSearch=oldEditor.querySelector('[data-hem-option-search-b14]');
+      const newSearch=newEditor.querySelector('[data-hem-option-search-b14]');
+      if(oldField&&newField&&oldField.tagName===newField.tagName&&oldField.type===newField.type&&
+         (!!oldSearch===!!newSearch||oldEditor.matches(':focus-within,:active'))){
         const active=oldField.matches(':focus')||oldField.matches(':active');
+        let changed=false;
         // A newer unsaved edit is authoritative for presentation only; the
         // backend/native entity remains the authority for permissions.
         if(oldField.tagName==='SELECT'){
@@ -11046,15 +11095,29 @@
           const newOptions=[...newField.options].map(x=>[x.value,x.textContent]);
           if(!active&&JSON.stringify(oldOptions)!==JSON.stringify(newOptions)){
             oldField.innerHTML=newField.innerHTML;
+            changed=true;
           }
         }
-        if(!active&&oldField.value!==newField.value)oldField.value=newField.value;
+        if(!active&&oldField.value!==newField.value){oldField.value=newField.value;changed=true;}
         for(const key of ['min','max','step','placeholder']){
           const val=newField.getAttribute(key);
           if(val===null)oldField.removeAttribute(key);
           else if(oldField.getAttribute(key)!==val)oldField.setAttribute(key,val);
         }
         oldField.disabled=newField.disabled;
+        if(oldSearch){
+          oldSearch.disabled=newField.disabled;
+          if(newSearch){
+            for(const key of ['aria-label','placeholder']){
+              const nextValue=newSearch.getAttribute(key);
+              if(oldSearch.getAttribute(key)!==nextValue)oldSearch.setAttribute(key,nextValue);
+            }
+            const oldEmpty=oldSearch.parentElement.querySelector('[data-hem-option-empty-b14]');
+            const text=newSearch.parentElement.querySelector('[data-hem-option-empty-b14]').textContent;
+            if(oldEmpty.textContent!==text)oldEmpty.textContent=text;
+          }
+          if(changed)hemFilterOptionsB14(oldSearch);
+        }
       }else if(!oldEditor.matches(':focus-within,:active')){
         // A genuine backend editor type change requires a new editor; never
         // replace one that is being interacted with.
@@ -11494,7 +11557,8 @@
       }
       if(multiple){
         editor='<div class="hem-home-choices128" role="group" aria-label="'+escape(label)+'">'+
-          options.map(option=>'<label class="hem-room-options-choice114"><input type="checkbox" '+
+          options.map(option=>'<label class="hem-room-options-choice114" data-hem-option-choice-b14="'+
+            escape(option.value)+'"><input type="checkbox" '+
             inputName+' value="'+escape(option.value)+'" '+
             (selected.includes(option.value)?"checked":"")+'>'+
             '<span>'+escape(option.label)+'</span></label>').join("")+
@@ -11505,6 +11569,8 @@
             (selected.includes(option.value)?"selected":"")+'>'+escape(option.label)+
             '</option>').join("")+'</select>';
       }
+      const away=name==="general_away_when_on"||name==="general_away_when_off";
+      editor=hemSearchableOptionsB14(this,label,editor,options.length,{entities:away,always:away});
     }else if(kind==="number"){
       const opts=field.schema.selector.number||{};
       const number=Number(value),usable=value!==null&&value!==""&&Number.isFinite(number);
@@ -11989,7 +12055,8 @@
     const toIcon=typeof floor.icon==="string"?floor.icon:"";
     const rooms=ctx.areas.map(area=>{
       const assigned=area.floor_id===floorId;
-      return '<div class="hem-floor-room-choice140"><div class="hem-setting-heading-b9"><label>'+
+      return '<div class="hem-floor-room-choice140" data-hem-option-choice-b14="'+
+        escape(area.area_id)+'"><div class="hem-setting-heading-b9"><label>'+
         '<input type="checkbox" data-floor-area140="'+escape(area.area_id)+'" '+
         (assigned?'checked ':'')+'>'+
         '<span>'+escape(area.name)+'</span></label>'+
@@ -12014,8 +12081,9 @@
       this._icon("mdi:floor-plan")+'<span>'+escape(words.members)+' · '+ctx.areas.filter(a=>
         a.floor_id===floorId).length+'</span>'+settingHelpButtonB9(this,"floor","members",words.members)+'</summary>'+
       settingHelpPanelB9(this,"floor","members",words.note)+
-      '<div class="hem-floor-room-choices140">'+(rooms||'<small>'+
-        escape(words.empty)+'</small>')+'</div></details>'+
+      hemSearchableOptionsB14(this,words.members,
+        '<div class="hem-floor-room-choices140">'+(rooms||'<small>'+
+        escape(words.empty)+'</small>')+'</div>',ctx.areas.length)+'</details>'+
       '<p class="hem-floor-status140" data-floor-status140 role="status" aria-live="polite"></p>'+
       '</div><footer class="hem-floor-dialog-actions140">'+
       '<button type="button" data-floor-close140>'+escape(words.close)+'</button>'+
@@ -12023,6 +12091,7 @@
     const saved={...ctx,node,id:floorId,busy:false,
       returnFocus:this.shadowRoot.activeElement};
     this._floorDialog140=saved;
+    node.addEventListener("input",hemSearchOptionsInputB14);
     node.addEventListener("cancel",event=>{
       event.preventDefault();if(!saved.busy)this._floorClose140();
     });
@@ -13303,10 +13372,14 @@ if (!window.customCards.some(card=>card.type==='home-environment-manager-card'))
     saved.settingsBound=true;
     saved.node.querySelector('[data-room-options-save114],[data-hem-home-save128]')?.remove();
     saved.node.addEventListener('input',event=>{
+      const search=event.target?.closest?.('[data-hem-option-search-b14]');
+      if(search){hemFilterOptionsB14(search);return;}
       const input=event.target?.closest?.('[data-hem-full-value127]');
       if(input)this._settingsNativeEdit(saved,scope,input,false);
     });
     saved.node.addEventListener('change',event=>{
+      const picker=event.target?.closest?.('select')?.closest('[data-hem-option-picker-b14]');
+      if(picker)hemFilterOptionsB14(picker.querySelector('[data-hem-option-search-b14]'));
       const input=event.target?.closest?.('[data-hem-full-value127]');
       if(input)this._settingsNativeEdit(saved,scope,input,true);
       if(scope==="home"&&event.target?.closest?.('[data-hem-home-input128]')){
@@ -14299,11 +14372,13 @@ if (!window.customCards.some(card=>card.type==='home-environment-manager-card'))
       const originally=new Set(Array.isArray(initial)?initial:[]);
       node=document.createElement('dialog');node.className='hem-room-options114 hem-settings-rooms-b10';
       node.setAttribute('aria-label',words.manage);
-      const choices=optionsList.map(option=>'<label class="hem-room-options-choice114"><input type="checkbox" data-room-member-b10="'+escape(option.value)+'" '+
+      const choices=optionsList.map(option=>'<label class="hem-room-options-choice114" data-hem-option-choice-b14="'+
+        escape(option.value)+'"><input type="checkbox" data-room-member-b10="'+escape(option.value)+'" '+
         (originally.has(option.value)?'checked ':'')+'><span>'+escape(option.label)+'</span></label>').join('');
       node.innerHTML='<header class="hem-room-options-head114"><h2>'+escape(words.manage)+'</h2></header>'+
         '<div class="hem-room-options-body114"><p>'+escape(words.remove)+'</p>'+
-        '<div class="hem-room-options-choices114">'+choices+'</div>'+
+        hemSearchableOptionsB14(this,words.manage,'<div class="hem-room-options-choices114">'+
+          choices+'</div>',optionsList.length)+
         '<label data-settings-removal-confirm-b10 hidden><input type="checkbox" data-settings-removal-ack-b10> '+escape(words.confirm)+'</label>'+
         '<p role="status" data-settings-room-status-b10></p></div><footer class="hem-room-options-footer114">'+
         '<button type="button" data-settings-close-room-b10>'+escape(words.dismiss)+'</button>'+
@@ -14325,6 +14400,7 @@ if (!window.customCards.some(card=>card.type==='home-environment-manager-card'))
         save.disabled=!selected.length||(removed.length&&!node.querySelector('[data-settings-removal-ack-b10]').checked);
         status.textContent=!selected.length?words.none:removed.length?words.remove:'';
       };
+      node.addEventListener('input',hemSearchOptionsInputB14);
       node.addEventListener('change',render);
       node.addEventListener('click',async event=>{
         const button=event.target?.closest?.('button');if(!button)return;

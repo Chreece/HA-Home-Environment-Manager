@@ -44,7 +44,8 @@ with sync_playwright() as pw:
           state:"35",attributes:{friendly_name:"Home arrival timeout",min:1,max:120,step:1}
         };
         card._hass.states["select.home_language"]={
-          state:"auto",attributes:{friendly_name:"Home announcement language",options:["auto","el","de"]}
+          state:"auto",attributes:{friendly_name:"Home announcement language",
+            options:["auto","el","de","fr","es","it","nl"]}
         };
         card._hass.states["number.bedroom_timeout"]={
           state:"15",attributes:{friendly_name:"Foreign room timeout",min:1,max:120,step:1}
@@ -76,11 +77,17 @@ with sync_playwright() as pw:
               number:{min:0,max:240,step:1,unit_of_measurement:"min"}}},
             ...["on","off"].map(state=>({
               name:"general_away_when_"+state,default:[],selector:{select:{multiple:true,
-                options:["input_boolean.vacation","binary_sensor.gate"]}}
+                options:[
+                  {value:"input_boolean.vacation",label:"Διακοπές"},
+                  {value:"binary_sensor.gate",label:"Garden gate"},
+                  ...(state==="off"?["switch.spare_1","switch.spare_2","switch.spare_3",
+                    "switch.spare_4","switch.spare_5"]:[])
+                ]}}
             })),
             {name:"pollen_avoid_ventilation",default:false,selector:{boolean:{}}},
             {name:"tts_engine",default:"tts.piper",selector:{
-              select:{options:["tts.piper","tts.other"]}}}
+              select:{options:["tts.piper","tts.other","tts.third","tts.fourth",
+                "tts.fifth","tts.sixth","tts.seventh"]}}}
           ]
         };
         window.homeCalls=[];
@@ -130,6 +137,7 @@ with sync_playwright() as pw:
     assert dialog.locator('[data-hem-home-category128="alerts"] [data-hem-full-row127="select.home_language"]').count()==1
 
     dialog.locator('[data-hem-home-category128="weather"] > summary').click()
+    expect(dialog.locator('[data-hem-home-field128="weather_entities"] input[type="search"]')).to_have_count(0)
     dialog.locator('[data-hem-home-input128="weather_entities"][value="weather.second"]').check()
     dialog.locator('[data-hem-home-category128="presence"] > summary').click()
     dialog.locator('[data-hem-home-input128="general_home_policy"]').select_option("all_home")
@@ -139,11 +147,38 @@ with sync_playwright() as pw:
             f'[data-hem-home-category128="presence"] [data-hem-home-field128="general_away_when_{state}"]'
         )
         expect(away).to_be_visible()
+        search = away.get_by_role("searchbox")
+        expect(search).to_be_visible()
         choices = away.locator('input[type="checkbox"]')
-        expect(choices).to_have_count(2)
-        for choice in choices.all():
-            choice.check()
+        expect(choices).to_have_count(2 if state == "on" else 7)
+        search.fill("ΔΙΑΚΟΠΕΣ")
+        expect(choices.filter(visible=True)).to_have_count(1)
+        away.locator('input[value="input_boolean.vacation"]').check()
+        second_choice = "binary_sensor.gate" if state == "on" else "switch.spare_3"
+        search.fill(second_choice.upper())
+        expect(choices.filter(visible=True)).to_have_count(1)
+        assert away.locator('input[value="input_boolean.vacation"]').is_checked()
+        away.locator(f'input[value="{second_choice}"]').check()
+        search.fill("unmatched phrase")
+        expect(choices.filter(visible=True)).to_have_count(0)
+        expect(away.get_by_text("No matching entities")).to_be_visible()
+        search.fill("")
         expect(away.locator('input:checked')).to_have_count(2)
+    dialog.locator('[data-hem-home-category128="alerts"] > summary').click()
+    tts = dialog.locator('[data-hem-home-field128="tts_engine"]')
+    search = tts.get_by_role("searchbox")
+    search.fill("sixth")
+    expect(tts.locator('option:not([hidden])')).to_have_count(2)  # includes the saved choice
+    assert tts.locator("select").input_value() == "tts.piper"
+    native = dialog.locator('[data-hem-full-row127="select.home_language"]')
+    # Native setting search must survive an unrelated HEM refresh and not write.
+    search = native.get_by_role("searchbox")
+    search.fill("fr")
+    expect(native.locator('option:not([hidden])')).to_have_count(2)
+    page.evaluate("card._renderContent(true)")
+    expect(search).to_have_value("fr")
+    expect(native.locator('option:not([hidden])')).to_have_count(2)
+    assert native.locator("select").input_value() == "auto"
     dialog.locator('[data-hem-home-category128="targets"] > summary').click()
     dialog.locator('[data-hem-home-input128="pollen_avoid_ventilation"]').check()
     # A native HA refresh must NOT replace unsaved draft fields or create
@@ -163,7 +198,7 @@ with sync_playwright() as pw:
       "weather_entities":["weather.home","weather.second"],
       "general_home_policy":"all_home","general_away_cooldown_minutes":23,
       "general_away_when_on":["input_boolean.vacation","binary_sensor.gate"],
-      "general_away_when_off":["input_boolean.vacation","binary_sensor.gate"],
+      "general_away_when_off":["input_boolean.vacation","switch.spare_3"],
       "pollen_avoid_ventilation":True,"tts_engine":"tts.piper"
     }, saved
     assert page.evaluate("nativeCalls.length") == 0

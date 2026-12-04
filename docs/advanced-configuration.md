@@ -543,7 +543,9 @@ match in either list applies the Away profile to the whole home, even when
 presence sensors show someone at home. If the last match clears, HEM uses
 normal presence again. Missing, unknown, unavailable and restored states do
 not match either rule. Arrival and room preparation cannot override this rule.
-Physical departure notifications and equipment protections are unchanged.
+Fan quiet limits still use actual presence, sleep and configured quiet
+hours when an appliance is allowed to run in Away. Physical departure
+notifications and equipment protections are unchanged.
 Use independent inputs (for example an `input_boolean`), not an output
 whose state HEM itself changes as a result of Away.
 
