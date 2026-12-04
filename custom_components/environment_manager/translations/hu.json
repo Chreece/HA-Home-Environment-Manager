@@ -1163,10 +1163,12 @@
         "title": "Terület · beállítások",
         "description": "Terület · beállítások",
         "data": {
-          "edit_room_area": "Eszközök"
+          "edit_room_area": "Eszközök",
+          "room_search": "Helyiség keresése"
         },
         "data_description": {
-          "edit_room_area": "Válassza ki azt a figyelt Home Assistant-szobát, amelynek beállításait szerkeszteni szeretné. A szobaválasztás nem mozgat érzékelőt vagy eszközt, és nem változtat mentett beállításokat."
+          "edit_room_area": "Válassza ki azt a figyelt Home Assistant-szobát, amelynek beállításait szerkeszteni szeretné. A szobaválasztás nem mozgat érzékelőt vagy eszközt, és nem változtat mentett beállításokat.",
+          "room_search": "Küldje el az űrlapot a helyiség neve vagy azonosítója szerinti szűréshez. Az összes helyiség megjelenítéséhez törölje a keresést."
         }
       },
       "edit_room": {
@@ -1271,7 +1273,8 @@
       "climate_invalid_comfort_adjustment": "A komfortcél maximális módosítását 0 és 2,5°C közötti értékre állítsd.",
       "climate_proportional_requires_percent": "Az arányos szabályozáshoz %-os mértékegységű, 0 minimumú, 100 maximumú és számszerű lépésközű number entitás szükséges.",
       "invalid_freshness_mode": "Az érzékelőadatok érvényességi idejéhez válaszd az Automatikus vagy az Egyéni beállítást.",
-      "invalid_quiet_hours": "Válasszon érvényes, egymástól eltérő kezdési és befejezési időpontot a csendes időszakhoz."
+      "invalid_quiet_hours": "Válasszon érvényes, egymástól eltérő kezdési és befejezési időpontot a csendes időszakhoz.",
+      "room_search_no_matches": "Nincs egyező lehetőség"
     },
     "abort": {
       "already_configured": "Home Environment Manager - már be van állítva.",
@@ -2427,10 +2430,12 @@
         "title": "Terület · beállítások",
         "description": "Terület · beállítások",
         "data": {
-          "edit_room_area": "Eszközök"
+          "edit_room_area": "Eszközök",
+          "room_search": "Helyiség keresése"
         },
         "data_description": {
-          "edit_room_area": "Válassza ki azt a figyelt Home Assistant-szobát, amelynek beállításait szerkeszteni szeretné. A szobaválasztás nem mozgat érzékelőt vagy eszközt, és nem változtat mentett beállításokat."
+          "edit_room_area": "Válassza ki azt a figyelt Home Assistant-szobát, amelynek beállításait szerkeszteni szeretné. A szobaválasztás nem mozgat érzékelőt vagy eszközt, és nem változtat mentett beállításokat.",
+          "room_search": "Küldje el az űrlapot a helyiség neve vagy azonosítója szerinti szűréshez. Az összes helyiség megjelenítéséhez törölje a keresést."
         }
       },
       "edit_room": {
@@ -2535,7 +2540,8 @@
       "climate_invalid_comfort_adjustment": "A komfortcél maximális módosítását 0 és 2,5°C közötti értékre állítsd.",
       "climate_proportional_requires_percent": "Az arányos szabályozáshoz %-os mértékegységű, 0 minimumú, 100 maximumú és számszerű lépésközű number entitás szükséges.",
       "invalid_freshness_mode": "Az érzékelőadatok érvényességi idejéhez válaszd az Automatikus vagy az Egyéni beállítást.",
-      "invalid_quiet_hours": "Válasszon érvényes, egymástól eltérő kezdési és befejezési időpontot a csendes időszakhoz."
+      "invalid_quiet_hours": "Válasszon érvényes, egymástól eltérő kezdési és befejezési időpontot a csendes időszakhoz.",
+      "room_search_no_matches": "Nincs egyező lehetőség"
     },
     "abort": {
       "setup_area_removed": "Érvénytelen: Figyelendő helyiségek",

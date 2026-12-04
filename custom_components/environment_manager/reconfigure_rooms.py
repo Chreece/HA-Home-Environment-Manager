@@ -11,16 +11,25 @@ from .config_data import mutable_copy as deepcopy
 from typing import Any
 import json
 from pathlib import Path
+import unicodedata
 
 import probatio
-from homeassistant.helpers import area_registry as ar, entity_registry as er
+from homeassistant.helpers import area_registry as ar, entity_registry as er, selector
 
 from .const import CONF_AREAS, CONF_CLIMATE_ROOMS
 from .room_setup import areas, select, field
 from . import room_sources as sources
 
 
-def _locale_menu(language: str) -> tuple[str, str, str]:
+ROOM_SEARCH_MIN_OPTIONS = 6
+
+
+def _room_search_key(value: str) -> str:
+    return "".join(char for char in unicodedata.normalize("NFKD", value.casefold())
+                   if not unicodedata.combining(char))
+
+
+def _locale_menu(language: str) -> tuple[str, str, str, str]:
     """Resolve the dialog's locale for runtime-labelled area menu options.
 
     HA accepts menu_options as a mapping from step ID to literal label.
@@ -45,10 +54,11 @@ def _locale_menu(language: str) -> tuple[str, str, str]:
                 values.get("setup_general")
                 or steps["setup_general"]["title"],
                 room,
+                steps["select_room"]["data"]["room_search"],
             )
         except (OSError, TypeError, ValueError, KeyError):
             continue
-    return "Choose rooms", "General settings", "Settings · {area_name}"
+    return "Choose rooms", "General settings", "Settings · {area_name}", "Find a room"
 
 
 class ReconfigureRoomsMixin:
@@ -81,15 +91,18 @@ class ReconfigureRoomsMixin:
         )
         # Locale JSON is packaged with the integration but reading it from
         # HA's event loop triggers the blocking-I/O detector. Resolve the
-        # three menu labels off-loop while retaining all shipped languages.
-        choose, general, room_template = await self.hass.async_add_executor_job(
+        # menu labels off-loop while retaining all shipped languages.
+        choose, general, room_template, find = await self.hass.async_add_executor_job(
             _locale_menu, str(language)
         )
         result = {"choose_rooms": choose}
+        rooms = self._selected_edit_rooms()
+        if len(rooms) >= ROOM_SEARCH_MIN_OPTIONS:
+            result["select_room"] = find
         # menu_options is explicitly a mapping of step IDs to literal display
         # names in HA. Dynamically registered Area IDs are validated again
         # when the menu item is invoked (never trust a stale browser menu).
-        for area, name in self._selected_edit_rooms():
+        for area, name in rooms:
             try:
                 label = room_template.format(area_name=name)
             except (ValueError, KeyError):
@@ -151,6 +164,40 @@ class ReconfigureRoomsMixin:
                 probatio.Required(CONF_AREAS, default=default):
                     select(options, multiple=True),
             }),
+        )
+
+    async def async_step_select_room(self, user_input=None):
+        """Filter this flow's eligible rooms by display name or stable area ID."""
+        rooms = self._selected_edit_rooms()
+        if not rooms:
+            return await self.async_step_choose_rooms()
+        previous = getattr(self, "_room_search_query", "")
+        raw = previous if user_input is None else user_input.get("room_search", "")
+        query = raw.strip()[:120] if isinstance(raw, str) else ""
+        self._room_search_query = query
+        words = _room_search_key(query).split()
+        matches = sorted(
+            ((area, name) for area, name in rooms
+             if all(word in _room_search_key(f"{name} {area}") for word in words)),
+            key=lambda item: (_room_search_key(item[1]), item[0]),
+        )
+        if user_input is not None and query == previous:
+            area = user_input.get("edit_room_area")
+            if area:
+                if area not in {key for key, _ in rooms}:
+                    return self.async_abort(reason="setup_area_removed")
+                if any(key == area for key, _ in matches):
+                    self._room_edit_area = area
+                    return await self.async_step_room_settings()
+        fields = {field("room_search", query): selector.TextSelector()}
+        if matches:
+            # No default room: submitting a query alone must not open the first result.
+            fields[probatio.Optional("edit_room_area")] = select(
+                [{"value": area, "label": name} for area, name in matches],
+            )
+        return self.async_show_form(
+            step_id="select_room", data_schema=probatio.Schema(fields),
+            errors={} if matches else {"room_search": "room_search_no_matches"},
         )
 
     async def async_step_room_settings(self, user_input=None):

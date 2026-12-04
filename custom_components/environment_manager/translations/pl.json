@@ -1163,10 +1163,12 @@
         "title": "Obszar · ustawienia",
         "description": "Obszar · ustawienia",
         "data": {
-          "edit_room_area": "Urządzenia"
+          "edit_room_area": "Urządzenia",
+          "room_search": "Znajdź pomieszczenie"
         },
         "data_description": {
-          "edit_room_area": "Wybierz monitorowane pomieszczenie Home Assistant, którego ustawienia chcesz edytować. Wybór nie przenosi czujników ani urządzeń i nie zmienia zapisanych ustawień."
+          "edit_room_area": "Wybierz monitorowane pomieszczenie Home Assistant, którego ustawienia chcesz edytować. Wybór nie przenosi czujników ani urządzeń i nie zmienia zapisanych ustawień.",
+          "room_search": "Wyślij formularz, aby filtrować według nazwy lub identyfikatora pomieszczenia. Wyczyść wyszukiwanie, aby zobaczyć wszystkie pomieszczenia."
         }
       },
       "edit_room": {
@@ -1271,7 +1273,8 @@
       "climate_invalid_comfort_adjustment": "Ustaw maksymalną korektę docelowej temperatury komfortu w zakresie od 0 do 2,5°C.",
       "climate_proportional_requires_percent": "Sterowanie proporcjonalne wymaga encji number z jednostką %, minimum 0, maksimum 100 i liczbowym krokiem.",
       "invalid_freshness_mode": "Wybierz Automatyczny lub Własny dla maksymalnego wieku odczytów czujnika.",
-      "invalid_quiet_hours": "Wybierz poprawne, różne godziny rozpoczęcia i zakończenia godzin ciszy."
+      "invalid_quiet_hours": "Wybierz poprawne, różne godziny rozpoczęcia i zakończenia godzin ciszy.",
+      "room_search_no_matches": "Brak pasujących opcji"
     },
     "abort": {
       "already_configured": "Home Environment Manager - już skonfigurowano.",
@@ -2427,10 +2430,12 @@
         "title": "Obszar · ustawienia",
         "description": "Obszar · ustawienia",
         "data": {
-          "edit_room_area": "Urządzenia"
+          "edit_room_area": "Urządzenia",
+          "room_search": "Znajdź pomieszczenie"
         },
         "data_description": {
-          "edit_room_area": "Wybierz monitorowane pomieszczenie Home Assistant, którego ustawienia chcesz edytować. Wybór nie przenosi czujników ani urządzeń i nie zmienia zapisanych ustawień."
+          "edit_room_area": "Wybierz monitorowane pomieszczenie Home Assistant, którego ustawienia chcesz edytować. Wybór nie przenosi czujników ani urządzeń i nie zmienia zapisanych ustawień.",
+          "room_search": "Wyślij formularz, aby filtrować według nazwy lub identyfikatora pomieszczenia. Wyczyść wyszukiwanie, aby zobaczyć wszystkie pomieszczenia."
         }
       },
       "edit_room": {
@@ -2535,7 +2540,8 @@
       "climate_invalid_comfort_adjustment": "Ustaw maksymalną korektę docelowej temperatury komfortu w zakresie od 0 do 2,5°C.",
       "climate_proportional_requires_percent": "Sterowanie proporcjonalne wymaga encji number z jednostką %, minimum 0, maksimum 100 i liczbowym krokiem.",
       "invalid_freshness_mode": "Wybierz Automatyczny lub Własny dla maksymalnego wieku odczytów czujnika.",
-      "invalid_quiet_hours": "Wybierz poprawne, różne godziny rozpoczęcia i zakończenia godzin ciszy."
+      "invalid_quiet_hours": "Wybierz poprawne, różne godziny rozpoczęcia i zakończenia godzin ciszy.",
+      "room_search_no_matches": "Brak pasujących opcji"
     },
     "abort": {
       "setup_area_removed": "Nieprawidłowe: Pomieszczenia do monitorowania",

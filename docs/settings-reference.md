@@ -476,7 +476,7 @@ Windows (`windows`), Air quality and environmental sensors (`air_quality`), Temp
 
 **Config / Room settings** (`select_room`)
 
-Room (`edit_room_area`)
+Room (`edit_room_area`), Find a room (`room_search`)
 
 **Config / Settings · {area_name}** (`edit_room`)
 
@@ -628,7 +628,7 @@ Windows (`windows`), Air quality and environmental sensors (`air_quality`), Temp
 
 **Options / Room settings** (`select_room`)
 
-Room (`edit_room_area`)
+Room (`edit_room_area`), Find a room (`room_search`)
 
 **Options / Settings · {area_name}** (`edit_room`)
 

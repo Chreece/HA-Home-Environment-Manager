@@ -1163,10 +1163,12 @@
         "title": "Područje · postavke",
         "description": "Područje · postavke",
         "data": {
-          "edit_room_area": "Uređaji"
+          "edit_room_area": "Uređaji",
+          "room_search": "Pronađi prostoriju"
         },
         "data_description": {
-          "edit_room_area": "Odaberite nadziranu sobu u Home Assistantu čije postavke želite urediti. Odabir sobe ne premješta senzore ni uređaje i ne mijenja spremljene postavke."
+          "edit_room_area": "Odaberite nadziranu sobu u Home Assistantu čije postavke želite urediti. Odabir sobe ne premješta senzore ni uređaje i ne mijenja spremljene postavke.",
+          "room_search": "Pošaljite obrazac za filtriranje prema nazivu ili ID-u prostorije. Izbrišite pretragu za prikaz svih prostorija."
         }
       },
       "edit_room": {
@@ -1271,7 +1273,8 @@
       "climate_invalid_comfort_adjustment": "Postavite najveću prilagodbu ciljne temperature ugode između 0 i 2,5°C.",
       "climate_proportional_requires_percent": "Proporcionalno upravljanje zahtijeva entitet number s jedinicom %, minimumom 0, maksimumom 100 i brojčanim korakom.",
       "invalid_freshness_mode": "Odaberite Automatski ili Prilagođeno za najveću dopuštenu starost očitanja senzora.",
-      "invalid_quiet_hours": "Odaberite valjana i različita vremena početka i završetka vremena tišine."
+      "invalid_quiet_hours": "Odaberite valjana i različita vremena početka i završetka vremena tišine.",
+      "room_search_no_matches": "Nema odgovarajućih opcija"
     },
     "abort": {
       "already_configured": "Home Environment Manager - već postavljeno.",
@@ -2427,10 +2430,12 @@
         "title": "Područje · postavke",
         "description": "Područje · postavke",
         "data": {
-          "edit_room_area": "Uređaji"
+          "edit_room_area": "Uređaji",
+          "room_search": "Pronađi prostoriju"
         },
         "data_description": {
-          "edit_room_area": "Odaberite nadziranu sobu u Home Assistantu čije postavke želite urediti. Odabir sobe ne premješta senzore ni uređaje i ne mijenja spremljene postavke."
+          "edit_room_area": "Odaberite nadziranu sobu u Home Assistantu čije postavke želite urediti. Odabir sobe ne premješta senzore ni uređaje i ne mijenja spremljene postavke.",
+          "room_search": "Pošaljite obrazac za filtriranje prema nazivu ili ID-u prostorije. Izbrišite pretragu za prikaz svih prostorija."
         }
       },
       "edit_room": {
@@ -2535,7 +2540,8 @@
       "climate_invalid_comfort_adjustment": "Postavite najveću prilagodbu ciljne temperature ugode između 0 i 2,5°C.",
       "climate_proportional_requires_percent": "Proporcionalno upravljanje zahtijeva entitet number s jedinicom %, minimumom 0, maksimumom 100 i brojčanim korakom.",
       "invalid_freshness_mode": "Odaberite Automatski ili Prilagođeno za najveću dopuštenu starost očitanja senzora.",
-      "invalid_quiet_hours": "Odaberite valjana i različita vremena početka i završetka vremena tišine."
+      "invalid_quiet_hours": "Odaberite valjana i različita vremena početka i završetka vremena tišine.",
+      "room_search_no_matches": "Nema odgovarajućih opcija"
     },
     "abort": {
       "setup_area_removed": "Neispravno: Sobe za praćenje",

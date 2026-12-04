@@ -25,7 +25,7 @@ capacity = importlib.import_module(PACKAGE + '.pid_fan_capacity')
 occupancy = importlib.import_module(PACKAGE + '.occupancy_policy')
 # These are the already-qualified room facts at the HA input boundary. The
 # actual quiet policy below chooses which configured flag applies to them.
-occupancy.home_presence = lambda *args: ('home', 'qualified_fixture', [])
+occupancy.home_presence = lambda *args, **kwargs: ('home', 'qualified_fixture', [])
 occupancy.controlled_sleep_presence = lambda hass, *args, **kwargs: (
     hass.fixture.manager.plan.get('sleeping'), 'qualified_fixture')
 production.room_presence = lambda hass, *args, **kwargs: (

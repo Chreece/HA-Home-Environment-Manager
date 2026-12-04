@@ -1163,10 +1163,12 @@
         "title": "Area · impostazioni",
         "description": "Area · impostazioni",
         "data": {
-          "edit_room_area": "Dispositivi"
+          "edit_room_area": "Dispositivi",
+          "room_search": "Cerca una stanza"
         },
         "data_description": {
-          "edit_room_area": "Scegliere la stanza monitorata di Home Assistant di cui modificare le impostazioni. La selezione non sposta sensori o dispositivi e non cambia le impostazioni salvate."
+          "edit_room_area": "Scegliere la stanza monitorata di Home Assistant di cui modificare le impostazioni. La selezione non sposta sensori o dispositivi e non cambia le impostazioni salvate.",
+          "room_search": "Invia il modulo per filtrare per nome o ID della stanza. Svuota la ricerca per vedere tutte le stanze."
         }
       },
       "edit_room": {
@@ -1271,7 +1273,8 @@
       "climate_invalid_comfort_adjustment": "Imposta la correzione massima del valore obiettivo di comfort tra 0 e 2,5°C.",
       "climate_proportional_requires_percent": "Il controllo proporzionale richiede un’entità number con unità %, minimo 0, massimo 100 e passo numerico.",
       "invalid_freshness_mode": "Scegli Automatico o Personalizzato per il limite di validità delle letture del sensore.",
-      "invalid_quiet_hours": "Scegli orari di inizio e fine validi e diversi per le ore di silenzio."
+      "invalid_quiet_hours": "Scegli orari di inizio e fine validi e diversi per le ore di silenzio.",
+      "room_search_no_matches": "Nessuna opzione corrispondente"
     },
     "abort": {
       "already_configured": "Home Environment Manager - già configurato.",
@@ -2427,10 +2430,12 @@
         "title": "Area · impostazioni",
         "description": "Area · impostazioni",
         "data": {
-          "edit_room_area": "Dispositivi"
+          "edit_room_area": "Dispositivi",
+          "room_search": "Cerca una stanza"
         },
         "data_description": {
-          "edit_room_area": "Scegliere la stanza monitorata di Home Assistant di cui modificare le impostazioni. La selezione non sposta sensori o dispositivi e non cambia le impostazioni salvate."
+          "edit_room_area": "Scegliere la stanza monitorata di Home Assistant di cui modificare le impostazioni. La selezione non sposta sensori o dispositivi e non cambia le impostazioni salvate.",
+          "room_search": "Invia il modulo per filtrare per nome o ID della stanza. Svuota la ricerca per vedere tutte le stanze."
         }
       },
       "edit_room": {
@@ -2535,7 +2540,8 @@
       "climate_invalid_comfort_adjustment": "Imposta la correzione massima del valore obiettivo di comfort tra 0 e 2,5°C.",
       "climate_proportional_requires_percent": "Il controllo proporzionale richiede un’entità number con unità %, minimo 0, massimo 100 e passo numerico.",
       "invalid_freshness_mode": "Scegli Automatico o Personalizzato per il limite di validità delle letture del sensore.",
-      "invalid_quiet_hours": "Scegli orari di inizio e fine validi e diversi per le ore di silenzio."
+      "invalid_quiet_hours": "Scegli orari di inizio e fine validi e diversi per le ore di silenzio.",
+      "room_search_no_matches": "Nessuna opzione corrispondente"
     },
     "abort": {
       "setup_area_removed": "Non valido: Stanze da monitorare",

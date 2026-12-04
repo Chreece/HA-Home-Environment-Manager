@@ -1163,10 +1163,12 @@
         "title": "Raumeinstellungen",
         "description": "Raumeinstellungen",
         "data": {
-          "edit_room_area": "Raum"
+          "edit_room_area": "Raum",
+          "room_search": "Raum finden"
         },
         "data_description": {
-          "edit_room_area": "Den überwachten Home-Assistant-Raum auswählen, dessen Einstellungen bearbeitet werden sollen. Die Auswahl verschiebt weder Sensoren noch Geräte und ändert keine gespeicherten Einstellungen."
+          "edit_room_area": "Den überwachten Home-Assistant-Raum auswählen, dessen Einstellungen bearbeitet werden sollen. Die Auswahl verschiebt weder Sensoren noch Geräte und ändert keine gespeicherten Einstellungen.",
+          "room_search": "Senden, um nach Raumname oder ID zu filtern. Suche leeren, um alle Räume anzuzeigen."
         }
       },
       "edit_room": {
@@ -1271,7 +1273,8 @@
       "climate_invalid_comfort_adjustment": "Stelle die maximale Anpassung des Komfortsollwerts auf einen Wert zwischen 0 und 2,5°C ein.",
       "climate_proportional_requires_percent": "Die proportionale Regelung benötigt eine number-Entität mit der Einheit %, Minimum 0, Maximum 100 und numerischer Schrittweite.",
       "invalid_freshness_mode": "Wähle Automatisch oder Benutzerdefiniert für das zulässige Alter der Sensorwerte.",
-      "invalid_quiet_hours": "Gültige, unterschiedliche Start- und Endzeiten für die Ruhezeiten wählen."
+      "invalid_quiet_hours": "Gültige, unterschiedliche Start- und Endzeiten für die Ruhezeiten wählen.",
+      "room_search_no_matches": "Keine passenden Optionen"
     },
     "abort": {
       "already_configured": "Home Environment Manager ist bereits eingerichtet.",
@@ -2427,10 +2430,12 @@
         "title": "Raumeinstellungen",
         "description": "Raumeinstellungen",
         "data": {
-          "edit_room_area": "Raum"
+          "edit_room_area": "Raum",
+          "room_search": "Raum finden"
         },
         "data_description": {
-          "edit_room_area": "Den überwachten Home-Assistant-Raum auswählen, dessen Einstellungen bearbeitet werden sollen. Die Auswahl verschiebt weder Sensoren noch Geräte und ändert keine gespeicherten Einstellungen."
+          "edit_room_area": "Den überwachten Home-Assistant-Raum auswählen, dessen Einstellungen bearbeitet werden sollen. Die Auswahl verschiebt weder Sensoren noch Geräte und ändert keine gespeicherten Einstellungen.",
+          "room_search": "Senden, um nach Raumname oder ID zu filtern. Suche leeren, um alle Räume anzuzeigen."
         }
       },
       "edit_room": {
@@ -2535,7 +2540,8 @@
       "climate_invalid_comfort_adjustment": "Stelle die maximale Anpassung des Komfortsollwerts auf einen Wert zwischen 0 und 2,5°C ein.",
       "climate_proportional_requires_percent": "Die proportionale Regelung benötigt eine number-Entität mit der Einheit %, Minimum 0, Maximum 100 und numerischer Schrittweite.",
       "invalid_freshness_mode": "Wähle Automatisch oder Benutzerdefiniert für das zulässige Alter der Sensorwerte.",
-      "invalid_quiet_hours": "Gültige, unterschiedliche Start- und Endzeiten für die Ruhezeiten wählen."
+      "invalid_quiet_hours": "Gültige, unterschiedliche Start- und Endzeiten für die Ruhezeiten wählen.",
+      "room_search_no_matches": "Keine passenden Optionen"
     },
     "abort": {
       "setup_area_removed": "Ungültig: Zu überwachende Räume",

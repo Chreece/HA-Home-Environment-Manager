@@ -209,7 +209,20 @@ def build(check=False, memory_output=None):
             assert key not in keyed or keyed[key] == variants, (source_file, key, 'conflicting translations')
             keyed[key] = variants
     room_text = read(ROOT / '.github/localization/room_overview.json')
+    room_search_terms = (
+        'Find a room',
+        'Submit to filter by room name or ID. Clear the search to see all rooms.',
+    )
+    room_search = parse_rows(DATA / 'room_search_locales.txt', room_search_terms, locales | {'en'})
     for flow in ('config', 'options'):
+        room_step = f'{flow}.step.select_room'
+        for suffix, term in zip(('data.room_search', 'data_description.room_search'), room_search_terms):
+            keyed[f'{room_step}.{suffix}'] = {
+                locale: words[term] for locale, words in room_search.items()
+            }
+        keyed[f'{flow}.error.room_search_no_matches'] = {
+            'en': 'No matching options', **room_text['No matching options'],
+        }
         prefix = f'{flow}.step.setup_general'
         keyed[f'{prefix}.data.show_room_smileys'] = room_text['Show room smileys']
         keyed[f'{prefix}.data_description.show_room_smileys'] = room_text['Show condition faces beside every room name.']

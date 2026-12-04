@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import ast
 import asyncio
+import json
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -37,11 +38,17 @@ assert flow_mixin.bases[0].id == "ReconfigureRoomsMixin", (
 tree = ast.parse(SETUP.read_text(encoding="utf-8"))
 names = ("_room_edit_menu", "async_step_general_settings")
 nodes = [method(tree, "ReconfigureRoomsMixin", name) for name in names]
-ns = {
-    "_locale_menu": lambda language: (
-        "Επιλογή δωματίων", "Γενικές ρυθμίσεις", "Ρυθμίσεις · {area_name}"
-    ),
-}
+# Load the actual locale resolver and search threshold so this contract does
+# not hard-code the production menu helper's return shape.
+nodes[:0] = [
+    node for node in tree.body
+    if (isinstance(node, ast.FunctionDef) and node.name == "_locale_menu")
+    or (isinstance(node, ast.Assign) and any(
+        isinstance(target, ast.Name) and target.id == "ROOM_SEARCH_MIN_OPTIONS"
+        for target in node.targets
+    ))
+]
+ns = {"__file__": str(SETUP), "Path": Path, "json": json}
 exec(compile(ast.Module(body=nodes, type_ignores=[]), str(SETUP), "exec"), ns)
 
 class Options:

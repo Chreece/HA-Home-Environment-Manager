@@ -1163,10 +1163,12 @@
         "title": "Alue · asetukset",
         "description": "Alue · asetukset",
         "data": {
-          "edit_room_area": "Laitteet"
+          "edit_room_area": "Laitteet",
+          "room_search": "Etsi huone"
         },
         "data_description": {
-          "edit_room_area": "Valitse valvottu Home Assistant -huone, jonka asetuksia haluat muokata. Huoneen valinta ei siirrä antureita tai laitteita eikä muuta tallennettuja asetuksia."
+          "edit_room_area": "Valitse valvottu Home Assistant -huone, jonka asetuksia haluat muokata. Huoneen valinta ei siirrä antureita tai laitteita eikä muuta tallennettuja asetuksia.",
+          "room_search": "Suodata huoneen nimen tai tunnuksen mukaan lähettämällä lomake. Näet kaikki huoneet tyhjentämällä haun."
         }
       },
       "edit_room": {
@@ -1271,7 +1273,8 @@
       "climate_invalid_comfort_adjustment": "Aseta mukavuustavoitteen enimmäiskorjaus välille 0–2,5°C.",
       "climate_proportional_requires_percent": "Suhteellinen ohjaus edellyttää number-entiteettiä, jonka yksikkö on %, minimi 0, maksimi 100 ja askel numeerinen.",
       "invalid_freshness_mode": "Valitse anturimittausten enimmäisiäksi Automaattinen tai Mukautettu.",
-      "invalid_quiet_hours": "Valitse kelvolliset, toisistaan poikkeavat hiljaisten tuntien alkamis- ja päättymisajat."
+      "invalid_quiet_hours": "Valitse kelvolliset, toisistaan poikkeavat hiljaisten tuntien alkamis- ja päättymisajat.",
+      "room_search_no_matches": "Ei vastaavia vaihtoehtoja"
     },
     "abort": {
       "already_configured": "Home Environment Manager - on jo määritetty.",
@@ -2427,10 +2430,12 @@
         "title": "Alue · asetukset",
         "description": "Alue · asetukset",
         "data": {
-          "edit_room_area": "Laitteet"
+          "edit_room_area": "Laitteet",
+          "room_search": "Etsi huone"
         },
         "data_description": {
-          "edit_room_area": "Valitse valvottu Home Assistant -huone, jonka asetuksia haluat muokata. Huoneen valinta ei siirrä antureita tai laitteita eikä muuta tallennettuja asetuksia."
+          "edit_room_area": "Valitse valvottu Home Assistant -huone, jonka asetuksia haluat muokata. Huoneen valinta ei siirrä antureita tai laitteita eikä muuta tallennettuja asetuksia.",
+          "room_search": "Suodata huoneen nimen tai tunnuksen mukaan lähettämällä lomake. Näet kaikki huoneet tyhjentämällä haun."
         }
       },
       "edit_room": {
@@ -2535,7 +2540,8 @@
       "climate_invalid_comfort_adjustment": "Aseta mukavuustavoitteen enimmäiskorjaus välille 0–2,5°C.",
       "climate_proportional_requires_percent": "Suhteellinen ohjaus edellyttää number-entiteettiä, jonka yksikkö on %, minimi 0, maksimi 100 ja askel numeerinen.",
       "invalid_freshness_mode": "Valitse anturimittausten enimmäisiäksi Automaattinen tai Mukautettu.",
-      "invalid_quiet_hours": "Valitse kelvolliset, toisistaan poikkeavat hiljaisten tuntien alkamis- ja päättymisajat."
+      "invalid_quiet_hours": "Valitse kelvolliset, toisistaan poikkeavat hiljaisten tuntien alkamis- ja päättymisajat.",
+      "room_search_no_matches": "Ei vastaavia vaihtoehtoja"
     },
     "abort": {
       "setup_area_removed": "Virheellinen: Valvottavat huoneet",

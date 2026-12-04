@@ -539,6 +539,12 @@ def controlled_sleep_presence(
 ) -> tuple[bool | None, str]:
     """One sleep decision for profiles, quiet operation and live write guards."""
     away = home_status == "away"
+    alarm_configured = bool(global_settings.get("wake_alarm_entity")
+                            and global_settings.get("wake_lead_minutes_entity"))
+    if away and alarm_configured and matching_away_overrides(hass, global_settings):
+        # Keep Away's control semantics without ending a real wake episode.
+        # The independent alarm observer checks actual household presence.
+        return False, "verified_home_away_no_sleeping_occupants"
     if away:
         own, reason = False, "verified_home_away_no_sleeping_occupants"
     elif local_sleeping is True:
@@ -569,8 +575,6 @@ def controlled_sleep_presence(
                 own = False if room_status == "unoccupied" else None
                 reason = "room_unoccupied" if own is False else "room_occupancy_source_unknown"
 
-    alarm_configured = bool(global_settings.get("wake_alarm_entity")
-                            and global_settings.get("wake_lead_minutes_entity"))
     if alarm_configured:
         from .wake_alarm import wake_override
         if wake_override(hass, global_settings, "room:" + area, own, now=now) and own is True:

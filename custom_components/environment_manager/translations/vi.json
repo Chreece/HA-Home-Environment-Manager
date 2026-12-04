@@ -1163,10 +1163,12 @@
         "title": "Khu vực · cài đặt",
         "description": "Khu vực · cài đặt",
         "data": {
-          "edit_room_area": "Thiết bị"
+          "edit_room_area": "Thiết bị",
+          "room_search": "Tìm phòng"
         },
         "data_description": {
-          "edit_room_area": "Chọn phòng Home Assistant được theo dõi mà bạn muốn chỉnh sửa cài đặt. Việc chọn phòng không di chuyển cảm biến hay thiết bị và không thay đổi cài đặt đã lưu."
+          "edit_room_area": "Chọn phòng Home Assistant được theo dõi mà bạn muốn chỉnh sửa cài đặt. Việc chọn phòng không di chuyển cảm biến hay thiết bị và không thay đổi cài đặt đã lưu.",
+          "room_search": "Gửi biểu mẫu để lọc theo tên hoặc mã phòng. Xóa nội dung tìm kiếm để xem tất cả phòng."
         }
       },
       "edit_room": {
@@ -1271,7 +1273,8 @@
       "climate_invalid_comfort_adjustment": "Đặt mức điều chỉnh tối đa của mục tiêu tiện nghi trong khoảng từ 0 đến 2,5°C.",
       "climate_proportional_requires_percent": "Điều khiển tỷ lệ yêu cầu thực thể number có đơn vị %, giá trị nhỏ nhất 0, lớn nhất 100 và bước tăng dạng số.",
       "invalid_freshness_mode": "Chọn Tự động hoặc Tùy chỉnh cho giới hạn tuổi của số đo cảm biến.",
-      "invalid_quiet_hours": "Chọn giờ bắt đầu và kết thúc hợp lệ, khác nhau cho giờ yên tĩnh."
+      "invalid_quiet_hours": "Chọn giờ bắt đầu và kết thúc hợp lệ, khác nhau cho giờ yên tĩnh.",
+      "room_search_no_matches": "Không có tùy chọn phù hợp"
     },
     "abort": {
       "already_configured": "Home Environment Manager - đã được cấu hình.",
@@ -2427,10 +2430,12 @@
         "title": "Khu vực · cài đặt",
         "description": "Khu vực · cài đặt",
         "data": {
-          "edit_room_area": "Thiết bị"
+          "edit_room_area": "Thiết bị",
+          "room_search": "Tìm phòng"
         },
         "data_description": {
-          "edit_room_area": "Chọn phòng Home Assistant được theo dõi mà bạn muốn chỉnh sửa cài đặt. Việc chọn phòng không di chuyển cảm biến hay thiết bị và không thay đổi cài đặt đã lưu."
+          "edit_room_area": "Chọn phòng Home Assistant được theo dõi mà bạn muốn chỉnh sửa cài đặt. Việc chọn phòng không di chuyển cảm biến hay thiết bị và không thay đổi cài đặt đã lưu.",
+          "room_search": "Gửi biểu mẫu để lọc theo tên hoặc mã phòng. Xóa nội dung tìm kiếm để xem tất cả phòng."
         }
       },
       "edit_room": {
@@ -2535,7 +2540,8 @@
       "climate_invalid_comfort_adjustment": "Đặt mức điều chỉnh tối đa của mục tiêu tiện nghi trong khoảng từ 0 đến 2,5°C.",
       "climate_proportional_requires_percent": "Điều khiển tỷ lệ yêu cầu thực thể number có đơn vị %, giá trị nhỏ nhất 0, lớn nhất 100 và bước tăng dạng số.",
       "invalid_freshness_mode": "Chọn Tự động hoặc Tùy chỉnh cho giới hạn tuổi của số đo cảm biến.",
-      "invalid_quiet_hours": "Chọn giờ bắt đầu và kết thúc hợp lệ, khác nhau cho giờ yên tĩnh."
+      "invalid_quiet_hours": "Chọn giờ bắt đầu và kết thúc hợp lệ, khác nhau cho giờ yên tĩnh.",
+      "room_search_no_matches": "Không có tùy chọn phù hợp"
     },
     "abort": {
       "setup_area_removed": "Không hợp lệ: Phòng cần giám sát",

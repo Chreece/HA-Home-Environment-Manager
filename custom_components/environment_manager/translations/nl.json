@@ -1163,10 +1163,12 @@
         "title": "Ruimte · instellingen",
         "description": "Ruimte · instellingen",
         "data": {
-          "edit_room_area": "Apparaten"
+          "edit_room_area": "Apparaten",
+          "room_search": "Zoek een kamer"
         },
         "data_description": {
-          "edit_room_area": "Kies de bewaakte Home Assistant-kamer waarvan u de instellingen wilt bewerken. De keuze verplaatst geen sensor of apparaat en verandert geen opgeslagen instellingen."
+          "edit_room_area": "Kies de bewaakte Home Assistant-kamer waarvan u de instellingen wilt bewerken. De keuze verplaatst geen sensor of apparaat en verandert geen opgeslagen instellingen.",
+          "room_search": "Verstuur het formulier om te filteren op kamernaam of ID. Wis de zoekopdracht om alle kamers te zien."
         }
       },
       "edit_room": {
@@ -1271,7 +1273,8 @@
       "climate_invalid_comfort_adjustment": "Stel de maximale aanpassing van de comfortdoelwaarde in tussen 0 en 2,5°C.",
       "climate_proportional_requires_percent": "Proportionele regeling vereist een number-entiteit met eenheid %, minimum 0, maximum 100 en een numerieke stapgrootte.",
       "invalid_freshness_mode": "Kies Automatisch of Aangepast voor de maximale ouderdom van sensormetingen.",
-      "invalid_quiet_hours": "Kies geldige, verschillende begin- en eindtijden voor de stille uren."
+      "invalid_quiet_hours": "Kies geldige, verschillende begin- en eindtijden voor de stille uren.",
+      "room_search_no_matches": "Geen overeenkomende opties"
     },
     "abort": {
       "already_configured": "Home Environment Manager - al ingesteld.",
@@ -2427,10 +2430,12 @@
         "title": "Ruimte · instellingen",
         "description": "Ruimte · instellingen",
         "data": {
-          "edit_room_area": "Apparaten"
+          "edit_room_area": "Apparaten",
+          "room_search": "Zoek een kamer"
         },
         "data_description": {
-          "edit_room_area": "Kies de bewaakte Home Assistant-kamer waarvan u de instellingen wilt bewerken. De keuze verplaatst geen sensor of apparaat en verandert geen opgeslagen instellingen."
+          "edit_room_area": "Kies de bewaakte Home Assistant-kamer waarvan u de instellingen wilt bewerken. De keuze verplaatst geen sensor of apparaat en verandert geen opgeslagen instellingen.",
+          "room_search": "Verstuur het formulier om te filteren op kamernaam of ID. Wis de zoekopdracht om alle kamers te zien."
         }
       },
       "edit_room": {
@@ -2535,7 +2540,8 @@
       "climate_invalid_comfort_adjustment": "Stel de maximale aanpassing van de comfortdoelwaarde in tussen 0 en 2,5°C.",
       "climate_proportional_requires_percent": "Proportionele regeling vereist een number-entiteit met eenheid %, minimum 0, maximum 100 en een numerieke stapgrootte.",
       "invalid_freshness_mode": "Kies Automatisch of Aangepast voor de maximale ouderdom van sensormetingen.",
-      "invalid_quiet_hours": "Kies geldige, verschillende begin- en eindtijden voor de stille uren."
+      "invalid_quiet_hours": "Kies geldige, verschillende begin- en eindtijden voor de stille uren.",
+      "room_search_no_matches": "Geen overeenkomende opties"
     },
     "abort": {
       "setup_area_removed": "Ongeldig: Te bewaken kamers",

@@ -1163,10 +1163,12 @@
         "title": "Oblast · nastavení",
         "description": "Oblast · nastavení",
         "data": {
-          "edit_room_area": "Zařízení"
+          "edit_room_area": "Zařízení",
+          "room_search": "Najít místnost"
         },
         "data_description": {
-          "edit_room_area": "Vyberte sledovanou místnost Home Assistant, jejíž nastavení chcete upravit. Výběr místnosti nepřesouvá žádný senzor ani zařízení a nemění uložené nastavení."
+          "edit_room_area": "Vyberte sledovanou místnost Home Assistant, jejíž nastavení chcete upravit. Výběr místnosti nepřesouvá žádný senzor ani zařízení a nemění uložené nastavení.",
+          "room_search": "Odešlete pro filtrování podle názvu nebo ID místnosti. Vymazáním hledání zobrazíte všechny místnosti."
         }
       },
       "edit_room": {
@@ -1271,7 +1273,8 @@
       "climate_invalid_comfort_adjustment": "Nastavte maximální úpravu cílové komfortní teploty mezi 0 a 2,5°C.",
       "climate_proportional_requires_percent": "Proporcionální řízení vyžaduje entitu number s jednotkou %, minimem 0, maximem 100 a číselným krokem.",
       "invalid_freshness_mode": "Pro maximální stáří údajů čidla vyberte Automaticky nebo Vlastní.",
-      "invalid_quiet_hours": "Zvolte platné a rozdílné časy začátku a konce doby klidu."
+      "invalid_quiet_hours": "Zvolte platné a rozdílné časy začátku a konce doby klidu.",
+      "room_search_no_matches": "Žádné odpovídající možnosti"
     },
     "abort": {
       "already_configured": "Home Environment Manager - již nastaveno.",
@@ -2427,10 +2430,12 @@
         "title": "Oblast · nastavení",
         "description": "Oblast · nastavení",
         "data": {
-          "edit_room_area": "Zařízení"
+          "edit_room_area": "Zařízení",
+          "room_search": "Najít místnost"
         },
         "data_description": {
-          "edit_room_area": "Vyberte sledovanou místnost Home Assistant, jejíž nastavení chcete upravit. Výběr místnosti nepřesouvá žádný senzor ani zařízení a nemění uložené nastavení."
+          "edit_room_area": "Vyberte sledovanou místnost Home Assistant, jejíž nastavení chcete upravit. Výběr místnosti nepřesouvá žádný senzor ani zařízení a nemění uložené nastavení.",
+          "room_search": "Odešlete pro filtrování podle názvu nebo ID místnosti. Vymazáním hledání zobrazíte všechny místnosti."
         }
       },
       "edit_room": {
@@ -2535,7 +2540,8 @@
       "climate_invalid_comfort_adjustment": "Nastavte maximální úpravu cílové komfortní teploty mezi 0 a 2,5°C.",
       "climate_proportional_requires_percent": "Proporcionální řízení vyžaduje entitu number s jednotkou %, minimem 0, maximem 100 a číselným krokem.",
       "invalid_freshness_mode": "Pro maximální stáří údajů čidla vyberte Automaticky nebo Vlastní.",
-      "invalid_quiet_hours": "Zvolte platné a rozdílné časy začátku a konce doby klidu."
+      "invalid_quiet_hours": "Zvolte platné a rozdílné časy začátku a konce doby klidu.",
+      "room_search_no_matches": "Žádné odpovídající možnosti"
     },
     "abort": {
       "setup_area_removed": "Neplatné: Sledované místnosti",

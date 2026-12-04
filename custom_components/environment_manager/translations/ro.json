@@ -1163,10 +1163,12 @@
         "title": "Zonă · setări",
         "description": "Zonă · setări",
         "data": {
-          "edit_room_area": "Dispozitive"
+          "edit_room_area": "Dispozitive",
+          "room_search": "Găsește o cameră"
         },
         "data_description": {
-          "edit_room_area": "Alegeți camera monitorizată Home Assistant ale cărei setări doriți să le editați. Selectarea nu mută senzori sau dispozitive și nu schimbă setările salvate."
+          "edit_room_area": "Alegeți camera monitorizată Home Assistant ale cărei setări doriți să le editați. Selectarea nu mută senzori sau dispozitive și nu schimbă setările salvate.",
+          "room_search": "Trimite formularul pentru a filtra după numele sau ID-ul camerei. Golește căutarea pentru a vedea toate camerele."
         }
       },
       "edit_room": {
@@ -1271,7 +1273,8 @@
       "climate_invalid_comfort_adjustment": "Setați ajustarea maximă a țintei de confort între 0 și 2,5°C.",
       "climate_proportional_requires_percent": "Controlul proporțional necesită o entitate number cu unitatea %, minimum 0, maximum 100 și pas numeric.",
       "invalid_freshness_mode": "Alegeți Automat sau Personalizat pentru limita de vechime a măsurătorilor senzorului.",
-      "invalid_quiet_hours": "Alegeți ore valide și diferite de început și sfârșit pentru orele de liniște."
+      "invalid_quiet_hours": "Alegeți ore valide și diferite de început și sfârșit pentru orele de liniște.",
+      "room_search_no_matches": "Nicio opțiune corespunzătoare"
     },
     "abort": {
       "already_configured": "Home Environment Manager - deja configurat.",
@@ -2427,10 +2430,12 @@
         "title": "Zonă · setări",
         "description": "Zonă · setări",
         "data": {
-          "edit_room_area": "Dispozitive"
+          "edit_room_area": "Dispozitive",
+          "room_search": "Găsește o cameră"
         },
         "data_description": {
-          "edit_room_area": "Alegeți camera monitorizată Home Assistant ale cărei setări doriți să le editați. Selectarea nu mută senzori sau dispozitive și nu schimbă setările salvate."
+          "edit_room_area": "Alegeți camera monitorizată Home Assistant ale cărei setări doriți să le editați. Selectarea nu mută senzori sau dispozitive și nu schimbă setările salvate.",
+          "room_search": "Trimite formularul pentru a filtra după numele sau ID-ul camerei. Golește căutarea pentru a vedea toate camerele."
         }
       },
       "edit_room": {
@@ -2535,7 +2540,8 @@
       "climate_invalid_comfort_adjustment": "Setați ajustarea maximă a țintei de confort între 0 și 2,5°C.",
       "climate_proportional_requires_percent": "Controlul proporțional necesită o entitate number cu unitatea %, minimum 0, maximum 100 și pas numeric.",
       "invalid_freshness_mode": "Alegeți Automat sau Personalizat pentru limita de vechime a măsurătorilor senzorului.",
-      "invalid_quiet_hours": "Alegeți ore valide și diferite de început și sfârșit pentru orele de liniște."
+      "invalid_quiet_hours": "Alegeți ore valide și diferite de început și sfârșit pentru orele de liniște.",
+      "room_search_no_matches": "Nicio opțiune corespunzătoare"
     },
     "abort": {
       "setup_area_removed": "Invalid: Camere de monitorizat",

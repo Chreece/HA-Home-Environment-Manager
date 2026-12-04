@@ -1163,10 +1163,12 @@
         "title": "Area · pengaturan",
         "description": "Area · pengaturan",
         "data": {
-          "edit_room_area": "Perangkat"
+          "edit_room_area": "Perangkat",
+          "room_search": "Cari ruangan"
         },
         "data_description": {
-          "edit_room_area": "Pilih ruangan Home Assistant yang dipantau untuk mengedit pengaturannya. Memilih ruangan tidak memindahkan sensor atau perangkat dan tidak mengubah pengaturan tersimpan."
+          "edit_room_area": "Pilih ruangan Home Assistant yang dipantau untuk mengedit pengaturannya. Memilih ruangan tidak memindahkan sensor atau perangkat dan tidak mengubah pengaturan tersimpan.",
+          "room_search": "Kirim formulir untuk memfilter berdasarkan nama atau ID ruangan. Kosongkan pencarian untuk melihat semua ruangan."
         }
       },
       "edit_room": {
@@ -1271,7 +1273,8 @@
       "climate_invalid_comfort_adjustment": "Atur penyesuaian maksimum target kenyamanan antara 0 dan 2,5°C.",
       "climate_proportional_requires_percent": "Kontrol proporsional memerlukan entitas number dengan satuan %, minimum 0, maksimum 100, dan langkah numerik.",
       "invalid_freshness_mode": "Pilih Otomatis atau Kustom untuk batas usia pembacaan sensor.",
-      "invalid_quiet_hours": "Pilih waktu mulai dan berakhir yang valid dan berbeda untuk jam tenang."
+      "invalid_quiet_hours": "Pilih waktu mulai dan berakhir yang valid dan berbeda untuk jam tenang.",
+      "room_search_no_matches": "Tidak ada opsi yang cocok"
     },
     "abort": {
       "already_configured": "Home Environment Manager - sudah dikonfigurasi.",
@@ -2427,10 +2430,12 @@
         "title": "Area · pengaturan",
         "description": "Area · pengaturan",
         "data": {
-          "edit_room_area": "Perangkat"
+          "edit_room_area": "Perangkat",
+          "room_search": "Cari ruangan"
         },
         "data_description": {
-          "edit_room_area": "Pilih ruangan Home Assistant yang dipantau untuk mengedit pengaturannya. Memilih ruangan tidak memindahkan sensor atau perangkat dan tidak mengubah pengaturan tersimpan."
+          "edit_room_area": "Pilih ruangan Home Assistant yang dipantau untuk mengedit pengaturannya. Memilih ruangan tidak memindahkan sensor atau perangkat dan tidak mengubah pengaturan tersimpan.",
+          "room_search": "Kirim formulir untuk memfilter berdasarkan nama atau ID ruangan. Kosongkan pencarian untuk melihat semua ruangan."
         }
       },
       "edit_room": {
@@ -2535,7 +2540,8 @@
       "climate_invalid_comfort_adjustment": "Atur penyesuaian maksimum target kenyamanan antara 0 dan 2,5°C.",
       "climate_proportional_requires_percent": "Kontrol proporsional memerlukan entitas number dengan satuan %, minimum 0, maksimum 100, dan langkah numerik.",
       "invalid_freshness_mode": "Pilih Otomatis atau Kustom untuk batas usia pembacaan sensor.",
-      "invalid_quiet_hours": "Pilih waktu mulai dan berakhir yang valid dan berbeda untuk jam tenang."
+      "invalid_quiet_hours": "Pilih waktu mulai dan berakhir yang valid dan berbeda untuk jam tenang.",
+      "room_search_no_matches": "Tidak ada opsi yang cocok"
     },
     "abort": {
       "setup_area_removed": "Tidak valid: Ruangan untuk dipantau",

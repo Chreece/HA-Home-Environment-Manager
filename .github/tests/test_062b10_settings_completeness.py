@@ -109,7 +109,8 @@ def check_options(browser):
      if(data?.next_step_id==='choose_rooms'){
        flow.kind='rooms';return {type:'form',step_id:'setup_rooms',flow_id:id,
          data_schema:[{name:'areas',default:window.chosenRooms||['room0'],selector:{select:{multiple:true,options:[
-           {value:'room0',label:'Room 0'},{value:'room1',label:'Room 1'}]}}}]};
+           {value:'room0',label:'Room 0'},{value:'room1',label:'Room 1'},
+           ...Array.from({length:5},(_,i)=>({value:'spare'+i,label:'Spare '+i}))]}}}]};
      }
      if(flow.kind==='home'){
        if((data.general_wake_alarm_entity!=='none') !== (data.general_wake_lead_minutes_entity!=='none'))throw Error('Invalid');
@@ -173,6 +174,9 @@ def check_options(browser):
  expect(manage).to_be_visible()
  assert page.evaluate('flowWrites.filter(x=>x.data?.next_step_id==="choose_rooms").length')==before_rooms+1
  assert page.evaluate('card._homeSettingsDialog128.node.querySelector("[data-hem-home-status128]")?.getAttribute("role")')!='alert'
+ manage.get_by_role('searchbox').fill('Room 1')
+ assert manage.locator('[data-room-member-b10]').filter(visible=True).count()==1
+ expect(manage.locator('[data-room-member-b10="room0"]')).to_be_checked()
  manage.locator('[data-room-member-b10="room1"]').check()
  manage.locator('[data-settings-save-room-b10]').click()
  page.wait_for_function('Array.isArray(window.chosenRooms)')

@@ -1163,10 +1163,12 @@
         "title": "Área · configurações",
         "description": "Área · configurações",
         "data": {
-          "edit_room_area": "Dispositivos"
+          "edit_room_area": "Dispositivos",
+          "room_search": "Buscar cômodo"
         },
         "data_description": {
-          "edit_room_area": "Escolha o cômodo monitorado do Home Assistant cujas configurações deseja editar. A seleção não move sensores nem dispositivos e não altera as configurações salvas."
+          "edit_room_area": "Escolha o cômodo monitorado do Home Assistant cujas configurações deseja editar. A seleção não move sensores nem dispositivos e não altera as configurações salvas.",
+          "room_search": "Envie o formulário para filtrar por nome ou ID do cômodo. Limpe a busca para ver todos os cômodos."
         }
       },
       "edit_room": {
@@ -1271,7 +1273,8 @@
       "climate_invalid_comfort_adjustment": "Defina o ajuste máximo da temperatura de conforto entre 0 e 2,5°C.",
       "climate_proportional_requires_percent": "O controle proporcional exige uma entidade number com unidade %, mínimo 0, máximo 100 e incremento numérico.",
       "invalid_freshness_mode": "Escolha Automático ou Personalizado para o limite de validade das leituras do sensor.",
-      "invalid_quiet_hours": "Escolha horas de início e término válidas e diferentes para o horário de silêncio."
+      "invalid_quiet_hours": "Escolha horas de início e término válidas e diferentes para o horário de silêncio.",
+      "room_search_no_matches": "Nenhuma opção correspondente"
     },
     "abort": {
       "already_configured": "Home Environment Manager - já configurado.",
@@ -2427,10 +2430,12 @@
         "title": "Área · configurações",
         "description": "Área · configurações",
         "data": {
-          "edit_room_area": "Dispositivos"
+          "edit_room_area": "Dispositivos",
+          "room_search": "Buscar cômodo"
         },
         "data_description": {
-          "edit_room_area": "Escolha o cômodo monitorado do Home Assistant cujas configurações deseja editar. A seleção não move sensores nem dispositivos e não altera as configurações salvas."
+          "edit_room_area": "Escolha o cômodo monitorado do Home Assistant cujas configurações deseja editar. A seleção não move sensores nem dispositivos e não altera as configurações salvas.",
+          "room_search": "Envie o formulário para filtrar por nome ou ID do cômodo. Limpe a busca para ver todos os cômodos."
         }
       },
       "edit_room": {
@@ -2535,7 +2540,8 @@
       "climate_invalid_comfort_adjustment": "Defina o ajuste máximo da temperatura de conforto entre 0 e 2,5°C.",
       "climate_proportional_requires_percent": "O controle proporcional exige uma entidade number com unidade %, mínimo 0, máximo 100 e incremento numérico.",
       "invalid_freshness_mode": "Escolha Automático ou Personalizado para o limite de validade das leituras do sensor.",
-      "invalid_quiet_hours": "Escolha horas de início e término válidas e diferentes para o horário de silêncio."
+      "invalid_quiet_hours": "Escolha horas de início e término válidas e diferentes para o horário de silêncio.",
+      "room_search_no_matches": "Nenhuma opção correspondente"
     },
     "abort": {
       "setup_area_removed": "Inválido: Ambientes para monitorar",
