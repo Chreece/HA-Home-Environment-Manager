@@ -8306,8 +8306,13 @@ class EquipmentRuntime:
                 # A selected PID method is not necessarily energizing the device:
                 # expose duty-cycle idle vs ordinary deadband, without changing a
                 # single actuator command, timer, protection, or ownership decision.
+                # A fan PID can request zero output even with a valid PM2.5
+                # or CO2 value above its control threshold (e.g. zero gains).
+                # Reporting a satisfied target would contradict that sample.
+                # This distinction is presentation only, not a start request.
+                air_target_exceeded = metric in ("co2", "pm25") and error > 0
                 status = ("pid_output_inactive" if cfg["control_mode"] == "pid"
-                          and demand is not None and demand > 0
+                          and demand is not None and (demand > 0 or air_target_exceeded)
                           else "within_target_band")
             self._status(
                 spec, status, demand_percent=demand,

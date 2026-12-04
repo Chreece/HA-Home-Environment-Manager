@@ -152,6 +152,20 @@ class ReadinessTests(unittest.IsolatedAsyncioTestCase):
 
 
 class LowDutyEvidenceTests(unittest.IsolatedAsyncioTestCase):
+    async def test_only_a_live_scheduled_binary_boundary_is_reported_as_next_evaluation(self):
+        d = Driver()
+        r = d.r
+        await d.at(0)
+        await d.at(60)
+        self.assertEqual(r.status['status'], 'controlling')
+        deadline = next(iter(r._pid_pwm_wakeups.values()))[0]
+        self.assertAlmostEqual(deadline, d.origin + 144.)
+        before = deepcopy((r.records, r.statuses, r.calls, r.persisted))
+        self.assertEqual(attributes(r)['pid_pwm_next_evaluation_at'], deadline)
+        self.assertEqual(before, (r.records, r.statuses, r.calls, r.persisted))
+        await d.at(61, measured=21.)
+        self.assertIsNone(attributes(r)['pid_pwm_next_evaluation_at'])
+
     async def test_completed_4_9_percent_pulse_has_visible_bounded_rest_and_deadline(self):
         d = Driver(measured=20.6, kp=12.25)
         r = d.r

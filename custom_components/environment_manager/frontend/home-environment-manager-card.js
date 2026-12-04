@@ -2115,6 +2115,8 @@
           state.attributes.readiness_until,state.attributes.readiness_remaining_seconds,
           state.attributes.readiness_source_entity_ids,state.attributes.unavailable_source_entity_ids,
           state.attributes.pid_pwm_state,state.attributes.pid_pwm_next_window_at,
+          state.attributes.pid_pwm_next_evaluation_at,
+          state.attributes.native_minimum_on_until,state.attributes.native_minimum_off_until,
           state.attributes.pid_pwm_next_window_seconds,state.attributes.pid_pwm_wait_reason,
           state.attributes.pid_pwm_effective_cycle_seconds,state.attributes.native_operating_limits,
           state.attributes.pid_pwm_last_confirmed_on_at,state.attributes.pid_pwm_last_confirmed_off_at,
@@ -3893,6 +3895,25 @@
     const countdown=(until,remaining)=>numeric(until)&&until>0?Math.max(0,Math.ceil(until-Date.now()/1000)):
       numeric(remaining)&&remaining>=0?Math.ceil(remaining):null;
     const duration=seconds=>controllerDuration(seconds,this._language());
+    const deadlinePresentation=(until,detailLabel,detailExpired)=>{
+      if(!numeric(until)||until<=Date.now()/1000)return null;
+      const current=this._controllerStatusLabel(status),time=duration(countdown(until));
+      const detail=detailLabel+': '+time;
+      return {label:current+' · '+time,waiting:false,evidence:[detail],
+        clock:{until,before:current+' · ',expired:current,detail,
+          detailPrefix:detailLabel+': ',detailExpired:detailExpired||current}};
+    };
+    if(status==='minimum_on_hold'||status==='minimum_off_hold'){
+      const on=status==='minimum_on_hold',key=on?'minimum_on_until':'minimum_off_until';
+      const native='native_'+key;
+      const until=Object.hasOwn(d,native)?d[native]:c.status===status?c[key]:null;
+      return deadlinePresentation(until,on?text.minimumOn:text.minimumOff);
+    }
+    if(status==='controlling'){
+      const key='pid_pwm_next_evaluation_at';
+      const until=Object.hasOwn(d,key)?d[key]:c.status===status?c[key]:null;
+      return deadlinePresentation(until,text.pidDue,text.pidDue);
+    }
     if(['startup_warmup','native_device_stabilizing','waiting_for_physical_device'].includes(status)) {
       const clock=clockSource('readiness_until','readiness_remaining_seconds');
       const until=clock.readiness_until,seconds=countdown(until,clock.readiness_remaining_seconds);
@@ -3927,7 +3948,12 @@
       ]};
     }
     if(status!=='pid_output_inactive') return null;
-    const phase=get('pid_pwm_state');
+    const phaseSource=clockSource('pid_pwm_state','demand_percent');
+    // Native proportional/staged fans can have evaluated zero PID effort
+    // without any PWM phase or pending pulse. Use only reported effort here.
+    const phase=phaseSource.pid_pwm_state??(
+      ['pm25','co2'].includes(phaseSource.pid_control_metric)&&phaseSource.demand_percent===0
+        ?'zero_demand':null);
     if(!['off_window','demand_below_minimum_safe_pulse','zero_demand'].includes(phase)) return null;
     const evidence=[];
     if(numeric(get('demand_percent')))evidence.push(text.demand+': '+this._format(get('demand_percent'),1)+'%');
@@ -3988,7 +4014,9 @@
     const reportedReason=d.status_reason_code || c.reason;
     const statusReason=qualified && !surfaceTarget && status!=='within_target_band' &&
       reportedReason==='within_target_band'?null:reportedReason;
-    const timing=surfaceTarget&&mold.target_ready!==true?null:this._controllerTiming8(entry,status);
+    // A missing model target must not suppress a separately verified hardware dwell.
+    const timing=surfaceTarget&&mold.target_ready!==true&&
+      !['minimum_on_hold','minimum_off_hold'].includes(status)?null:this._controllerTiming8(entry,status);
     const evidence=[];
     const targetLabel=hemTextB8('HEM target',this._language());
     const profile=a.effective_preset||a.active_profile||d.effective_preset;
@@ -4025,14 +4053,14 @@
     return seconds>=60?number(Math.floor(seconds/60))+' min'+(seconds%60?' '+number(seconds%60)+' s':''):
       number(seconds)+' s';
   }
-  function countdownMarkup(clock,language,initial,before='',after=clock?.after||'',expired=clock?.expired||''){
+  function countdownMarkup(clock,language,initial,before=clock?.before||'',after=clock?.after||'',expired=clock?.expired||''){
     if(!Number.isFinite(clock?.until)||clock.until<=0)return escape(initial);
     if(clock.until<=Date.now()/1000)initial=expired;
     return '<hem-controller-countdown lang="'+escape(language)+'" until="'+clock.until+'" before="'+escape(before)+
       '" after="'+escape(after)+'" expired="'+escape(expired)+'" aria-live="off">'+escape(initial)+'</hem-controller-countdown>';
   }
   function timingEvidence(value,clock,language){
-    return value===clock?.detail?countdownMarkup(clock,language,value,clock.detailPrefix,'',clock.expired):escape(value);
+    return value===clock?.detail?countdownMarkup(clock,language,value,clock.detailPrefix,'',clock.detailExpired??clock.expired):escape(value);
   }
   proto65._deviceSummary65 = function(entry) {
     const a=entry.climate.attributes || {}, d=entry.statusInfo?.state?.attributes || {};
@@ -4477,13 +4505,7 @@
     const t=CARD65[this._language()]?.text || CARD65.en.text;
     const presentation=this._controllerPresentation7(entry);
     const id=entry.entityId, state=presentation.status;
-    const untilKey=state==='minimum_on_hold'?'native_minimum_on_until':
-      state==='minimum_off_hold'?'native_minimum_off_until':null;
-    const until=Number(untilKey?d[untilKey]:NaN);
-    const held=!!untilKey && Number.isFinite(until) &&
-      until>0 && until>Date.now()/1000;
-    const untilLabel=held?' · '+controllerDuration(Math.ceil(until-Date.now()/1000),this._language()):'';
-    const label=presentation.label+untilLabel;
+    const label=presentation.label;
     const tone=presentation.waiting?'neutral':/(paused|hold|unavailable|unknown|failed|error|blocked|inactive|missing|mold_above_limit)/.test(
       String(state))?'warn':/^(controlling|ready|within_target_band|manual)$/.test(
       String(state))?'good':'neutral';
@@ -4513,12 +4535,12 @@
     if (toggle && windowState.status && windowState.status!=='window_closed_ready')
       info.push('<div>'+escape(this._l66('windowSwitch'))+': '+
         escape(this._controllerStatusLabel(windowState.status))+'</div>');
-    const clock=held?{until,after:'',expired:presentation.label}:presentation.clock;
+    const clock=presentation.clock;
     const badgeIcon=tone==='warn'?'mdi:alert-circle-outline':'mdi:check-circle-outline';
     const timed=Number.isFinite(clock?.until)&&clock.until>0;
     const badge=timed?
       '<span class="hem-status-pill76 hem-tone-'+escape(tone)+'"><ha-icon icon="'+badgeIcon+'"></ha-icon><span>'+
-        countdownMarkup(clock,this._language(),label,held?presentation.label+' · ':'')+'</span></span>':badge76(
+        countdownMarkup(clock,this._language(),label)+'</span></span>':badge76(
       badgeIcon,label,tone
     );
     let chips='<div class="hem-device-state76" role="status"'+(timed?' aria-live="off"':'')+'>'+badge;
@@ -5878,10 +5900,16 @@
       const airReadings=feedback.filter(key=>['pm25','aqi','co2'].includes(key)).map(key=>{
         const [short,icon,unit]=_airMetric89[key];
         const air=safeArray(room?.readings).find(r=>r.metric===key && r.available===true && Number.isFinite(r.value));
-        const value=Number.isFinite(measurements[key])?measurements[key]:air?.value;
-        const suffix=air?.unit||unit||short;
-        if(!Number.isFinite(value) && !Number.isFinite(goals[key]))return '';
-        return metric(icon,Number.isFinite(value)?fmt(value,' '+suffix):'—',short,'neutral')+
+        const hasControlTarget=Number.isFinite(goals[key]);
+        const controlValue=Number.isFinite(measurements[key]);
+        // A room reading can inform the room overview, but is not evidence
+        // that this controller used it for a displayed control threshold.
+        const value=controlValue?measurements[key]:hasControlTarget?null:air?.value;
+        const suffix=(controlValue||hasControlTarget)?unit||short:air?.unit||unit||short;
+        if(!Number.isFinite(value) && !hasControlTarget)return '';
+        const label=hasControlTarget?hemTextB8('Control measurement',this._language())+
+          ' · '+short+(controlValue?'':' · '+this._t('missing')):short;
+        return metric(icon,Number.isFinite(value)?fmt(value,' '+suffix):'—',label,'neutral')+
           target(key,' '+suffix);
       }).join('');
       const percentage=observedNative?.attributes?.percentage;

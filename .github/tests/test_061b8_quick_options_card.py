@@ -327,6 +327,56 @@ test('PID rest explains confirmed prior pulse and live target; infeasible demand
   d.status_code='manual';refresh(card,states);view=card._controllerPresentation7(entries(card)[0]);
   assert.equal(view.waiting,false);assert.ok(!view.evidence.some(row=>row.includes('previous ON pulse')));
 });
+test('fan shows only verified dwell and PWM evaluation deadlines from its own controller',()=>{
+  const card=setup(),states=clone(card._hass.states),id='sensor.control_0_2';
+  const d=states[id].attributes,c=states['climate.managed_0_2'].attributes;
+  const fan=()=>entries(card).find(entry=>entry.entityId==='climate.managed_0_2');
+  const view=()=>card._controllerPresentation7(fan());
+  for(const phase of ['on','off']){
+    const status='minimum_'+phase+'_hold',until='minimum_'+phase+'_until';
+    d.status_code=status;d['native_'+until]=1800000030;
+    c.controller_status={status,[until]:1800000090};
+    refresh(card,states);
+    assert.equal(view().clock?.until,1800000030);
+    assert.ok(view().label.endsWith('30 s'));
+    assert.ok(card._deviceInfoScoped126(fan()).includes('until="1800000030"'));
+    const signature=card._controllerSignature();
+    d['native_'+until]=1800000045;refresh(card,states);
+    assert.notEqual(card._controllerSignature(),signature,'A changed deadline must retire the old badge');
+    d['native_'+until]=null;refresh(card,states);
+    assert.equal(view().clock,undefined,'An explicit clear cannot resurrect stale embedded data');
+    delete d['native_'+until];refresh(card,states);
+    assert.equal(view().clock?.until,1800000090,'Embedded controller status remains a valid fallback');
+    d['native_'+until]=1799999990;refresh(card,states);
+    assert.equal(view().clock,undefined,'Expired dwell leaves the controller status without a clock');
+  }
+  Object.assign(d,{status_code:'controlling',pid_pwm_state:'on_window',
+    pid_pwm_next_evaluation_at:1800000040,pid_pwm_next_window_at:1800000000});
+  refresh(card,states);
+  assert.equal(view().clock?.until,1800000040);
+  assert.ok(view().label.endsWith('40 s'));
+  const signature=card._controllerSignature();
+  d.pid_pwm_next_evaluation_at=1800000049;refresh(card,states);
+  assert.notEqual(card._controllerSignature(),signature);
+  Object.assign(d,{pid_pwm_next_evaluation_at:null,pid_pwm_state:null,pid_pwm_next_window_at:null,
+    pid_control_metric:'pm25',demand_percent:1.15568794298172});
+  refresh(card,states);
+  assert.equal(view().clock,undefined);
+  Object.assign(d,{status_code:'pid_output_inactive',pid_pwm_state:'off_window',
+    pid_pwm_next_window_at:1800000050});
+  refresh(card,states);
+  assert.equal(view().label,'50 s · PID · Next eligible window');
+  Object.assign(d,{status_code:'within_target_band',pid_pwm_state:null,pid_pwm_next_window_at:null,
+    pid_pwm_phase_seconds:60,pid_pwm_cycle_seconds:600});
+  refresh(card,states);
+  assert.equal(view().clock,undefined,'Nominal cycle configuration must not create a fan deadline');
+  Object.assign(d,{status_code:'pid_output_inactive',pid_control_metric:'pm25',
+    pid_control_target:10,pid_control_measurement:31,demand_percent:0});
+  refresh(card,states);
+  assert.equal(view().label,'PID · No output demand');
+  assert.equal(view().clock,undefined);
+  assert.ok(view().evidence.some(row=>row.includes('31 µg/m³')));
+});
 test('exhausted native targets are informational; actual telemetry and independent power waits stay truthful',()=>{
   for(const locale of ['en','el','de'])for(const service of ['set_humidity','set_temperature']){
     const card=setup(locale),states=clone(supplied.targetFixtures[locale][service]);refresh(card,states);
@@ -566,6 +616,29 @@ def browser_checks():
             page.wait_for_function('secondsClocks.size===0')
             assert page.evaluate('calls.length') == 0
             page.evaluate('wallTime-=30')
+
+            # A fan uses the same live clock for native dwell as the heater's
+            # PWM wait, including in its scoped info popup.
+            fan_clocks = fixture()
+            fan_timing = fan_clocks['sensor.control_0_2']['attributes']
+            fan_timing.update(status_code='minimum_off_hold', native_minimum_off_until=NOW + 45)
+            fan_clocks['sensor.control_0_0']['attributes'].update(status_code='within_target_band')
+            page.evaluate("s=>refresh8(s)", fan_clocks)
+            fan_badge = device(2).locator('.hem-device-state76 > .hem-status-pill76 hem-controller-countdown')
+            fan_badge.scroll_into_view_if_needed()
+            expect(fan_badge).to_contain_text('45 s')
+            device(2).locator('[data-detail-id="device-info:climate.managed_0_2"] > summary').click()
+            fan_popup_clock = page.locator('.hem-floating-info87 hem-controller-countdown')
+            expect(fan_popup_clock).to_have_text('Minimum OFF: 45 s')
+            page.evaluate('wallTime+=7')
+            expect(fan_popup_clock).to_have_text('Minimum OFF: 38 s')
+            assert page.evaluate('secondsClocks.size===1 && calls.length===0')
+            close_help()
+            fan_timing.update(status_code='within_target_band', native_minimum_off_until=None)
+            page.evaluate("s=>refresh8(s)", fan_clocks)
+            expect(fan_badge).to_have_count(0)
+            page.wait_for_function('secondsClocks.size===0')
+            page.evaluate('wallTime-=7')
 
             for language in ("en", "el", "de"):
                 states = fixture(language)

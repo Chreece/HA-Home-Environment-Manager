@@ -77,6 +77,15 @@ class ControllerStatusSensor(EquipmentEntity, SensorEntity):
         now = runtime.clock()
         readiness_until = finite(observed.get("readiness_until"), 0, 1e13)
         next_window_at = finite(observed.get("pid_pwm_next_window_at"), 0, 1e13)
+        next_evaluation_at = None
+        if observed.get("status") == "controlling" and observed.get("pid_pwm_state") == "on_window":
+            # Report only an existing binary PWM callback, not a nominal
+            # period or an estimated switch time for native variable output.
+            wake = getattr(runtime, "_pid_pwm_wakeups", {}).get(self._spec.identifier)
+            if wake is not None and not wake[1].cancelled():
+                deadline = finite(wake[0], 0, 1e13)
+                if deadline is not None and deadline > now:
+                    next_evaluation_at = deadline
         try:
             limits = (equipment.timing(self._manager, self._spec, native_cap)
                       if native_cap is not None else None)
@@ -305,6 +314,7 @@ class ControllerStatusSensor(EquipmentEntity, SensorEntity):
                 "pid_pwm_next_window_seconds") if next_window_at is None
                 else round(max(0, next_window_at - now), 1),
             "pid_pwm_next_window_at": next_window_at,
+            "pid_pwm_next_evaluation_at": next_evaluation_at,
             "pid_pwm_wait_reason": observed.get("pid_pwm_wait_reason"),
             "pid_pwm_last_confirmed_on_at": observed.get("pid_pwm_last_confirmed_on_at"),
             "pid_pwm_last_confirmed_off_at": observed.get("pid_pwm_last_confirmed_off_at"),
