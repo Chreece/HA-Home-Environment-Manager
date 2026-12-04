@@ -91,7 +91,7 @@ class ReconfigureRoomsMixin:
         )
         # Locale JSON is packaged with the integration but reading it from
         # HA's event loop triggers the blocking-I/O detector. Resolve the
-        # three menu labels off-loop while retaining all shipped languages.
+        # menu labels off-loop while retaining all shipped languages.
         choose, general, room_template, find = await self.hass.async_add_executor_job(
             _locale_menu, str(language)
         )
