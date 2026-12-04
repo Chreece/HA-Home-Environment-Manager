@@ -8,6 +8,7 @@ from __future__ import annotations
 import ast
 from datetime import datetime, timezone
 from pathlib import Path
+import subprocess
 from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -66,10 +67,37 @@ assert 'NATIVE_RECONNECT_SETTLE_SECONDS = 30' in source
 status = (ROOT / 'equipment_status.py').read_text()
 assert '"native_minimum_on_until": observed.get("minimum_on_until")' in status
 assert '"native_minimum_off_until": observed.get("minimum_off_until")' in status
-card = (ROOT / 'frontend/home-environment-manager-card.js').read_text()
-assert "state==='minimum_on_hold'" in card
-assert "state==='minimum_off_hold'" in card
-assert "const label=presentation.label+untilLabel;" in card
-assert "_setpointPhase109" not in card
-# The rendered hold duration is covered in test_beta109_setpoint_grace_browser.
+card = ROOT / 'frontend/home-environment-manager-card.js'
+assert "_setpointPhase109" not in card.read_text()
+# Verify the shared timer output, not the old spelling or location of the
+# badge code. The connected card test verifies countdown text actually ticks.
+subprocess.run(["node", "-e", r"""
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const types = new Map();
+global.HTMLElement = class {};
+global.customElements = {get: name => types.get(name), define: (name, value) => types.set(name, value)};
+global.window = {};
+require('node:vm').runInThisContext(fs.readFileSync(process.argv[1], 'utf8'));
+const card = Object.create(types.get('home-environment-manager-card').prototype);
+card._hass = {language: 'en', states: {}, localize: () => undefined};
+const now = Date.now() / 1000;
+for (const [direction, seconds] of [['on', 42], ['off', 73]]) {
+  const status = 'minimum_' + direction + '_hold';
+  const backend = 'minimum_' + direction + '_until';
+  const field = 'native_' + backend;
+  const entry = {
+    statusInfo: {state: {attributes: {status_code: status, [field]: now + seconds}}},
+    climate: {attributes: {controller_status: {status, [backend]: now + 200}}},
+  };
+  const timer = card._controllerTiming8(entry, status);
+  assert.equal(timer.clock.until, now + seconds);
+  assert.ok(timer.label.startsWith(card._controllerStatusLabel(status) + ' · '));
+  assert.equal(timer.evidence.length, 1);
+  entry.statusInfo.state.attributes[field] = null;
+  assert.equal(card._controllerTiming8(entry, status), null);
+  entry.statusInfo.state.attributes[field] = now - 1;
+  assert.equal(card._controllerTiming8(entry, status), null);
+}
+""", str(card)], check=True)
 print('BETA100_DELAYED_NATIVE_OFF_AND_MINIMUM_ON_COUNTDOWN=PASS')
