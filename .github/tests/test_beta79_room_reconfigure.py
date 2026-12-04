@@ -12,12 +12,16 @@ from copy import deepcopy
 from pathlib import Path
 import sys
 from types import ModuleType, SimpleNamespace as N
+import unicodedata
 
 ROOT=Path(__file__).resolve().parents[2]
 source=ast.parse((ROOT/"reconfigure_rooms.py").read_text(encoding="utf-8"))
 nodes=[n for n in source.body if isinstance(n,(ast.ClassDef,ast.FunctionDef))
-       and n.name in ("ReconfigureRoomsMixin","_locale_menu")]
-assert len(nodes)==2
+       and n.name in ("ReconfigureRoomsMixin","_locale_menu","_room_search_key")]
+assert len(nodes)==3
+nodes.insert(0, next(n for n in source.body if isinstance(n, ast.Assign)
+                     and any(getattr(target, "id", None) == "ROOM_SEARCH_MIN_OPTIONS"
+                             for target in n.targets)))
 
 # Use the production room-hub membership and removal rules. Menu access must
 # match existing configured climate/PID hubs, and removing a monitored room
@@ -100,6 +104,7 @@ class Probatio:
     Schema=staticmethod(schema)
     @staticmethod
     def Required(key,default=None):return key
+    Optional = Required
 ns={
  "__name__":"beta79_fixture.reconfigure_rooms","__package__":"beta79_fixture",
  "__file__":str(ROOT/"reconfigure_rooms.py"),
@@ -107,6 +112,7 @@ ns={
  "Any":object,"probatio":Probatio,"ar":N(async_get=lambda hass:N(
       async_get_area=lambda area:N(name=rooms[area]) if area in rooms else None)),
  "er":N(),"deepcopy":deepcopy,"sources":module_source,
+ "unicodedata":unicodedata,"selector":N(TextSelector=lambda: {"text": {}}),
  "field":lambda name,default:name,
  "select":lambda options,multiple=False:{"multiple":multiple,"options":options},
  "areas":lambda hass:[{"value":key,"label":name} for key,name in rooms.items()],
@@ -283,6 +289,49 @@ async def run():
     rejected=await stale_step()
     assert rejected=={"type":"abort","reason":"setup_area_removed"},rejected
     assert configured.saves==1
+    # Six or more rooms get a search entry. Older dashboard cards still see
+    # their exact room routes and a search never changes room membership.
+    rooms.update({"archive": "Étage Archive", "roof": "Roof", "garage": "Garage",
+                  "office": "Γραφείο", "guest": "Guest room", "not_enrolled": "Off limits"})
+    find = UI()
+    find._values["areas"] = ["badezimmer", "wohnzimmer", "archive", "roof", "garage", "office", "guest"]
+    untouched = deepcopy(find._values)
+    menu = await find._room_edit_menu()
+    assert list(menu)[:2] == ["choose_rooms", "select_room"]
+    assert menu["select_room"] == "Εύρεση χώρου", menu
+    assert "edit_room_office" in menu and "edit_room_not_enrolled" not in menu
+
+    page = await find.async_step_select_room()
+    assert page["step_id"] == "select_room"
+    assert len(page["data_schema"]["edit_room_area"]["options"]) == 7
+    assert page["data_schema"]["room_search"] == {"text": {}}
+    page = await find.async_step_select_room({
+        "room_search": "ETA archive", "edit_room_area": "badezimmer",
+    })
+    assert page["data_schema"]["edit_room_area"]["options"] == [
+        {"value": "archive", "label": "Étage Archive"}]
+    assert find._room_edit_area is None
+    page = await find.async_step_select_room({"room_search": "ΓΡΑΦΕΙΟ"})
+    assert page["data_schema"]["edit_room_area"]["options"] == [
+        {"value": "office", "label": "Γραφείο"}]
+    page = await find.async_step_select_room({"room_search": "off limits"})
+    assert page["errors"] == {"room_search": "room_search_no_matches"}
+    assert "edit_room_area" not in page["data_schema"]
+    page = await find.async_step_select_room({})
+    assert len(page["data_schema"]["edit_room_area"]["options"]) == 7
+    page = await find.async_step_select_room({"room_search": "guest"})
+    assert page["data_schema"]["edit_room_area"]["options"][0]["value"] == "guest"
+    page = await find.async_step_select_room({
+        "room_search": "guest", "edit_room_area": "guest",
+    })
+    assert page.get("step_id") == "edit_room", page
+    assert page["description_placeholders"] == {"area_name": "Guest room"}
+    assert find._values == untouched and find.saves == 0
+    assert await find.async_step_select_room({
+        "room_search": "guest", "edit_room_area": "not_enrolled",
+    }) == {"type": "abort", "reason": "setup_area_removed"}
+    print("HEM_LARGE_ROOM_MENU_SEARCH_AND_EXACT_ROUTE_PARITY=PASS")
+
     print("BETA114_MONITORED_AND_CONFIGURED_ROOM_SETTINGS_NO_NEW_GRANTS=PASS")
     print("BETA79_ROOM_MENU_AND_SOURCE_FORM=PASS")
 

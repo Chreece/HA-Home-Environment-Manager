@@ -229,6 +229,66 @@ with sync_playwright() as pw:
     page.evaluate("card._hass.user.is_admin=true;card._homeDeviceId='foreign-device'")
     assert page.evaluate("card._openHomeSettings128()") is False
 
+    # Open the dashboard card editor through Lovelace's actual entry point.
+    page.evaluate("""() => {
+      window.editor = customElements.get("home-environment-manager-card").getConfigElement();
+      window.editorSources = Object.fromEntries(Array.from({length: 7}, (_, i) =>
+        ["sensor.hem_" + i, {state: "on", attributes: {
+          dashboard: {version: 1}, friendly_name: i === 4 ? "Δεύτερο σπίτι" : "Home " + i
+        }}]));
+      window.editorEdits = [];
+      editor.addEventListener("config-changed", event => editorEdits.push(event.detail.config));
+      editor.setConfig({entity: "sensor.hem_0", title: "Dashboard"});
+      editor.hass = {language: "en", states: {
+        ...Object.fromEntries(Object.entries(editorSources).slice(0, 5)),
+        "sensor.foreign": {state: "on", attributes: {friendly_name: "Not HEM"}}
+      }};
+      document.body.appendChild(editor);
+    }""")
+    editor = page.locator("home-environment-manager-card-editor")
+    search = editor.get_by_role("searchbox")
+    select = editor.locator('[data-setting="entity"]')
+    expect(search).to_be_hidden()  # five HEM sources; unrelated sensor does not count
+    page.evaluate("""editor.hass = {...editor._hass, states: {...editor._hass.states,
+      "sensor.hem_5": editorSources["sensor.hem_5"]}}""")
+    expect(search).to_be_visible()  # exactly six HEM sources
+    page.evaluate("editor.hass = {...editor._hass, states: {...editor._hass.states, ...editorSources}}")
+    search.fill("ΔΕΥΤΕΡΟ")
+    assert select.locator('option:not([hidden])').evaluate_all("options => options.map(o => o.value)") == [
+        "sensor.hem_0", "sensor.hem_4"
+    ]
+    assert select.input_value() == "sensor.hem_0"
+    page.evaluate("""() => {
+      window.editorSearch = editor.shadowRoot.activeElement;
+      editor.hass = {...editor._hass, states: {...editor._hass.states,
+        "sensor.foreign": {state: "off", attributes: {}}
+      }};
+    }""")
+    expect(search).to_have_value("ΔΕΥΤΕΡΟ")
+    expect(search).to_be_focused()
+    assert page.evaluate("editorSearch === editor.shadowRoot.activeElement")
+    search.fill("SENSOR.HEM_6")
+    assert select.locator('option:not([hidden])').evaluate_all("options => options.map(o => o.value)") == [
+        "sensor.hem_0", "sensor.hem_6"
+    ]
+    search.fill("not a source")
+    expect(editor.get_by_text("No matching entities")).to_be_visible()
+    assert select.input_value() == "sensor.hem_0"
+    assert page.evaluate("editorEdits") == []
+    search.fill("sensor.hem_4")
+    select.select_option("sensor.hem_4")
+    assert page.evaluate("editorEdits") == [{"entity": "sensor.hem_4", "title": "Dashboard"}]
+    search.fill("")
+    expect(select.locator('option:not([hidden])')).to_have_count(8)
+    page.evaluate("""() => {
+      const {"sensor.hem_4": _, ...states} = editor._hass.states;
+      editor.hass = {...editor._hass, states};
+    }""")
+    assert select.input_value() == "sensor.hem_4"  # an explicitly configured source can be temporarily unavailable
+    search.fill("sensor.hem_4")
+    expect(editor.get_by_text("No matching entities")).to_be_visible()
+    assert page.evaluate("editorEdits.length") == 1
+
     assert not errors, errors
     browser.close()
-print("PASS: Home global Options and exact-device native settings use unified secure accordions")
+print("PASS: Home settings, exact-device native settings, and searchable dashboard source editor")

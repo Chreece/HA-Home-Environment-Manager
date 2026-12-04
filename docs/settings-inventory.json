@@ -10,7 +10,7 @@
   ],
   "counts": {
     "native_catalog": 184,
-    "form_catalog": 756,
+    "form_catalog": 758,
     "dynamic_door": 4,
     "dynamic_device": 7,
     "dynamic_mode_target": 18,
@@ -7644,8 +7644,26 @@
       "presentation": "native_flow_unchanged",
       "catalog_path": "strings.json/config/step/select_room/data/edit_room_area",
       "literal_references": [
+        "custom_components/environment_manager/reconfigure_rooms.py:185",
+        "custom_components/environment_manager/reconfigure_rooms.py:195",
         "custom_components/environment_manager/room_setup.py:164",
         "custom_components/environment_manager/room_setup.py:172"
+      ],
+      "consumer_status": "catalog_only_step_reachability_not_proven"
+    },
+    {
+      "kind": "form_catalog",
+      "surface": "config",
+      "step": "select_room",
+      "key": "room_search",
+      "name": "Find a room",
+      "presentation": "native_flow_unchanged",
+      "catalog_path": "strings.json/config/step/select_room/data/room_search",
+      "literal_references": [
+        "custom_components/environment_manager/reconfigure_rooms.py:175",
+        "custom_components/environment_manager/reconfigure_rooms.py:192",
+        "custom_components/environment_manager/reconfigure_rooms.py:200",
+        "custom_components/environment_manager/reconfigure_rooms.py:57"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -12877,8 +12895,26 @@
       "presentation": "native_flow_unchanged",
       "catalog_path": "strings.json/options/step/select_room/data/edit_room_area",
       "literal_references": [
+        "custom_components/environment_manager/reconfigure_rooms.py:185",
+        "custom_components/environment_manager/reconfigure_rooms.py:195",
         "custom_components/environment_manager/room_setup.py:164",
         "custom_components/environment_manager/room_setup.py:172"
+      ],
+      "consumer_status": "catalog_only_step_reachability_not_proven"
+    },
+    {
+      "kind": "form_catalog",
+      "surface": "options",
+      "step": "select_room",
+      "key": "room_search",
+      "name": "Find a room",
+      "presentation": "native_flow_unchanged",
+      "catalog_path": "strings.json/options/step/select_room/data/room_search",
+      "literal_references": [
+        "custom_components/environment_manager/reconfigure_rooms.py:175",
+        "custom_components/environment_manager/reconfigure_rooms.py:192",
+        "custom_components/environment_manager/reconfigure_rooms.py:200",
+        "custom_components/environment_manager/reconfigure_rooms.py:57"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },

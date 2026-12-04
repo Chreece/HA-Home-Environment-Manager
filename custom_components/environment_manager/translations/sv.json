@@ -1163,10 +1163,12 @@
         "title": "Område · inställningar",
         "description": "Område · inställningar",
         "data": {
-          "edit_room_area": "Enheter"
+          "edit_room_area": "Enheter",
+          "room_search": "Hitta ett rum"
         },
         "data_description": {
-          "edit_room_area": "Välj det övervakade Home Assistant-rum vars inställningar du vill redigera. Att välja ett rum flyttar ingen sensor eller enhet och ändrar inte sparade inställningar."
+          "edit_room_area": "Välj det övervakade Home Assistant-rum vars inställningar du vill redigera. Att välja ett rum flyttar ingen sensor eller enhet och ändrar inte sparade inställningar.",
+          "room_search": "Skicka formuläret för att filtrera efter rummets namn eller ID. Rensa sökningen för att visa alla rum."
         }
       },
       "edit_room": {
@@ -1271,7 +1273,8 @@
       "climate_invalid_comfort_adjustment": "Ställ in den största justeringen av komfortbörvärdet mellan 0 och 2,5°C.",
       "climate_proportional_requires_percent": "Proportionell reglering kräver en number-entitet med enheten %, minimum 0, maximum 100 och ett numeriskt steg.",
       "invalid_freshness_mode": "Välj Automatiskt eller Anpassat för sensorvärdenas högsta tillåtna ålder.",
-      "invalid_quiet_hours": "Välj giltiga, olika start- och sluttider för de tysta tiderna."
+      "invalid_quiet_hours": "Välj giltiga, olika start- och sluttider för de tysta tiderna.",
+      "room_search_no_matches": "Inga matchande alternativ"
     },
     "abort": {
       "already_configured": "Home Environment Manager - redan konfigurerad.",
@@ -2427,10 +2430,12 @@
         "title": "Område · inställningar",
         "description": "Område · inställningar",
         "data": {
-          "edit_room_area": "Enheter"
+          "edit_room_area": "Enheter",
+          "room_search": "Hitta ett rum"
         },
         "data_description": {
-          "edit_room_area": "Välj det övervakade Home Assistant-rum vars inställningar du vill redigera. Att välja ett rum flyttar ingen sensor eller enhet och ändrar inte sparade inställningar."
+          "edit_room_area": "Välj det övervakade Home Assistant-rum vars inställningar du vill redigera. Att välja ett rum flyttar ingen sensor eller enhet och ändrar inte sparade inställningar.",
+          "room_search": "Skicka formuläret för att filtrera efter rummets namn eller ID. Rensa sökningen för att visa alla rum."
         }
       },
       "edit_room": {
@@ -2535,7 +2540,8 @@
       "climate_invalid_comfort_adjustment": "Ställ in den största justeringen av komfortbörvärdet mellan 0 och 2,5°C.",
       "climate_proportional_requires_percent": "Proportionell reglering kräver en number-entitet med enheten %, minimum 0, maximum 100 och ett numeriskt steg.",
       "invalid_freshness_mode": "Välj Automatiskt eller Anpassat för sensorvärdenas högsta tillåtna ålder.",
-      "invalid_quiet_hours": "Välj giltiga, olika start- och sluttider för de tysta tiderna."
+      "invalid_quiet_hours": "Välj giltiga, olika start- och sluttider för de tysta tiderna.",
+      "room_search_no_matches": "Inga matchande alternativ"
     },
     "abort": {
       "setup_area_removed": "Ogiltig: Rum att övervaka",

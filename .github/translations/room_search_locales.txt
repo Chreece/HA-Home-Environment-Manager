@@ -1,0 +1,38 @@
+ar|العثور على غرفة|أرسل للبحث حسب اسم الغرفة أو معرّفها. امسح البحث لعرض جميع الغرف.
+bg|Намиране на стая|Изпратете, за да филтрирате по име или идентификатор на стая. Изчистете търсенето, за да видите всички стаи.
+bn|ঘর খুঁজুন|ঘরের নাম বা আইডি দিয়ে তালিকা ছাঁকতে জমা দিন। সব ঘর দেখতে অনুসন্ধানটি মুছুন।
+cs|Najít místnost|Odešlete pro filtrování podle názvu nebo ID místnosti. Vymazáním hledání zobrazíte všechny místnosti.
+da|Find et rum|Indsend for at filtrere efter rummets navn eller id. Ryd søgningen for at se alle rum.
+de|Raum finden|Senden, um nach Raumname oder ID zu filtern. Suche leeren, um alle Räume anzuzeigen.
+el|Εύρεση χώρου|Υποβάλετε για φιλτράρισμα με βάση το όνομα ή το αναγνωριστικό του χώρου. Εκκαθαρίστε την αναζήτηση για να δείτε όλους τους χώρους.
+en|Find a room|Submit to filter by room name or ID. Clear the search to see all rooms.
+es|Buscar una habitación|Envía el formulario para filtrar por nombre o identificador de habitación. Borra la búsqueda para ver todas las habitaciones.
+fa|یافتن اتاق|برای فیلتر بر اساس نام یا شناسهٔ اتاق، فرم را ارسال کنید. برای دیدن همهٔ اتاق‌ها، جست‌وجو را پاک کنید.
+fi|Etsi huone|Suodata huoneen nimen tai tunnuksen mukaan lähettämällä lomake. Näet kaikki huoneet tyhjentämällä haun.
+fr|Rechercher une pièce|Envoyez le formulaire pour filtrer par nom ou identifiant de pièce. Effacez la recherche pour voir toutes les pièces.
+he|חיפוש חדר|יש לשלוח את הטופס כדי לסנן לפי שם החדר או המזהה שלו. ניקוי החיפוש יציג את כל החדרים.
+hi|कमरा खोजें|कमरे के नाम या आईडी से छाँटने के लिए फ़ॉर्म भेजें। सभी कमरे देखने के लिए खोज मिटाएँ।
+hr|Pronađi prostoriju|Pošaljite obrazac za filtriranje prema nazivu ili ID-u prostorije. Izbrišite pretragu za prikaz svih prostorija.
+hu|Helyiség keresése|Küldje el az űrlapot a helyiség neve vagy azonosítója szerinti szűréshez. Az összes helyiség megjelenítéséhez törölje a keresést.
+id|Cari ruangan|Kirim formulir untuk memfilter berdasarkan nama atau ID ruangan. Kosongkan pencarian untuk melihat semua ruangan.
+it|Cerca una stanza|Invia il modulo per filtrare per nome o ID della stanza. Svuota la ricerca per vedere tutte le stanze.
+ja|部屋を検索|送信すると部屋名または ID で絞り込めます。すべての部屋を表示するには検索欄を空にしてください。
+ko|방 찾기|제출하면 방 이름 또는 ID로 필터링됩니다. 모든 방을 보려면 검색어를 지우세요.
+nb|Finn et rom|Send inn for å filtrere etter romnavn eller ID. Tøm søket for å se alle rom.
+nl|Zoek een kamer|Verstuur het formulier om te filteren op kamernaam of ID. Wis de zoekopdracht om alle kamers te zien.
+pl|Znajdź pomieszczenie|Wyślij formularz, aby filtrować według nazwy lub identyfikatora pomieszczenia. Wyczyść wyszukiwanie, aby zobaczyć wszystkie pomieszczenia.
+pt-BR|Buscar cômodo|Envie o formulário para filtrar por nome ou ID do cômodo. Limpe a busca para ver todos os cômodos.
+pt|Procurar uma divisão|Submeta o formulário para filtrar por nome ou identificador da divisão. Limpe a pesquisa para ver todas as divisões.
+ro|Găsește o cameră|Trimite formularul pentru a filtra după numele sau ID-ul camerei. Golește căutarea pentru a vedea toate camerele.
+ru|Найти комнату|Отправьте форму, чтобы отфильтровать комнаты по названию или идентификатору. Очистите поиск, чтобы увидеть все комнаты.
+sk|Nájsť miestnosť|Odošlite formulár na filtrovanie podľa názvu alebo ID miestnosti. Vymazaním vyhľadávania zobrazíte všetky miestnosti.
+sr|Пронађи собу|Пошаљите образац за филтрирање по називу или идентификатору собе. Обришите претрагу да бисте видели све собе.
+sv|Hitta ett rum|Skicka formuläret för att filtrera efter rummets namn eller ID. Rensa sökningen för att visa alla rum.
+ta|அறையைக் கண்டறியவும்|அறையின் பெயர் அல்லது அடையாளத்தின்படி வடிகட்ட படிவத்தைச் சமர்ப்பிக்கவும். எல்லா அறைகளையும் பார்க்க தேடலை அழிக்கவும்.
+th|ค้นหาห้อง|ส่งแบบฟอร์มเพื่อกรองตามชื่อหรือรหัสห้อง ล้างการค้นหาเพื่อดูห้องทั้งหมด
+tr|Oda bul|Oda adına veya kimliğine göre filtrelemek için formu gönderin. Tüm odaları görmek için aramayı temizleyin.
+uk|Знайти кімнату|Надішліть форму, щоб відфільтрувати кімнати за назвою чи ідентифікатором. Очистьте пошук, щоб побачити всі кімнати.
+ur|کمرہ تلاش کریں|کمرے کے نام یا شناختی نمبر سے فہرست چھانٹنے کے لیے فارم جمع کریں۔ تمام کمرے دیکھنے کے لیے تلاش صاف کریں۔
+vi|Tìm phòng|Gửi biểu mẫu để lọc theo tên hoặc mã phòng. Xóa nội dung tìm kiếm để xem tất cả phòng.
+zh-Hans|查找房间|提交表单以按房间名称或 ID 筛选。清空搜索以查看所有房间。
+zh-Hant|尋找房間|提交表單以按房間名稱或 ID 篩選。清除搜尋以查看所有房間。

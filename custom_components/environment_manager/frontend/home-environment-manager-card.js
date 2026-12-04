@@ -3605,34 +3605,82 @@
   class HomeEnvironmentManagerCardEditor extends HTMLElement {
     constructor() { super(); this.attachShadow({mode:'open'}); this._config={}; }
     set hass(hass) { this._hass=hass; this._render(); }
-    setConfig(config) { this._config={...config}; this._render(); }
-    _render() {
+    setConfig(config) { this._config={...config}; this._render(true); }
+    _language() { return cardLanguage(this._hass?.language); }
+    _render(refreshConfig=false) {
       if (!this._hass) return;
-      const lang = cardLanguage(this._hass.language);
+      const lang = this._language();
       this.setAttribute('dir', RTL_LANGUAGES.has(lang) ? 'rtl' : 'ltr');
       const texts = LANGUAGE[lang] || LANGUAGE.en;
       const t = (key) => key === "title" ? BRAND_TITLE : (texts[key] || LANGUAGE.en[key]);
       const found = detected(this._hass);
       const chosen = this._config.entity || (found.length===1 ? found[0] : '');
-      this.shadowRoot.innerHTML = `<style>:host{display:block;padding:8px 0}label{display:block;margin:10px 0;font:inherit;font-size:13px}
-        select,input{box-sizing:border-box;width:100%;font:inherit;background:var(--card-background-color,#fff);
-          border:1px solid var(--divider-color,#ddd);border-radius:8px;padding:12px;color:var(--primary-text-color,#222)}
-        .tick{display:flex;align-items:center;gap:8px}.tick input{width:auto}</style>
-        <label>${escape(t('title'))}<select data-setting="entity"><option value="">${escape(t('missingCard'))}</option>
-        ${found.map((id) => `<option value="${escape(id)}" ${id===chosen?'selected':''}>${escape(this._hass.states[id]?.attributes?.friendly_name || id)}</option>`).join('')}</select></label>
-        <label>${escape(t('title'))}<input data-setting="title" type="text" value="${escape(this._config.title || '')}" /></label>
-        <label class="tick"><input type="checkbox" data-setting="show_outside" ${this._config.show_outside!==false?'checked':''}>${escape(t('outside'))}</label>
-        <label class="tick"><input type="checkbox" data-setting="show_metrics" ${this._config.show_metrics!==false?'checked':''}>${escape(t('readings'))}</label>
-        <label class="tick"><input type="checkbox" data-setting="show_science" ${this._config.show_science!==false?'checked':''}>${escape(SCIENCE_LABELS[lang]?.title || SCIENCE_LABELS.en.title)}</label>`;
-      this.shadowRoot.querySelectorAll('[data-setting]').forEach((field) => {
-        field.addEventListener('change', () => {
+      const root=this.shadowRoot;
+      const init=!root.firstElementChild;
+      if(init){
+        const source=hemSearchableOptionsB14(this,t('title'),
+          '<select id="hem-editor-source" data-setting="entity"></select>',found.length,
+          {entities:true,always:true});
+        root.innerHTML=`<style>:host{display:block;padding:8px 0}label{display:block;margin:10px 0;font:inherit;font-size:13px}
+          select,input{box-sizing:border-box;width:100%;font:inherit;background:var(--card-background-color,#fff);
+            border:1px solid var(--divider-color,#ddd);border-radius:8px;padding:12px;color:var(--primary-text-color,#222)}
+          input[type=search]{margin-bottom:6px}
+          option[hidden],[data-hem-option-empty-b14][hidden]{display:none!important}
+          .tick{display:flex;align-items:center;gap:8px}.tick input{width:auto}</style>
+          <label for="hem-editor-source" data-editor-caption="source"></label>${source}
+          <label><span data-editor-caption="title"></span><input data-setting="title" type="text"></label>
+          <label class="tick"><input type="checkbox" data-setting="show_outside"><span data-editor-caption="outside"></span></label>
+          <label class="tick"><input type="checkbox" data-setting="show_metrics"><span data-editor-caption="readings"></span></label>
+          <label class="tick"><input type="checkbox" data-setting="show_science"><span data-editor-caption="science"></span></label>`;
+        root.addEventListener('input',hemSearchOptionsInputB14);
+        root.addEventListener('change',event=>{
+          const field=event.target?.closest('[data-setting]');
+          if(!field)return;
           const prop = field.dataset.setting;
           const value = field.type === 'checkbox' ? field.checked : field.value;
           this._config = {...this._config,[prop]:value};
-          if (prop === 'entity' && !value) delete this._config.entity;
+          if(prop==='entity'){
+            if(!value)delete this._config.entity;
+            hemFilterOptionsB14(root.querySelector('[data-hem-option-search-b14]'));
+          }
           this.dispatchEvent(new CustomEvent('config-changed',{detail:{config:{...this._config}},bubbles:true,composed:true}));
         });
-      });
+      }
+      const select=root.querySelector('[data-setting="entity"]');
+      const search=root.querySelector('[data-hem-option-search-b14]');
+      if(this._editorLang!==lang){
+        this._editorLang=lang;
+        const captions={source:t('title'),title:t('title'),outside:t('outside'),readings:t('readings'),
+          science:SCIENCE_LABELS[lang]?.title||SCIENCE_LABELS.en.title};
+        for(const node of root.querySelectorAll('[data-editor-caption]'))
+          node.textContent=captions[node.dataset.editorCaption];
+        const hint=_roomOptionsWord114(this,'search');
+        search.placeholder=hint;search.setAttribute('aria-label',hint+' · '+t('title'));
+        root.querySelector('[data-hem-option-empty-b14]').textContent=_roomOptionsWord114(this,'noMatches');
+      }
+      const sources=found.map(id=>[id,this._hass.states[id]?.attributes?.friendly_name||id]);
+      const choices=[['',t('missingCard'),true],...sources];
+      // Keep a saved source visible if it temporarily stops advertising the
+      // dashboard. Only actual detected sources count toward the threshold.
+      if(chosen&&!found.includes(chosen))choices.push([chosen,chosen,true]);
+      const signature=JSON.stringify(choices),changeOptions=signature!==this._editorSourceSignature,
+        changeSelection=select.value!==chosen,showSearch=found.length>=HEM_OPTION_SEARCH_MIN_B14;
+      if(changeOptions){
+        this._editorSourceSignature=signature;
+        select.innerHTML=choices.map(([id,label,placeholder])=>'<option value="'+escape(id)+'" '+
+          (placeholder?'data-hem-option-placeholder-b14':'')+'>'+escape(label)+'</option>').join('');
+      }
+      if(changeOptions||changeSelection)select.value=chosen;
+      const changeVisibility=search.hidden===showSearch;
+      search.hidden=!showSearch;
+      if(!showSearch&&search.value)search.value='';
+      if(changeVisibility||changeOptions||changeSelection)hemFilterOptionsB14(search);
+      if(init||refreshConfig){
+        const title=root.querySelector('[data-setting="title"]'),value=this._config.title||'';
+        if(title.value!==value)title.value=value;
+        for(const toggle of root.querySelectorAll('[data-setting][type=checkbox]'))
+          toggle.checked=this._config[toggle.dataset.setting]!==false;
+      }
     }
   }
 
@@ -9189,7 +9237,8 @@
     for(const choice of choices){
       const value=choice.getAttribute('data-hem-option-choice-b14')??choice.value;
       const text=hemOptionSearchTextB14(choice.textContent+' '+value);
-      const match=words.every(word=>text.includes(word));
+      const match=(!words.length||!choice.hasAttribute('data-hem-option-placeholder-b14'))&&
+        words.every(word=>text.includes(word));
       // Checkboxes stay checked even when filtering conceals the row. For a
       // single select keep the current option visible so it remains clear
       // which value is saved and filtering never changes the select value.

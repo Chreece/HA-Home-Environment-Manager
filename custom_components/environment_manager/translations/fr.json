@@ -1163,10 +1163,12 @@
         "title": "Zone · paramètres",
         "description": "Zone · paramètres",
         "data": {
-          "edit_room_area": "Appareils"
+          "edit_room_area": "Appareils",
+          "room_search": "Rechercher une pièce"
         },
         "data_description": {
-          "edit_room_area": "Choisissez la pièce Home Assistant surveillée dont vous souhaitez modifier les réglages. Choisir une pièce ne déplace aucun capteur ni appareil et ne modifie pas ses réglages enregistrés."
+          "edit_room_area": "Choisissez la pièce Home Assistant surveillée dont vous souhaitez modifier les réglages. Choisir une pièce ne déplace aucun capteur ni appareil et ne modifie pas ses réglages enregistrés.",
+          "room_search": "Envoyez le formulaire pour filtrer par nom ou identifiant de pièce. Effacez la recherche pour voir toutes les pièces."
         }
       },
       "edit_room": {
@@ -1271,7 +1273,8 @@
       "climate_invalid_comfort_adjustment": "Réglez l’ajustement maximal de la consigne de confort entre 0 et 2,5°C.",
       "climate_proportional_requires_percent": "La régulation proportionnelle exige une entité number avec l’unité %, un minimum de 0, un maximum de 100 et un pas numérique.",
       "invalid_freshness_mode": "Choisissez Automatique ou Personnalisé pour la limite d’âge des mesures du capteur.",
-      "invalid_quiet_hours": "Choisir des heures de début et de fin valides et différentes pour les heures de silence."
+      "invalid_quiet_hours": "Choisir des heures de début et de fin valides et différentes pour les heures de silence.",
+      "room_search_no_matches": "Aucune option correspondante"
     },
     "abort": {
       "already_configured": "Home Environment Manager est déjà configuré.",
@@ -2427,10 +2430,12 @@
         "title": "Zone · paramètres",
         "description": "Zone · paramètres",
         "data": {
-          "edit_room_area": "Appareils"
+          "edit_room_area": "Appareils",
+          "room_search": "Rechercher une pièce"
         },
         "data_description": {
-          "edit_room_area": "Choisissez la pièce Home Assistant surveillée dont vous souhaitez modifier les réglages. Choisir une pièce ne déplace aucun capteur ni appareil et ne modifie pas ses réglages enregistrés."
+          "edit_room_area": "Choisissez la pièce Home Assistant surveillée dont vous souhaitez modifier les réglages. Choisir une pièce ne déplace aucun capteur ni appareil et ne modifie pas ses réglages enregistrés.",
+          "room_search": "Envoyez le formulaire pour filtrer par nom ou identifiant de pièce. Effacez la recherche pour voir toutes les pièces."
         }
       },
       "edit_room": {
@@ -2535,7 +2540,8 @@
       "climate_invalid_comfort_adjustment": "Réglez l’ajustement maximal de la consigne de confort entre 0 et 2,5°C.",
       "climate_proportional_requires_percent": "La régulation proportionnelle exige une entité number avec l’unité %, un minimum de 0, un maximum de 100 et un pas numérique.",
       "invalid_freshness_mode": "Choisissez Automatique ou Personnalisé pour la limite d’âge des mesures du capteur.",
-      "invalid_quiet_hours": "Choisir des heures de début et de fin valides et différentes pour les heures de silence."
+      "invalid_quiet_hours": "Choisir des heures de début et de fin valides et différentes pour les heures de silence.",
+      "room_search_no_matches": "Aucune option correspondante"
     },
     "abort": {
       "setup_area_removed": "Invalide: Pièces à surveiller",

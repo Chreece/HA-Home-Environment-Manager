@@ -1163,10 +1163,12 @@
         "title": "Área · definições",
         "description": "Área · definições",
         "data": {
-          "edit_room_area": "Dispositivos"
+          "edit_room_area": "Dispositivos",
+          "room_search": "Procurar uma divisão"
         },
         "data_description": {
-          "edit_room_area": "Escolha a divisão monitorizada do Home Assistant cujas definições pretende editar. A seleção não move sensores nem dispositivos e não altera as definições guardadas."
+          "edit_room_area": "Escolha a divisão monitorizada do Home Assistant cujas definições pretende editar. A seleção não move sensores nem dispositivos e não altera as definições guardadas.",
+          "room_search": "Submeta o formulário para filtrar por nome ou identificador da divisão. Limpe a pesquisa para ver todas as divisões."
         }
       },
       "edit_room": {
@@ -1271,7 +1273,8 @@
       "climate_invalid_comfort_adjustment": "Defina o ajuste máximo do valor de conforto entre 0 e 2,5°C.",
       "climate_proportional_requires_percent": "O controlo proporcional exige uma entidade number com unidade %, mínimo 0, máximo 100 e incremento numérico.",
       "invalid_freshness_mode": "Escolha Automático ou Personalizado para o limite de validade das medições do sensor.",
-      "invalid_quiet_hours": "Escolha horas de início e fim válidas e diferentes para as horas de silêncio."
+      "invalid_quiet_hours": "Escolha horas de início e fim válidas e diferentes para as horas de silêncio.",
+      "room_search_no_matches": "Nenhuma opção correspondente"
     },
     "abort": {
       "already_configured": "Home Environment Manager - já configurado.",
@@ -2427,10 +2430,12 @@
         "title": "Área · definições",
         "description": "Área · definições",
         "data": {
-          "edit_room_area": "Dispositivos"
+          "edit_room_area": "Dispositivos",
+          "room_search": "Procurar uma divisão"
         },
         "data_description": {
-          "edit_room_area": "Escolha a divisão monitorizada do Home Assistant cujas definições pretende editar. A seleção não move sensores nem dispositivos e não altera as definições guardadas."
+          "edit_room_area": "Escolha a divisão monitorizada do Home Assistant cujas definições pretende editar. A seleção não move sensores nem dispositivos e não altera as definições guardadas.",
+          "room_search": "Submeta o formulário para filtrar por nome ou identificador da divisão. Limpe a pesquisa para ver todas as divisões."
         }
       },
       "edit_room": {
@@ -2535,7 +2540,8 @@
       "climate_invalid_comfort_adjustment": "Defina o ajuste máximo do valor de conforto entre 0 e 2,5°C.",
       "climate_proportional_requires_percent": "O controlo proporcional exige uma entidade number com unidade %, mínimo 0, máximo 100 e incremento numérico.",
       "invalid_freshness_mode": "Escolha Automático ou Personalizado para o limite de validade das medições do sensor.",
-      "invalid_quiet_hours": "Escolha horas de início e fim válidas e diferentes para as horas de silêncio."
+      "invalid_quiet_hours": "Escolha horas de início e fim válidas e diferentes para as horas de silêncio.",
+      "room_search_no_matches": "Nenhuma opção correspondente"
     },
     "abort": {
       "setup_area_removed": "Inválido: Divisões a monitorizar",

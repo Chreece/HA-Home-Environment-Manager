@@ -1163,10 +1163,12 @@
         "title": "区域 · 设置",
         "description": "区域 · 设置",
         "data": {
-          "edit_room_area": "设备"
+          "edit_room_area": "设备",
+          "room_search": "查找房间"
         },
         "data_description": {
-          "edit_room_area": "选择要编辑设置的、正在监测的 Home Assistant 房间。选择房间不会移动任何传感器或设备，也不会更改已保存的设置。"
+          "edit_room_area": "选择要编辑设置的、正在监测的 Home Assistant 房间。选择房间不会移动任何传感器或设备，也不会更改已保存的设置。",
+          "room_search": "提交表单以按房间名称或 ID 筛选。清空搜索以查看所有房间。"
         }
       },
       "edit_room": {
@@ -1271,7 +1273,8 @@
       "climate_invalid_comfort_adjustment": "请将舒适目标的最大调整幅度设为 0 至 2.5°C。",
       "climate_proportional_requires_percent": "比例控制需要一个单位为 %、最小值为 0、最大值为 100 且步长为数值的 number 实体。",
       "invalid_freshness_mode": "请选择“自动”或“自定义”来设置传感器读数的有效时长。",
-      "invalid_quiet_hours": "请为静音时段选择有效且不同的开始时间和结束时间。"
+      "invalid_quiet_hours": "请为静音时段选择有效且不同的开始时间和结束时间。",
+      "room_search_no_matches": "没有匹配的选项"
     },
     "abort": {
       "already_configured": "Home Environment Manager - 已配置.",
@@ -2427,10 +2430,12 @@
         "title": "区域 · 设置",
         "description": "区域 · 设置",
         "data": {
-          "edit_room_area": "设备"
+          "edit_room_area": "设备",
+          "room_search": "查找房间"
         },
         "data_description": {
-          "edit_room_area": "选择要编辑设置的、正在监测的 Home Assistant 房间。选择房间不会移动任何传感器或设备，也不会更改已保存的设置。"
+          "edit_room_area": "选择要编辑设置的、正在监测的 Home Assistant 房间。选择房间不会移动任何传感器或设备，也不会更改已保存的设置。",
+          "room_search": "提交表单以按房间名称或 ID 筛选。清空搜索以查看所有房间。"
         }
       },
       "edit_room": {
@@ -2535,7 +2540,8 @@
       "climate_invalid_comfort_adjustment": "请将舒适目标的最大调整幅度设为 0 至 2.5°C。",
       "climate_proportional_requires_percent": "比例控制需要一个单位为 %、最小值为 0、最大值为 100 且步长为数值的 number 实体。",
       "invalid_freshness_mode": "请选择“自动”或“自定义”来设置传感器读数的有效时长。",
-      "invalid_quiet_hours": "请为静音时段选择有效且不同的开始时间和结束时间。"
+      "invalid_quiet_hours": "请为静音时段选择有效且不同的开始时间和结束时间。",
+      "room_search_no_matches": "没有匹配的选项"
     },
     "abort": {
       "setup_area_removed": "无效: 要监测的房间",

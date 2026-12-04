@@ -1163,10 +1163,12 @@
         "title": "エリア · 設定",
         "description": "エリア · 設定",
         "data": {
-          "edit_room_area": "デバイス"
+          "edit_room_area": "デバイス",
+          "room_search": "部屋を検索"
         },
         "data_description": {
-          "edit_room_area": "設定を編集する、監視対象のHome Assistantの部屋を選択してください。部屋を選んでもセンサーや機器は移動せず、保存済みの設定も変わりません。"
+          "edit_room_area": "設定を編集する、監視対象のHome Assistantの部屋を選択してください。部屋を選んでもセンサーや機器は移動せず、保存済みの設定も変わりません。",
+          "room_search": "送信すると部屋名または ID で絞り込めます。すべての部屋を表示するには検索欄を空にしてください。"
         }
       },
       "edit_room": {
@@ -1271,7 +1273,8 @@
       "climate_invalid_comfort_adjustment": "快適性の目標値の最大補正幅を 0～2.5°C に設定してください。",
       "climate_proportional_requires_percent": "比例制御には、単位が %、最小値が 0、最大値が 100、ステップが数値の number エンティティが必要です。",
       "invalid_freshness_mode": "センサー測定値の有効期間には「自動」または「カスタム」を選択してください。",
-      "invalid_quiet_hours": "静音時間帯の開始と終了に、有効で異なる時刻を選んでください。"
+      "invalid_quiet_hours": "静音時間帯の開始と終了に、有効で異なる時刻を選んでください。",
+      "room_search_no_matches": "一致する選択肢がありません"
     },
     "abort": {
       "already_configured": "Home Environment Manager - 設定済みです.",
@@ -2427,10 +2430,12 @@
         "title": "エリア · 設定",
         "description": "エリア · 設定",
         "data": {
-          "edit_room_area": "デバイス"
+          "edit_room_area": "デバイス",
+          "room_search": "部屋を検索"
         },
         "data_description": {
-          "edit_room_area": "設定を編集する、監視対象のHome Assistantの部屋を選択してください。部屋を選んでもセンサーや機器は移動せず、保存済みの設定も変わりません。"
+          "edit_room_area": "設定を編集する、監視対象のHome Assistantの部屋を選択してください。部屋を選んでもセンサーや機器は移動せず、保存済みの設定も変わりません。",
+          "room_search": "送信すると部屋名または ID で絞り込めます。すべての部屋を表示するには検索欄を空にしてください。"
         }
       },
       "edit_room": {
@@ -2535,7 +2540,8 @@
       "climate_invalid_comfort_adjustment": "快適性の目標値の最大補正幅を 0～2.5°C に設定してください。",
       "climate_proportional_requires_percent": "比例制御には、単位が %、最小値が 0、最大値が 100、ステップが数値の number エンティティが必要です。",
       "invalid_freshness_mode": "センサー測定値の有効期間には「自動」または「カスタム」を選択してください。",
-      "invalid_quiet_hours": "静音時間帯の開始と終了に、有効で異なる時刻を選んでください。"
+      "invalid_quiet_hours": "静音時間帯の開始と終了に、有効で異なる時刻を選んでください。",
+      "room_search_no_matches": "一致する選択肢がありません"
     },
     "abort": {
       "setup_area_removed": "無効: 監視する部屋",

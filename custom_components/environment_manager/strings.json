@@ -1163,10 +1163,12 @@
         "title": "Room settings",
         "description": "Room settings",
         "data": {
-          "edit_room_area": "Room"
+          "edit_room_area": "Room",
+          "room_search": "Find a room"
         },
         "data_description": {
-          "edit_room_area": "Choose the monitored Home Assistant room whose settings you want to edit. Selecting a room does not move any sensor or device, and does not change its saved settings."
+          "edit_room_area": "Choose the monitored Home Assistant room whose settings you want to edit. Selecting a room does not move any sensor or device, and does not change its saved settings.",
+          "room_search": "Submit to filter by room name or ID. Clear the search to see all rooms."
         }
       },
       "edit_room": {
@@ -1271,7 +1273,8 @@
       "climate_invalid_comfort_adjustment": "Set the maximum comfort target adjustment between 0 and 2.5°C.",
       "climate_proportional_requires_percent": "Proportional control requires a number entity with unit %, minimum 0, maximum 100 and a numeric step.",
       "invalid_freshness_mode": "Choose Automatic or Custom for the sensor freshness limit.",
-      "invalid_quiet_hours": "Choose valid, different start and end times for quiet hours."
+      "invalid_quiet_hours": "Choose valid, different start and end times for quiet hours.",
+      "room_search_no_matches": "No matching options"
     },
     "abort": {
       "already_configured": "Home Environment Manager is already configured.",
@@ -2427,10 +2430,12 @@
         "title": "Room settings",
         "description": "Room settings",
         "data": {
-          "edit_room_area": "Room"
+          "edit_room_area": "Room",
+          "room_search": "Find a room"
         },
         "data_description": {
-          "edit_room_area": "Choose the monitored Home Assistant room whose settings you want to edit. Selecting a room does not move any sensor or device, and does not change its saved settings."
+          "edit_room_area": "Choose the monitored Home Assistant room whose settings you want to edit. Selecting a room does not move any sensor or device, and does not change its saved settings.",
+          "room_search": "Submit to filter by room name or ID. Clear the search to see all rooms."
         }
       },
       "edit_room": {
@@ -2535,7 +2540,8 @@
       "climate_invalid_comfort_adjustment": "Set the maximum comfort target adjustment between 0 and 2.5°C.",
       "climate_proportional_requires_percent": "Proportional control requires a number entity with unit %, minimum 0, maximum 100 and a numeric step.",
       "invalid_freshness_mode": "Choose Automatic or Custom for the sensor freshness limit.",
-      "invalid_quiet_hours": "Choose valid, different start and end times for quiet hours."
+      "invalid_quiet_hours": "Choose valid, different start and end times for quiet hours.",
+      "room_search_no_matches": "No matching options"
     },
     "abort": {
       "setup_area_removed": "Invalid: Rooms to monitor",

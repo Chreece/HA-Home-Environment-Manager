@@ -1163,10 +1163,12 @@
         "title": "Alan · ayarlar",
         "description": "Alan · ayarlar",
         "data": {
-          "edit_room_area": "Cihazlar"
+          "edit_room_area": "Cihazlar",
+          "room_search": "Oda bul"
         },
         "data_description": {
-          "edit_room_area": "Ayarlarını düzenlemek istediğiniz izlenen Home Assistant odasını seçin. Oda seçmek sensör veya cihaz taşımaz, kayıtlı ayarlarını değiştirmez."
+          "edit_room_area": "Ayarlarını düzenlemek istediğiniz izlenen Home Assistant odasını seçin. Oda seçmek sensör veya cihaz taşımaz, kayıtlı ayarlarını değiştirmez.",
+          "room_search": "Oda adına veya kimliğine göre filtrelemek için formu gönderin. Tüm odaları görmek için aramayı temizleyin."
         }
       },
       "edit_room": {
@@ -1271,7 +1273,8 @@
       "climate_invalid_comfort_adjustment": "Konfor hedefindeki azami düzeltmeyi 0 ile 2,5°C arasında ayarlayın.",
       "climate_proportional_requires_percent": "Oransal denetim, birimi %, en düşük değeri 0, en yüksek değeri 100 ve adımı sayısal olan bir number varlığı gerektirir.",
       "invalid_freshness_mode": "Sensör verilerinin geçerlilik süresi için Otomatik veya Özel seçeneğini belirleyin.",
-      "invalid_quiet_hours": "Sessiz saatler için geçerli ve birbirinden farklı başlangıç ve bitiş saatleri seçin."
+      "invalid_quiet_hours": "Sessiz saatler için geçerli ve birbirinden farklı başlangıç ve bitiş saatleri seçin.",
+      "room_search_no_matches": "Eşleşen seçenek yok"
     },
     "abort": {
       "already_configured": "Home Environment Manager - zaten yapılandırılmış.",
@@ -2427,10 +2430,12 @@
         "title": "Alan · ayarlar",
         "description": "Alan · ayarlar",
         "data": {
-          "edit_room_area": "Cihazlar"
+          "edit_room_area": "Cihazlar",
+          "room_search": "Oda bul"
         },
         "data_description": {
-          "edit_room_area": "Ayarlarını düzenlemek istediğiniz izlenen Home Assistant odasını seçin. Oda seçmek sensör veya cihaz taşımaz, kayıtlı ayarlarını değiştirmez."
+          "edit_room_area": "Ayarlarını düzenlemek istediğiniz izlenen Home Assistant odasını seçin. Oda seçmek sensör veya cihaz taşımaz, kayıtlı ayarlarını değiştirmez.",
+          "room_search": "Oda adına veya kimliğine göre filtrelemek için formu gönderin. Tüm odaları görmek için aramayı temizleyin."
         }
       },
       "edit_room": {
@@ -2535,7 +2540,8 @@
       "climate_invalid_comfort_adjustment": "Konfor hedefindeki azami düzeltmeyi 0 ile 2,5°C arasında ayarlayın.",
       "climate_proportional_requires_percent": "Oransal denetim, birimi %, en düşük değeri 0, en yüksek değeri 100 ve adımı sayısal olan bir number varlığı gerektirir.",
       "invalid_freshness_mode": "Sensör verilerinin geçerlilik süresi için Otomatik veya Özel seçeneğini belirleyin.",
-      "invalid_quiet_hours": "Sessiz saatler için geçerli ve birbirinden farklı başlangıç ve bitiş saatleri seçin."
+      "invalid_quiet_hours": "Sessiz saatler için geçerli ve birbirinden farklı başlangıç ve bitiş saatleri seçin.",
+      "room_search_no_matches": "Eşleşen seçenek yok"
     },
     "abort": {
       "setup_area_removed": "Geçersiz: İzlenecek odalar",

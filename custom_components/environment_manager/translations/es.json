@@ -1163,10 +1163,12 @@
         "title": "Área · ajustes",
         "description": "Área · ajustes",
         "data": {
-          "edit_room_area": "Dispositivos"
+          "edit_room_area": "Dispositivos",
+          "room_search": "Buscar una habitación"
         },
         "data_description": {
-          "edit_room_area": "Elija la habitación supervisada de Home Assistant cuyos ajustes desea editar. Seleccionarla no mueve sensores ni dispositivos, ni cambia los ajustes guardados."
+          "edit_room_area": "Elija la habitación supervisada de Home Assistant cuyos ajustes desea editar. Seleccionarla no mueve sensores ni dispositivos, ni cambia los ajustes guardados.",
+          "room_search": "Envía el formulario para filtrar por nombre o identificador de habitación. Borra la búsqueda para ver todas las habitaciones."
         }
       },
       "edit_room": {
@@ -1271,7 +1273,8 @@
       "climate_invalid_comfort_adjustment": "Establece el ajuste máximo del objetivo de confort entre 0 y 2,5°C.",
       "climate_proportional_requires_percent": "El control proporcional requiere una entidad number con unidad %, mínimo 0, máximo 100 y un incremento numérico.",
       "invalid_freshness_mode": "Elige Automático o Personalizado para el límite de antigüedad de las lecturas del sensor.",
-      "invalid_quiet_hours": "Elige horas de inicio y fin válidas y diferentes para el horario de silencio."
+      "invalid_quiet_hours": "Elige horas de inicio y fin válidas y diferentes para el horario de silencio.",
+      "room_search_no_matches": "No se encontraron opciones"
     },
     "abort": {
       "already_configured": "Home Environment Manager ya está configurado.",
@@ -2427,10 +2430,12 @@
         "title": "Área · ajustes",
         "description": "Área · ajustes",
         "data": {
-          "edit_room_area": "Dispositivos"
+          "edit_room_area": "Dispositivos",
+          "room_search": "Buscar una habitación"
         },
         "data_description": {
-          "edit_room_area": "Elija la habitación supervisada de Home Assistant cuyos ajustes desea editar. Seleccionarla no mueve sensores ni dispositivos, ni cambia los ajustes guardados."
+          "edit_room_area": "Elija la habitación supervisada de Home Assistant cuyos ajustes desea editar. Seleccionarla no mueve sensores ni dispositivos, ni cambia los ajustes guardados.",
+          "room_search": "Envía el formulario para filtrar por nombre o identificador de habitación. Borra la búsqueda para ver todas las habitaciones."
         }
       },
       "edit_room": {
@@ -2535,7 +2540,8 @@
       "climate_invalid_comfort_adjustment": "Establece el ajuste máximo del objetivo de confort entre 0 y 2,5°C.",
       "climate_proportional_requires_percent": "El control proporcional requiere una entidad number con unidad %, mínimo 0, máximo 100 y un incremento numérico.",
       "invalid_freshness_mode": "Elige Automático o Personalizado para el límite de antigüedad de las lecturas del sensor.",
-      "invalid_quiet_hours": "Elige horas de inicio y fin válidas y diferentes para el horario de silencio."
+      "invalid_quiet_hours": "Elige horas de inicio y fin válidas y diferentes para el horario de silencio.",
+      "room_search_no_matches": "No se encontraron opciones"
     },
     "abort": {
       "setup_area_removed": "No válido: Estancias que supervisar",

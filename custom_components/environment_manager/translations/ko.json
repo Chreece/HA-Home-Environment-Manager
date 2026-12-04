@@ -1163,10 +1163,12 @@
         "title": "구역 · 설정",
         "description": "구역 · 설정",
         "data": {
-          "edit_room_area": "장치"
+          "edit_room_area": "장치",
+          "room_search": "방 찾기"
         },
         "data_description": {
-          "edit_room_area": "설정을 편집할 모니터링 대상 Home Assistant 방을 선택하세요. 방을 선택해도 센서나 장치는 이동하지 않으며 저장된 설정도 바뀌지 않습니다."
+          "edit_room_area": "설정을 편집할 모니터링 대상 Home Assistant 방을 선택하세요. 방을 선택해도 센서나 장치는 이동하지 않으며 저장된 설정도 바뀌지 않습니다.",
+          "room_search": "제출하면 방 이름 또는 ID로 필터링됩니다. 모든 방을 보려면 검색어를 지우세요."
         }
       },
       "edit_room": {
@@ -1271,7 +1273,8 @@
       "climate_invalid_comfort_adjustment": "쾌적 목표의 최대 조정 폭을 0~2.5°C로 설정하세요.",
       "climate_proportional_requires_percent": "비례 제어에는 단위가 %이고 최솟값 0, 최댓값 100, 숫자 단계 값을 가진 number 엔터티가 필요합니다.",
       "invalid_freshness_mode": "센서 측정값의 유효 기간에 대해 자동 또는 사용자 지정을 선택하세요.",
-      "invalid_quiet_hours": "조용한 시간의 시작과 종료에 유효하고 서로 다른 시각을 선택하세요."
+      "invalid_quiet_hours": "조용한 시간의 시작과 종료에 유효하고 서로 다른 시각을 선택하세요.",
+      "room_search_no_matches": "일치하는 옵션이 없습니다"
     },
     "abort": {
       "already_configured": "Home Environment Manager - 이미 설정됨.",
@@ -2427,10 +2430,12 @@
         "title": "구역 · 설정",
         "description": "구역 · 설정",
         "data": {
-          "edit_room_area": "장치"
+          "edit_room_area": "장치",
+          "room_search": "방 찾기"
         },
         "data_description": {
-          "edit_room_area": "설정을 편집할 모니터링 대상 Home Assistant 방을 선택하세요. 방을 선택해도 센서나 장치는 이동하지 않으며 저장된 설정도 바뀌지 않습니다."
+          "edit_room_area": "설정을 편집할 모니터링 대상 Home Assistant 방을 선택하세요. 방을 선택해도 센서나 장치는 이동하지 않으며 저장된 설정도 바뀌지 않습니다.",
+          "room_search": "제출하면 방 이름 또는 ID로 필터링됩니다. 모든 방을 보려면 검색어를 지우세요."
         }
       },
       "edit_room": {
@@ -2535,7 +2540,8 @@
       "climate_invalid_comfort_adjustment": "쾌적 목표의 최대 조정 폭을 0~2.5°C로 설정하세요.",
       "climate_proportional_requires_percent": "비례 제어에는 단위가 %이고 최솟값 0, 최댓값 100, 숫자 단계 값을 가진 number 엔터티가 필요합니다.",
       "invalid_freshness_mode": "센서 측정값의 유효 기간에 대해 자동 또는 사용자 지정을 선택하세요.",
-      "invalid_quiet_hours": "조용한 시간의 시작과 종료에 유효하고 서로 다른 시각을 선택하세요."
+      "invalid_quiet_hours": "조용한 시간의 시작과 종료에 유효하고 서로 다른 시각을 선택하세요.",
+      "room_search_no_matches": "일치하는 옵션이 없습니다"
     },
     "abort": {
       "setup_area_removed": "잘못됨: 모니터링할 방",
