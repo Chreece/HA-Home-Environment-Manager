@@ -81,7 +81,8 @@ def adaptive_snapshot(*, cfg: dict, payload: dict | None) -> dict:
             value = payload.get(key)
             if _finite(value) and value >= 0:
                 result[key] = value
-        for key in ("performance", "model", "candidate", "verification", "review"):
+        for key in ("performance", "model", "candidate", "verification", "review",
+                    "verified_segment_progress"):
             value = payload.get(key)
             if isinstance(value, dict):
                 result[key] = dict(value)
