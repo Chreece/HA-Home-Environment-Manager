@@ -160,7 +160,12 @@ class ControllerStatusSensor(EquipmentEntity, SensorEntity):
         review_saved = record.get("pid_adaptive", {}) if performance_review else saved_learning
         review_mode = (review.get("operating_mode") or context_mode(review.get("context"))
                        if isinstance(review, dict) else None)
-        review = (review_projection(review, cfg, now, context=review_context,
+        review_cfg = cfg
+        if performance_review and isinstance(adaptive_payload, dict):
+            room = adaptive_payload.get("room_calibration")
+            if isinstance(room, dict) and isinstance(room.get("applied"), dict):
+                review_cfg = {**cfg, **room["applied"]}
+        review = (review_projection(review, review_cfg, now, context=review_context,
                                     saved=review_saved)
                   if review_mode == active_learning_mode else {"state": "none"})
         if review_context is None and review.get("state") == "pending":
@@ -304,7 +309,9 @@ class ControllerStatusSensor(EquipmentEntity, SensorEntity):
             "pid_control_measurement": observed.get("pid_control_measurement"),
             "pid_control_metric": observed.get("pid_control_metric"),
             "pid_control_parameters": {
-                key: cfg.get(key) for key in ("kp", "ki", "kd", "sample_seconds", "cycle_seconds")
+                key: (pid_signature[index + 6] if len(pid_signature) == 12 and index < 3
+                      else cfg.get(key))
+                for index, key in enumerate(("kp", "ki", "kd", "sample_seconds", "cycle_seconds"))
             } if cfg.get("control_mode") == "pid" else None,
             "pid_pwm_state": observed.get("pid_pwm_state"),
             "pid_pwm_effective_cycle_seconds": observed.get(

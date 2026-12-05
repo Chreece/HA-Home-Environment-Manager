@@ -380,6 +380,12 @@ class EquipmentPIDReviewButton(EquipmentEntity, ButtonEntity):
         saved = saved if isinstance(saved, dict) else {}
         reader = getattr(runtime, "_pid_adaptive_context" if performance else "_pid_learning_context", None)
         context = reader(self._spec, cfg=cfg) if callable(reader) else None
+        if performance:
+            reader = getattr(runtime, "_pid_adaptive_live_sample", None)
+            sample = reader(self._spec, cfg=cfg) if callable(reader) else None
+            if sample and sample.get("room_scope"):
+                from .pid_room_gains import proof_settings
+                cfg = proof_settings(cfg, sample)
         return raw, review_projection(raw, cfg, runtime.clock(), context=context,
                                       saved=saved), cfg, context
 

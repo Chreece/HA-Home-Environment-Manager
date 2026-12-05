@@ -15245,6 +15245,8 @@ if (!window.customCards.some(card=>card.type==='home-environment-manager-card'))
       if(!modeMatches)return {...result,state:'waiting',stateLabel:legacy.states.waiting,
         reason:pidPerformanceReason074B4(language,'context_changed'),review:null};
       const verified=diagnostic.context_verified===true;
+      const roomCalibration=diagnostic.room_calibration;
+      const activeGains=roomCalibration?.applied||model.gains;
       let state=diagnostic.status,reason=diagnostic.reason;
       if(['verifying','evaluating'].includes(state)&&typeof diagnostic.verification?.reason==='string')
         reason=diagnostic.verification.reason;
@@ -15257,7 +15259,7 @@ if (!window.customCards.some(card=>card.type==='home-environment-manager-card'))
         typeof rawReview.evidence_id==='string'&&rawReview.evidence_id===diagnostic.evidence_id?rawReview:null;
       if(review){
         const created=pidNumber074(review.created_at),expires=pidNumber074(review.expires_at);
-        if(created===null||expires===null||now<created||now>expires||!pidSameGains074(model.gains,review.current))review=null;
+        if(created===null||expires===null||now<created||now>expires||!pidSameGains074(activeGains,review.current))review=null;
       }
       if(review){state='ready_for_review';reason='recommendation_pending';}
       if(state==='ready_for_review'&&!review){state='waiting';reason='proposal_unavailable';}
@@ -15275,7 +15277,9 @@ if (!window.customCards.some(card=>card.type==='home-environment-manager-card'))
         stateLabel:words.states[state]||legacy.states[state]||legacy.unavailable,
         reason:pidPerformanceReason074B4(language,reason),review,feedback,
         outputKind:typeof diagnostic.output_kind==='string'?diagnostic.output_kind:null,
-        roomComparison:diagnostic.room_comparison?.observation_only===true?diagnostic.room_comparison:null,
+        roomCalibration, gains:activeGains,
+        last:roomCalibration?.receipt||model.last,
+        roomComparison:!roomCalibration&&diagnostic.room_comparison?.observation_only===true?diagnostic.room_comparison:null,
         target:pidNumber074(diagnostic.target),band:pidNumber074(diagnostic.band),
         targetSemantics:diagnostic.target_semantics,
         observation:verified&&duration!==null&&duration>=0?pidPerformanceDuration074B4(duration,language)+
@@ -15315,12 +15319,18 @@ if (!window.customCards.some(card=>card.type==='home-environment-manager-card'))
     return parts.join('');
   }
   function pidPerformanceHtml074B4(model,language,row){
-    if(!model.feedback&&!model.observation&&!model.performance&&!model.candidate&&!model.outputKind&&!model.roomComparison&&model.target==null)return '';
+    if(!model.feedback&&!model.observation&&!model.performance&&!model.candidate&&!model.outputKind&&!model.roomComparison&&!model.roomCalibration&&model.target==null)return '';
     const words=pidPerformanceWords074B4(language),parts=[],feedback=model.feedback||{},unit=typeof feedback.unit==='string'?feedback.unit:'';
     const format=value=>pidPerformanceNumber074B4(value,language)+(unit?' '+unit:'');
     const sourceIds=Array.isArray(feedback.source_ids)?[...new Set(feedback.source_ids.filter(id=>typeof id==='string'))]:[];
     const contributors=Array.isArray(feedback.contributor_ids)?new Set(feedback.contributor_ids.filter(id=>typeof id==='string')):null;
     const measured=pidNumber074(feedback.value);
+    const room=model.roomCalibration;
+    if(room?.condition==='closed'||room?.condition==='interior_open'){
+      const label=hemTextB8(room.condition==='closed'?'Closed room':'Interior door open',language);
+      const state=room.active?pidWords074(language).current:pidWords074(language).saved;
+      parts.push(row(label,state+': '+pidGains074(room.applied,language),'data-hem-pid-room-calibration'));
+    }
     if(words.outputKinds[model.outputKind])parts.push(row(words.output,words.outputKinds[model.outputKind],'data-hem-pid-output074b4'));
     if(measured!==null){
       const description=sourceIds.length>1?words.mean:sourceIds.length===1?words.single:'';

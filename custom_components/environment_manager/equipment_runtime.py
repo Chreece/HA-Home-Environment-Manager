@@ -1657,6 +1657,10 @@ class EquipmentRuntime:
         if comparison is not None:
             comparison.record_output(
                 sample, self._pid_room_boundary(spec, sample) if sample is not None else None)
+        prior = getattr(self, "_pid_adaptive_samples", {}).get(spec.identifier) or {}
+        if sample and sample.get("room_scope") and prior.get("room_scope") != sample["room_scope"]:
+            observer.interrupt("fresh_observations_required")
+            return
         if (sample is None or sample["context"] != observer.context
                 or not sample["output_verified"]):
             observer.interrupt("output_unverified")
@@ -1746,7 +1750,7 @@ class EquipmentRuntime:
         report = provenance.get("reported_at")
         now = self.clock()
         valid_input = finite(report, 0, now) is not None and now-report <= 600
-        return {
+        result = {
             "context": context, "schema_version": 1, "operating_mode": context_data["operating_mode"],
             "native_mode": mode,
             "observed_at": now, "reported_at": report, "measured": measured[metric],
@@ -1768,6 +1772,80 @@ class EquipmentRuntime:
                           "off_since": record.get("off_at", {}).get(cap.primary)},
             "hold_reason": hold or (None if valid_input else "measurement_unavailable"),
         }
+
+        profile = getattr(self, "_pid_room_profile", None)
+        return profile(spec, cfg, result) if callable(profile) else result
+
+    def _pid_room_profile(self, spec, cfg, sample):
+        """Project room proof and report only gains known to be in the PID phase."""
+        from .pid_room_gains import load_profile, scope
+        from .pid_room_observation import enabled_conditions
+        if cfg.get("pid_calibration_method") not in ("adaptive_auto", "adaptive_suggest"):
+            return sample
+        baseline = sample["gains"]
+        memory = getattr(self, "_memory", {}).get(spec.identifier)
+        previous = memory[0] if isinstance(memory, tuple) and len(memory) == 3 else None
+        actual = dict(zip(("kp", "ki", "kd"), previous[6:9])) if (
+            isinstance(previous, tuple) and len(previous) == 12
+            and previous[0] == sample["metric"] and previous[4] == sample["native_mode"]
+        ) else baseline
+        enabled = enabled_conditions(cfg)
+        evidence = self._pid_room_boundary(spec, sample) if enabled else ("disabled", (), (), None)
+        selection = scope(cfg, sample, evidence)
+        if selection is None:
+            can_learn = evidence[0] in ("contacts_required", "disabled") and actual == baseline
+            return {**sample, "gains": actual, "room_boundary": evidence,
+                    "safe": sample["safe"] and can_learn,
+                    "hold_reason": sample["hold_reason"] or (
+                        None if can_learn else "fresh_observations_required")}
+        saved = load_profile(self.records.get(spec.identifier, {}), selection, baseline, self.clock())
+        requested = saved["gains"] if saved else baseline
+        return {**sample, "context": selection["context"], "room_scope": selection,
+                "room_base_context": sample["context"], "room_boundary": evidence,
+                "room_baseline": baseline, "room_requested": requested,
+                "room_receipt": saved["receipt"] if saved else None,
+                "gains": actual, "safe": sample["safe"] and actual == requested}
+
+    def _pid_room_phase(self, spec, cfg, sample, native, previous, memory, anchor, *,
+                        metric, goal, increasing, profile, mode, on_min, off_min):
+        """Return the gains for this tick and an output-preserving memory transfer."""
+        from .pid_room_gains import GAINS, transition
+        base = {key: cfg[key] for key in GAINS}
+        if sample is None:
+            return base, previous, memory, anchor
+        desired = sample.get("room_requested", base)
+        binary = sample["actuator_kind"] == "binary"
+        compatible = (isinstance(previous, tuple) and len(previous) == 12
+                      and previous[:6] == (metric, float(goal), bool(increasing),
+                                           profile, mode, cfg["preset"])
+                      and previous[9:] == (cfg["cycle_seconds"], on_min, off_min))
+        if not compatible:
+            # At a new logical phase, start from baseline. A subsequent tick
+            # can select the trained gains once live output is verified.
+            return base, previous, memory, anchor
+        actual = dict(zip(GAINS, previous[6:9]))
+        if desired == actual:
+            return actual, previous, memory, anchor
+        if desired != base:
+            if (not sample["output_verified"] or sample.get("constraints")
+                    or not sample["soft_permission"]
+                    or (binary and not sample["power_permission"])):
+                desired = base
+        verified_off = (sample["output_verified"]
+                        and all(output_off(self.hass.states.get(entity)) for entity in spec.source_entities)
+                        and native.attributes.get("hvac_action") in (None, "off", "idle"))
+        moved = transition(
+            previous, memory, anchor, desired, now=self.clock(), target=goal,
+            increasing=increasing, sample_seconds=cfg["sample_seconds"],
+            binary=binary and desired != base, verified_off=verified_off,
+            transfer=model.pid_bumpless)
+        if moved is not None:
+            return desired, *moved
+        if desired == base:
+            # If a numerical state transfer cannot preserve output, normal
+            # baseline rebase and native dwell/watchdogs are authoritative.
+            return base, previous, memory, anchor
+        return actual, previous, memory, anchor
 
     def _pid_adaptive_live_sample(self, spec, cfg=None, cap=None, plan=None):
         """Read-only revalidation through the same control input and targets."""
@@ -1837,8 +1915,10 @@ class EquipmentRuntime:
         record = self.records.get(spec.identifier, {})
         assessment = observer.snapshot() if observer is not None else saved_snapshot(record.get("pid_adaptive"))
         context = sample.get("context") if sample else None
+        prior = getattr(self, "_pid_adaptive_samples", {}).get(spec.identifier) or {}
         verified = bool(sample and sample["safe"] and observer is not None
-                        and observer.context == context)
+                        and observer.context == context and
+                        (not sample.get("room_scope") or prior.get("room_scope") == sample["room_scope"]))
         mode = sample["operating_mode"] if sample else cfg.get("operating_mode") or cfg.get("requested_mode")
         if mode is None and cfg.get("control_mode") == "pid":
             # Identify the settings panel even when a sensor is temporarily offline.
@@ -1866,6 +1946,20 @@ class EquipmentRuntime:
                     reason = "measurement_unavailable"
             result.update(status="waiting", reason=reason or "fresh_observations_required",
                           fresh_evidence=False, candidate=None)
+        if sample and sample.get("room_scope"):
+            result["room_calibration"] = {
+                "condition": sample["room_scope"]["condition"],
+                "baseline": sample["room_baseline"],
+                "applied": sample["gains"],
+                "trained": sample["room_receipt"] is not None,
+                "active": sample["room_receipt"] is not None and
+                          sample["gains"] == sample["room_requested"],
+            }
+            if result["room_calibration"]["active"]:
+                receipt = sample["room_receipt"]
+                result["room_calibration"]["receipt"] = {
+                    key: receipt[key] for key in ("at", "previous_gains", "applied_gains")
+                }
         if sample:
             result.update(metric=sample["metric"], unit=sample["unit"], measured=sample["measured"],
                           target=sample["target"], band=sample["band"], increasing=sample["increasing"],
@@ -1959,10 +2053,16 @@ class EquipmentRuntime:
             observer = observers[spec.identifier] = AdaptiveObserver(
                 saved=saved.get("ledger"), now=self.clock(), stepper=model.pid_step,
                 transfer=model.pid_bumpless)
+        previous_sample = samples.get(spec.identifier) or {}
+        if (previous_sample.get("room_scope") != sample.get("room_scope")
+                and (previous_sample.get("room_scope") or sample.get("room_scope"))):
+            observer.interrupt("fresh_observations_required")
         previous = observer.snapshot()
         samples[spec.identifier] = sample
         self._pid_learning_observed(spec)
         read_boundary = getattr(self, "_pid_room_boundary", None)
+        if callable(getattr(self, "_pid_room_profile", None)):
+            read_boundary = None
         comparison = room_job = evidence = None
         if callable(read_boundary):
             from .pid_room_observation import RoomResponseComparison, enabled_conditions
@@ -2009,6 +2109,7 @@ class EquipmentRuntime:
                     or observers.get(spec.identifier) is not original
                     or sample["generation"] != getattr(self, "_pid_learning_generation", {}).get(spec.identifier, 0)
                     or current is None or current["context"] != sample["context"]
+                    or current.get("room_scope") != sample.get("room_scope")
                     or current_cfg.get("operating_mode") != cfg.get("operating_mode")
                     or any(current_cfg.get(key) != cfg.get(key) for key in ("kp", "ki", "kd"))):
                 return True  # Preserve the main-loop event handler's decision.
@@ -2026,6 +2127,9 @@ class EquipmentRuntime:
             else:
                 room_changed = comparison.finish(room_job, room_assessed, record, self.clock())
         status = observer.snapshot()
+        if sample.get("room_scope"):
+            from .pid_room_gains import proof_settings
+            cfg = proof_settings(cfg, sample)
         # Recover interrupted post-write bookkeeping from the receipt stored
         # atomically with the exact active gains.
         receipt = cfg.get("pid_last_calibration")
@@ -2079,6 +2183,7 @@ class EquipmentRuntime:
                     and self._active and self._ready
                     and not getattr(self.hass, "is_stopping", False)):
                 proof["generation"] = sample["generation"]
+                proof["room_scope"] = sample.get("room_scope")
                 task = self.hass.async_create_task(self._pid_adaptive_apply(spec, proof, rollback=rollback))
                 tasks[spec.identifier] = task
                 def finished(done, identifier=spec.identifier):
@@ -2108,7 +2213,13 @@ class EquipmentRuntime:
             plan = model.plan_for(self.manager, spec)
             sample = self._pid_adaptive_live_sample(spec, cfg=cfg, cap=cap, plan=plan)
             observer = getattr(self, "_pid_adaptive_observers", {}).get(spec.identifier)
-            if (sample is None or not sample["safe"] or not sample["output_verified"]
+            if sample and sample.get("room_scope"):
+                from .pid_room_gains import proof_settings
+                cfg = proof_settings(cfg, sample)
+            last = getattr(self, "_pid_adaptive_samples", {}).get(spec.identifier) or {}
+            if (sample is None or sample.get("room_scope") != proof.get("room_scope")
+                    or (sample.get("room_scope") and last.get("room_scope") != sample["room_scope"])
+                    or not sample["safe"] or not sample["output_verified"]
                     or sample["constraints"] or observer is None
                     or observer.context != sample["context"]
                     or not validate_proof(proof, cfg, observer.snapshot(), sample["context"], self.clock())):
@@ -2160,12 +2271,17 @@ class EquipmentRuntime:
         cfg = model.settings(self.manager, spec)
         observer = getattr(self, "_pid_adaptive_observers", {}).get(spec.identifier)
         context = self._pid_adaptive_context(spec, cfg=cfg)
+        sample = self._pid_adaptive_live_sample(spec, cfg=cfg)
+        if sample and sample.get("room_scope"):
+            from .pid_room_gains import proof_settings
+            cfg = proof_settings(cfg, sample)
         if observer is None or context is None or observer.context != context:
             return False
         proof = make_proof(cfg, observer.snapshot(), context, self.clock(), approved_id=token)
         if proof is None:
             return False
         proof["generation"] = getattr(self, "_pid_learning_generation", {}).get(spec.identifier, 0)
+        proof["room_scope"] = sample.get("room_scope") if sample else None
         changes = {**proof["apply"], "pid_last_calibration": calibration_receipt(proof, self.clock())}
         return self._pid_adaptive_authorized(spec, changes, proof, read_only=True)
 
@@ -2174,6 +2290,8 @@ class EquipmentRuntime:
         from .pid_adaptive_store import ALGORITHM, calibration_receipt
         if not isinstance(proof, dict) or proof.get("rollback") is not bool(rollback):
             return False
+        if proof.get("room_scope"):
+            return await self._pid_apply_room_profile(spec, proof, rollback=rollback)
         receipt = calibration_receipt(proof, self.clock())
         changes = {**proof["apply"], "pid_last_calibration": receipt}
         try:
@@ -2206,6 +2324,42 @@ class EquipmentRuntime:
             raise
         except (HomeAssistantError, ValueError, KeyError, TypeError):
             _LOGGER.debug("Performance PID update retained pending current evidence for %s", spec.identifier)
+            return False
+
+    async def _pid_apply_room_profile(self, spec, proof, *, rollback):
+        """Use the ordinary proof gate; store only the selected room profile."""
+        from .pid_adaptive_store import calibration_receipt
+        from .pid_room_gains import STORE_KEY, remember
+        try:
+            async with self._lock(spec.identifier):
+                now = self.clock()
+                receipt = calibration_receipt(proof, now)
+                changes = {**proof["apply"], "pid_last_calibration": receipt}
+                if not self._pid_adaptive_authorized(spec, changes, proof):
+                    return False
+                live = self._pid_adaptive_live_sample(spec)
+                if live is None or live.get("room_scope") != proof["room_scope"]:
+                    return False
+                record = self._record(spec)
+                previous = record.get(STORE_KEY)
+                if not remember(record, proof["room_scope"], live["room_baseline"], receipt, now):
+                    return False
+                try:
+                    await self._save()
+                except BaseException:
+                    if previous is None:
+                        record.pop(STORE_KEY, None)
+                    else:
+                        record[STORE_KEY] = previous
+                    raise
+                # A contact update during saving does not enable these gains.
+                # The tick independently validates their identity and boundary
+                # before they can be used, even after a Home Assistant restart.
+                self._presentation_updates.request(spec.identifier)
+                return True
+        except asyncio.CancelledError:
+            raise
+        except (HomeAssistantError, ValueError, KeyError, TypeError):
             return False
 
     def _pid_learning_context(self, spec: model.ManagedDevice, cfg=None, cap=None,
@@ -2268,6 +2422,10 @@ class EquipmentRuntime:
                     pass
             if review.get("algorithm") == "performance_v1":
                 context = self._pid_adaptive_context(spec, cfg=cfg) if context is None else context
+                sample = self._pid_adaptive_live_sample(spec, cfg=cfg)
+                if sample and sample.get("room_scope"):
+                    from .pid_room_gains import proof_settings
+                    review_cfg = proof_settings(review_cfg, sample)
                 projected = review_projection(review, review_cfg, now, context=context,
                                               saved=record.get("pid_adaptive", {}))
             elif (callable(getattr(self, "_pid_adaptive_context", None))
@@ -2622,12 +2780,17 @@ class EquipmentRuntime:
             cfg = model.settings(self.manager, spec)
             observer = getattr(self, "_pid_adaptive_observers", {}).get(spec.identifier)
             context = self._pid_adaptive_context(spec, cfg=cfg)
+            sample = self._pid_adaptive_live_sample(spec, cfg=cfg)
+            if sample and sample.get("room_scope"):
+                from .pid_room_gains import proof_settings
+                cfg = proof_settings(cfg, sample)
             if observer is None or context is None or observer.context != context:
                 return False
             proof = make_proof(cfg, observer.snapshot(), context, self.clock(), approved_id=token)
             if proof is None:
                 return False
             proof["generation"] = getattr(self, "_pid_learning_generation", {}).get(spec.identifier, 0)
+            proof["room_scope"] = sample.get("room_scope") if sample else None
             return await self._pid_adaptive_apply(spec, proof)
 
         changes = {
@@ -2679,11 +2842,11 @@ class EquipmentRuntime:
         if "timed_setpoint_sequence" in changes:
             raise HomeAssistantError("The timed target setting has been removed")
         if set(changes) & {"pid_learn_room_closed", "pid_learn_interior_open"}:
-            # Shared observation-only preference: no hardware lock, actuation,
-            # recalculation, gain change, or native ownership operation.
+            # Shared room learning preference. Saving it does not dispatch
+            # hardware; the next normal PID tick revalidates the gain selection.
             if (operating_mode is not None or len(changes) != 1
                     or any(type(value) is not bool for value in changes.values())):
-                raise HomeAssistantError("Edit one per-device PID observation preference at a time")
+                raise HomeAssistantError("Edit one per-device PID room learning preference at a time")
             lock = getattr(self.manager, "_device_settings_write_lock", None)
             if lock is None:
                 lock = self.manager._device_settings_write_lock = asyncio.Lock()
@@ -2699,6 +2862,8 @@ class EquipmentRuntime:
                 options[model.SETTINGS] = profiles
                 self.hass.config_entries.async_update_entry(self.manager.entry, options=options)
                 getattr(self, "_pid_room_comparisons", {}).pop(spec.identifier, None)
+                if callable(getattr(self, "_pid_room_profile", None)):
+                    self._interrupt_pid_learning(spec.identifier, "fresh_observations_required")
             self._presentation_updates.request(spec.identifier)
             return
         if "quiet_hours" in changes:
@@ -8121,11 +8286,30 @@ class EquipmentRuntime:
                                 restored_pid = True
                     profile = model.profile_name(cfg, plan)
                     on_min, off_min, _ = model.timing(self.manager, spec, cap)
+                    gains = {key: cfg[key] for key in ("kp", "ki", "kd")}
+                    room_sample = None
+                    room_phase = getattr(self, "_pid_room_phase", None)
+                    if (callable(room_phase)
+                            and cfg.get("pid_calibration_method") in ("adaptive_auto", "adaptive_suggest")):
+                        room_sample = self._pid_adaptive_sample(
+                            spec, cfg, cap, plan, measured, state, mode, metric, goal, increasing, None)
+                        old_signature = previous
+                        gains, previous, memory, anchor = room_phase(
+                            spec, cfg, room_sample, state, previous, memory, anchor,
+                            metric=metric, goal=goal, increasing=increasing, profile=profile,
+                            mode=mode, on_min=on_min, off_min=off_min)
+                        marker = record.get("pid_pwm_run")
+                        if (isinstance(marker, dict) and isinstance(old_signature, tuple)
+                                and isinstance(previous, tuple) and previous != old_signature
+                                and marker.get("signature") == list(old_signature)
+                                and marker.get("anchor") == anchor):
+                            # Gain-only transfer must preserve the already served
+                            # pulse and the full remaining OFF rest.
+                            marker["signature"] = list(previous)
                     signature, rebased, priority_wake = phase_decision(
                         previous, metric=metric, target=goal, increasing=increasing,
                         profile=profile, mode=mode, preset=cfg["preset"],
-                        kp=cfg["kp"], ki=cfg["ki"], kd=cfg["kd"],
-                        cycle_s=cfg["cycle_seconds"],
+                        **gains, cycle_s=cfg["cycle_seconds"],
                         min_on_s=on_min, min_off_s=off_min, measured=value,
                         calculated_target=(
                             metric == "temperature" and profile in ("comfort", "sleep")
@@ -8156,8 +8340,7 @@ class EquipmentRuntime:
                             }
                     memory = model.pid_step(
                         value, goal, self.clock(), increasing=increasing,
-                        kp=cfg["kp"], ki=cfg["ki"], kd=cfg["kd"],
-                        sample=cfg["sample_seconds"], memory=memory,
+                        **gains, sample=cfg["sample_seconds"], memory=memory,
                     )
                     self._memory[spec.identifier] = (signature, memory, anchor)
                     capture_trend = getattr(self.manager, "_capture_control_trends", None)
@@ -8278,11 +8461,22 @@ class EquipmentRuntime:
                                 wanted = True
                             else:
                                 self._profile_wake.pop(spec.identifier, None)
+                    sample = None
                     if callable(adaptive):
                         sample = self._pid_adaptive_sample(
                             spec, cfg, cap, plan, measured, state, mode, metric,
                             goal, increasing, demand)
                         learning_observed = await adaptive(spec, cfg, sample)
+                    if room_sample and room_sample.get("room_scope"):
+                        # Check the contact stamps again after Store/observer
+                        # awaits, before issuing any command based on this tick.
+                        if (self._pid_room_boundary(spec, room_sample) != room_sample["room_boundary"]
+                                or room_sample.get("generation") != getattr(
+                                    self, "_pid_learning_generation", {}).get(spec.identifier, 0)):
+                            wake = getattr(self, "_schedule_pid_pwm_evaluation", None)
+                            if callable(wake):
+                                wake(spec, self.clock() + 1.)
+                            return
                 else:
                     # Hysteresis preserves current output until the opposite boundary.
                     band = .3 if metric == "temperature" else 2 if metric == "humidity" else 50 if metric == "co2" else 2
