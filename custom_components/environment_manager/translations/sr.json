@@ -4170,6 +4170,22 @@
             "name": "Помоћ"
           }
         }
+      },
+      "equipment_pid_learn_room_closed": {
+        "name": "Uči kada je prostorija zatvorena",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "Помоћ"
+          }
+        }
+      },
+      "equipment_pid_learn_interior_open": {
+        "name": "Uči kada su unutrašnja vrata otvorena",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "Помоћ"
+          }
+        }
       }
     },
     "select": {

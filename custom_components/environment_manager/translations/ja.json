@@ -4170,6 +4170,22 @@
             "name": "ヘルプ"
           }
         }
+      },
+      "equipment_pid_learn_room_closed": {
+        "name": "部屋を閉めた状態で学習",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "ヘルプ"
+          }
+        }
+      },
+      "equipment_pid_learn_interior_open": {
+        "name": "室内ドアを開けた状態で学習",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "ヘルプ"
+          }
+        }
       }
     },
     "select": {

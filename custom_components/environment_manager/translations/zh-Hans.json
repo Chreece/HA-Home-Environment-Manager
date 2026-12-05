@@ -4170,6 +4170,22 @@
             "name": "帮助"
           }
         }
+      },
+      "equipment_pid_learn_room_closed": {
+        "name": "房间关闭时学习",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "帮助"
+          }
+        }
+      },
+      "equipment_pid_learn_interior_open": {
+        "name": "室内门打开时学习",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "帮助"
+          }
+        }
       }
     },
     "select": {

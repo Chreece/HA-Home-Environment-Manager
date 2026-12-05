@@ -71,6 +71,16 @@ def adaptive_snapshot(*, cfg: dict, payload: dict | None) -> dict:
                            else item for name, item in value.items()}
         elif isinstance(value, (tuple, list)):
             result[key] = list(value)
+    comparison = payload.get("room_comparison")
+    if isinstance(comparison, dict) and comparison.get("observation_only") is True:
+        profiles = comparison.get("profiles")
+        enabled = comparison.get("enabled")
+        result["room_comparison"] = {
+            "observation_only": True, "condition": comparison.get("condition"),
+            "profiles": {key: dict(profiles[key]) for key in ("closed", "interior_open")
+                         if isinstance(profiles, dict) and isinstance(profiles.get(key), dict)},
+            "enabled": list(enabled) if isinstance(enabled, (list, tuple)) else [],
+        }
     if result["context_verified"]:
         result["fresh_evidence"] = payload.get("fresh_evidence") is True
         if isinstance(payload.get("evidence_id"), str):

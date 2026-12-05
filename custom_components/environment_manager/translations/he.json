@@ -4170,6 +4170,22 @@
             "name": "עזרה"
           }
         }
+      },
+      "equipment_pid_learn_room_closed": {
+        "name": "למידה כשהחדר סגור",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "עזרה"
+          }
+        }
+      },
+      "equipment_pid_learn_interior_open": {
+        "name": "למידה כשהדלת הפנימית פתוחה",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "עזרה"
+          }
+        }
       }
     },
     "select": {

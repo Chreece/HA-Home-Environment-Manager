@@ -55,6 +55,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
         from .equipment_mode_entities import scoped_fields
         from .equipment_door_policy import configured as door_configured
         from .equipment_feature_registration import registered_control
+        from .pid_room_text import FIELDS as ROOM_LEARNING_FIELDS
         return [
             EquipmentQuietSwitch(manager, spec, key)
             for spec in equipment.specs(manager)
@@ -72,6 +73,14 @@ async def async_setup_entry(hass, entry, async_add_entities):
             EquipmentQuietSwitch(manager, spec, key, operating_mode=mode)
             for spec in equipment.specs(manager)
             for mode, key in scoped_fields(manager, spec, "switch")
+        ] + [
+            EquipmentRoomLearningSwitch(manager, spec, key)
+            for spec in equipment.specs(manager)
+            for key in ROOM_LEARNING_FIELDS
+            if (registered_control(registry, "switch", spec, key)
+                or any("pid" in (equipment.mode_descriptor(manager, spec, mode) or {})
+                                .get("control_modes", ())
+                       for mode in equipment.operating_modes(manager, spec)))
         ] + [
             EquipmentQuietSwitch(manager, spec, "door_closed_eco")
             for spec in equipment.specs(manager)
@@ -278,6 +287,42 @@ class EquipmentQuietSwitch(EquipmentEntity, SwitchEntity):
         if self._key == "door_closed_eco":
             return {**attributes, "equipment_option_role": "policy"}
         return {**attributes, **_device_option_metadata(self)}
+
+    async def async_turn_on(self, **kwargs):
+        await self._async_update_controller_settings({self._key: True})
+
+    async def async_turn_off(self, **kwargs):
+        await self._async_update_controller_settings({self._key: False})
+
+
+class EquipmentRoomLearningSwitch(EquipmentEntity, SwitchEntity):
+    """Device-wide observation preference, independent of actuator ownership."""
+
+    _attr_entity_category = EntityCategory.CONFIG
+    _attr_icon = "mdi:chart-bell-curve"
+
+    def __init__(self, manager, spec, key):
+        from .pid_room_text import words
+        self._equipment_init(manager, spec, key)
+        locale = getattr(getattr(manager.hass, "config", None), "language", "en")
+        channel = self._attr_translation_placeholders["channel"]
+        self._attr_name = f"PID · {channel}{words(locale)[key]}"
+
+    @property
+    def is_on(self):
+        return self.controller_settings.get(self._key, True) is True
+
+    @property
+    def extra_state_attributes(self):
+        from .backend_text import presentation_languages
+        from .pid_room_text import words
+        locale = getattr(getattr(self._manager.hass, "config", None), "language", "en")
+        languages = presentation_languages(locale)
+        return {**super().extra_state_attributes, "settings_scope": "device",
+                "setting_key": self._key, "setting_label": words(locale)[self._key],
+                "setting_label_locales": {lang: words(lang)[self._key] for lang in languages},
+                "configuration_help": words(locale)["help"],
+                "configuration_help_locales": {lang: words(lang)["help"] for lang in languages}}
 
     async def async_turn_on(self, **kwargs):
         await self._async_update_controller_settings({self._key: True})

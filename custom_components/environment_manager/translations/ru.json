@@ -4170,6 +4170,22 @@
             "name": "Справка"
           }
         }
+      },
+      "equipment_pid_learn_room_closed": {
+        "name": "Обучение при закрытой комнате",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "Справка"
+          }
+        }
+      },
+      "equipment_pid_learn_interior_open": {
+        "name": "Обучение при открытой внутренней двери",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "Справка"
+          }
+        }
       }
     },
     "select": {

@@ -4170,6 +4170,22 @@
             "name": "راهنما"
           }
         }
+      },
+      "equipment_pid_learn_room_closed": {
+        "name": "یادگیری با اتاق بسته",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "راهنما"
+          }
+        }
+      },
+      "equipment_pid_learn_interior_open": {
+        "name": "یادگیری با درِ داخلی باز",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "راهنما"
+          }
+        }
       }
     },
     "select": {

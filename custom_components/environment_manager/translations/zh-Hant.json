@@ -4170,6 +4170,22 @@
             "name": "說明"
           }
         }
+      },
+      "equipment_pid_learn_room_closed": {
+        "name": "房間關閉時學習",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "說明"
+          }
+        }
+      },
+      "equipment_pid_learn_interior_open": {
+        "name": "室內門開啟時學習",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "說明"
+          }
+        }
       }
     },
     "select": {

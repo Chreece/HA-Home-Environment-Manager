@@ -4170,6 +4170,22 @@
             "name": "உதவி"
           }
         }
+      },
+      "equipment_pid_learn_room_closed": {
+        "name": "அறை மூடியிருக்கும்போது கற்றல்",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "உதவி"
+          }
+        }
+      },
+      "equipment_pid_learn_interior_open": {
+        "name": "உட்புறக் கதவு திறந்திருக்கும்போது கற்றல்",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "உதவி"
+          }
+        }
       }
     },
     "select": {

@@ -4170,6 +4170,22 @@
             "name": "Довідка"
           }
         }
+      },
+      "equipment_pid_learn_room_closed": {
+        "name": "Навчання при зачиненій кімнаті",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "Довідка"
+          }
+        }
+      },
+      "equipment_pid_learn_interior_open": {
+        "name": "Навчання при відчинених внутрішніх дверях",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "Довідка"
+          }
+        }
       }
     },
     "select": {

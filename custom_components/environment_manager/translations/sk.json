@@ -4170,6 +4170,22 @@
             "name": "Pomoc"
           }
         }
+      },
+      "equipment_pid_learn_room_closed": {
+        "name": "Učiť sa pri uzatvorenej miestnosti",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "Pomoc"
+          }
+        }
+      },
+      "equipment_pid_learn_interior_open": {
+        "name": "Učiť sa pri otvorených vnútorných dverách",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "Pomoc"
+          }
+        }
       }
     },
     "select": {

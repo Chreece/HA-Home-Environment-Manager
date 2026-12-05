@@ -9,7 +9,7 @@
     "Visibility does not change saved values, permissions, validation, calibration or physical safety rules."
   ],
   "counts": {
-    "native_catalog": 184,
+    "native_catalog": 186,
     "form_catalog": 758,
     "dynamic_door": 4,
     "dynamic_device": 7,
@@ -19,7 +19,7 @@
   "level_counts": {
     "native_identities": {
       "expert": 46,
-      "advanced": 36,
+      "advanced": 38,
       "basic": 130
     },
     "home_option_keys": {
@@ -158,6 +158,8 @@
       "equipment_pid_fan_capacity_for_mode": "expert",
       "equipment_pid_fan_capacity_mode": "expert",
       "equipment_pid_lambda_minutes": "expert",
+      "equipment_pid_learn_interior_open": "advanced",
+      "equipment_pid_learn_room_closed": "advanced",
       "equipment_pid_process_gain": "expert",
       "equipment_pid_review_approve": "basic",
       "equipment_pid_review_discard": "basic",
@@ -167,6 +169,7 @@
       "equipment_presence_requirement": "basic",
       "equipment_preset": "basic",
       "equipment_quiet_fan_mode": "basic",
+      "equipment_quiet_hours": "basic",
       "equipment_quiet_occupied": "basic",
       "equipment_quiet_percentage": "basic",
       "equipment_quiet_sleep": "basic",
@@ -201,6 +204,7 @@
       "global_occupancy_away_cooldown_minutes": "basic",
       "global_occupancy_source_stale_minutes": "basic",
       "global_setting_announcement_repeat_minutes": "advanced",
+      "global_setting_window_close_cooldown_minutes": "basic",
       "global_setting_window_open_timeout_minutes": "basic",
       "global_threshold_indoor_aqi": "advanced",
       "global_threshold_indoor_co2": "advanced",
@@ -236,6 +240,9 @@
       "home_global_policy_home_policy": "basic",
       "home_global_policy_source_freshness_mode": "basic",
       "home_language": "basic",
+      "home_quiet_hours_enabled": "basic",
+      "home_quiet_hours_end": "basic",
+      "home_quiet_hours_start": "basic",
       "home_shade_announce_before_movement": "basic",
       "home_use_announcement_hub": "basic",
       "prepare_for_arrival": "basic",
@@ -245,12 +252,7 @@
       "shade_lux_enabled": "advanced",
       "shade_lux_entity": "advanced",
       "shade_min_lux": "advanced",
-      "shade_window_entity": "basic",
-      "global_setting_window_close_cooldown_minutes": "basic",
-      "home_quiet_hours_enabled": "basic",
-      "home_quiet_hours_start": "basic",
-      "home_quiet_hours_end": "basic",
-      "equipment_quiet_hours": "basic"
+      "shade_window_entity": "basic"
     },
     "home_option_levels": {
       "ai_conversation_agent": "advanced",
@@ -2287,7 +2289,7 @@
       "same_property_options_alias": null,
       "catalog_path": "strings.json/entity/switch/area_shading_enabled",
       "literal_references": [
-        "custom_components/environment_manager/switch.py:455"
+        "custom_components/environment_manager/switch.py:500"
       ],
       "consumer_status": "capability_and_registry_dependent_native_control"
     },
@@ -2420,6 +2422,28 @@
       "presentation": "basic",
       "same_property_options_alias": null,
       "catalog_path": "strings.json/entity/switch/equipment_quiet_hours",
+      "literal_references": [],
+      "consumer_status": "capability_and_registry_dependent_native_control"
+    },
+    {
+      "kind": "native_catalog",
+      "platform": "switch",
+      "key": "equipment_pid_learn_room_closed",
+      "name": "Learn with room closed",
+      "presentation": "advanced",
+      "same_property_options_alias": null,
+      "catalog_path": "strings.json/entity/switch/equipment_pid_learn_room_closed",
+      "literal_references": [],
+      "consumer_status": "capability_and_registry_dependent_native_control"
+    },
+    {
+      "kind": "native_catalog",
+      "platform": "switch",
+      "key": "equipment_pid_learn_interior_open",
+      "name": "Learn with interior door open",
+      "presentation": "advanced",
+      "same_property_options_alias": null,
+      "catalog_path": "strings.json/entity/switch/equipment_pid_learn_interior_open",
       "literal_references": [],
       "consumer_status": "capability_and_registry_dependent_native_control"
     },
@@ -2590,7 +2614,7 @@
       "literal_references": [
         "custom_components/environment_manager/const.py:11",
         "custom_components/environment_manager/door_coordination.py:177",
-        "custom_components/environment_manager/equipment_model.py:1236",
+        "custom_components/environment_manager/equipment_model.py:1237",
         "custom_components/environment_manager/equipment_power_switch.py:657"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
@@ -3090,7 +3114,7 @@
         "custom_components/environment_manager/dashboard.py:251",
         "custom_components/environment_manager/device_controls.py:103",
         "custom_components/environment_manager/device_controls.py:107",
-        "custom_components/environment_manager/equipment_model.py:1344"
+        "custom_components/environment_manager/equipment_model.py:1345"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -3567,7 +3591,7 @@
       "literal_references": [
         "custom_components/environment_manager/const.py:11",
         "custom_components/environment_manager/door_coordination.py:177",
-        "custom_components/environment_manager/equipment_model.py:1236",
+        "custom_components/environment_manager/equipment_model.py:1237",
         "custom_components/environment_manager/equipment_power_switch.py:657"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
@@ -4038,10 +4062,10 @@
       "literal_references": [
         "custom_components/environment_manager/const.py:25",
         "custom_components/environment_manager/equipment_feature_registration.py:32",
-        "custom_components/environment_manager/equipment_model.py:197",
         "custom_components/environment_manager/equipment_model.py:198",
-        "custom_components/environment_manager/equipment_model.py:201",
-        "custom_components/environment_manager/equipment_model.py:202"
+        "custom_components/environment_manager/equipment_model.py:199",
+        "custom_components/environment_manager/equipment_model.py:202",
+        "custom_components/environment_manager/equipment_model.py:203"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -5103,7 +5127,7 @@
       "literal_references": [
         "custom_components/environment_manager/device_controls.py:180",
         "custom_components/environment_manager/environment_extended.py:167",
-        "custom_components/environment_manager/switch.py:146"
+        "custom_components/environment_manager/switch.py:155"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -5277,8 +5301,8 @@
         "custom_components/environment_manager/config_flow.py:838",
         "custom_components/environment_manager/device_controls.py:180",
         "custom_components/environment_manager/environment_extended.py:187",
-        "custom_components/environment_manager/equipment_model.py:1301",
-        "custom_components/environment_manager/switch.py:120"
+        "custom_components/environment_manager/equipment_model.py:1302",
+        "custom_components/environment_manager/switch.py:129"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -7803,7 +7827,7 @@
       "literal_references": [
         "custom_components/environment_manager/door_settings.py:21",
         "custom_components/environment_manager/equipment_door_policy.py:70",
-        "custom_components/environment_manager/equipment_model.py:1114",
+        "custom_components/environment_manager/equipment_model.py:1115",
         "custom_components/environment_manager/manager.py:410",
         "custom_components/environment_manager/manager.py:739",
         "custom_components/environment_manager/number.py:332"
@@ -7856,7 +7880,7 @@
       "literal_references": [
         "custom_components/environment_manager/const.py:11",
         "custom_components/environment_manager/door_coordination.py:177",
-        "custom_components/environment_manager/equipment_model.py:1236",
+        "custom_components/environment_manager/equipment_model.py:1237",
         "custom_components/environment_manager/equipment_power_switch.py:657"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
@@ -8339,7 +8363,7 @@
         "custom_components/environment_manager/dashboard.py:251",
         "custom_components/environment_manager/device_controls.py:103",
         "custom_components/environment_manager/device_controls.py:107",
-        "custom_components/environment_manager/equipment_model.py:1344"
+        "custom_components/environment_manager/equipment_model.py:1345"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -9365,7 +9389,7 @@
       "literal_references": [
         "custom_components/environment_manager/device_controls.py:180",
         "custom_components/environment_manager/environment_extended.py:167",
-        "custom_components/environment_manager/switch.py:146"
+        "custom_components/environment_manager/switch.py:155"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -9539,8 +9563,8 @@
         "custom_components/environment_manager/config_flow.py:838",
         "custom_components/environment_manager/device_controls.py:180",
         "custom_components/environment_manager/environment_extended.py:187",
-        "custom_components/environment_manager/equipment_model.py:1301",
-        "custom_components/environment_manager/switch.py:120"
+        "custom_components/environment_manager/equipment_model.py:1302",
+        "custom_components/environment_manager/switch.py:129"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -12060,7 +12084,7 @@
       "literal_references": [
         "custom_components/environment_manager/const.py:11",
         "custom_components/environment_manager/door_coordination.py:177",
-        "custom_components/environment_manager/equipment_model.py:1236",
+        "custom_components/environment_manager/equipment_model.py:1237",
         "custom_components/environment_manager/equipment_power_switch.py:657"
       ],
       "consumer_status": "card_adapts_options_form"
@@ -12531,10 +12555,10 @@
       "literal_references": [
         "custom_components/environment_manager/const.py:25",
         "custom_components/environment_manager/equipment_feature_registration.py:32",
-        "custom_components/environment_manager/equipment_model.py:197",
         "custom_components/environment_manager/equipment_model.py:198",
-        "custom_components/environment_manager/equipment_model.py:201",
-        "custom_components/environment_manager/equipment_model.py:202"
+        "custom_components/environment_manager/equipment_model.py:199",
+        "custom_components/environment_manager/equipment_model.py:202",
+        "custom_components/environment_manager/equipment_model.py:203"
       ],
       "consumer_status": "card_adapts_options_form"
     },
@@ -13054,7 +13078,7 @@
       "literal_references": [
         "custom_components/environment_manager/door_settings.py:21",
         "custom_components/environment_manager/equipment_door_policy.py:70",
-        "custom_components/environment_manager/equipment_model.py:1114",
+        "custom_components/environment_manager/equipment_model.py:1115",
         "custom_components/environment_manager/manager.py:410",
         "custom_components/environment_manager/manager.py:739",
         "custom_components/environment_manager/number.py:332"

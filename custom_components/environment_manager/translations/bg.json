@@ -4170,6 +4170,22 @@
             "name": "Помощ"
           }
         }
+      },
+      "equipment_pid_learn_room_closed": {
+        "name": "Обучение при затворена стая",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "Помощ"
+          }
+        }
+      },
+      "equipment_pid_learn_interior_open": {
+        "name": "Обучение при отворена вътрешна врата",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "Помощ"
+          }
+        }
       }
     },
     "select": {

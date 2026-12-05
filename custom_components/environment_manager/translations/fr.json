@@ -4170,6 +4170,22 @@
             "name": "Aide"
           }
         }
+      },
+      "equipment_pid_learn_room_closed": {
+        "name": "Apprendre avec la pièce fermée",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "Aide"
+          }
+        }
+      },
+      "equipment_pid_learn_interior_open": {
+        "name": "Apprendre avec la porte intérieure ouverte",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "Aide"
+          }
+        }
       }
     },
     "select": {

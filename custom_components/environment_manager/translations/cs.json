@@ -4170,6 +4170,22 @@
             "name": "Nápověda"
           }
         }
+      },
+      "equipment_pid_learn_room_closed": {
+        "name": "Učit se při uzavřené místnosti",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "Nápověda"
+          }
+        }
+      },
+      "equipment_pid_learn_interior_open": {
+        "name": "Učit se při otevřených vnitřních dveřích",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "Nápověda"
+          }
+        }
       }
     },
     "select": {

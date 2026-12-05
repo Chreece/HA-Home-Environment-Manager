@@ -108,6 +108,12 @@ def synchronize_setting_metadata(obj, locale, names, help_catalog):
             'name': quiet_text[label],
             'state_attributes': {'configuration_help': {'name': help_name}},
         }
+    room_learning = importlib.import_module('_hem_native_translation_build.pid_room_text')
+    for key in room_learning.FIELDS:
+        obj['entity']['switch']['equipment_' + key] = {
+            'name': room_learning.words(locale)[key],
+            'state_attributes': {'configuration_help': {'name': help_name}},
+        }
     for domain in ('number', 'select', 'switch', 'button', 'time'):
         for key, entry in obj['entity'][domain].items():
             if key.startswith('equipment_'):

@@ -4170,6 +4170,22 @@
             "name": "Pomoc"
           }
         }
+      },
+      "equipment_pid_learn_room_closed": {
+        "name": "Ucz się przy zamkniętym pomieszczeniu",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "Pomoc"
+          }
+        }
+      },
+      "equipment_pid_learn_interior_open": {
+        "name": "Ucz się przy otwartych drzwiach wewnętrznych",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "Pomoc"
+          }
+        }
       }
     },
     "select": {

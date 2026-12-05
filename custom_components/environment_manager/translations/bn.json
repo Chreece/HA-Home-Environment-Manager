@@ -4170,6 +4170,22 @@
             "name": "সাহায্য"
           }
         }
+      },
+      "equipment_pid_learn_room_closed": {
+        "name": "ঘর বন্ধ থাকলে শেখা",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "সাহায্য"
+          }
+        }
+      },
+      "equipment_pid_learn_interior_open": {
+        "name": "ভেতরের দরজা খোলা থাকলে শেখা",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "সাহায্য"
+          }
+        }
       }
     },
     "select": {
