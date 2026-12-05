@@ -3264,8 +3264,8 @@
         "custom_components/environment_manager/device_controls.py:247",
         "custom_components/environment_manager/device_controls.py:420",
         "custom_components/environment_manager/device_controls.py:438",
-        "custom_components/environment_manager/discovery.py:459",
-        "custom_components/environment_manager/discovery.py:470"
+        "custom_components/environment_manager/discovery.py:462",
+        "custom_components/environment_manager/discovery.py:473"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -7541,8 +7541,8 @@
         "custom_components/environment_manager/device_controls.py:247",
         "custom_components/environment_manager/device_controls.py:420",
         "custom_components/environment_manager/device_controls.py:438",
-        "custom_components/environment_manager/discovery.py:459",
-        "custom_components/environment_manager/discovery.py:470"
+        "custom_components/environment_manager/discovery.py:462",
+        "custom_components/environment_manager/discovery.py:473"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -7698,8 +7698,8 @@
         "custom_components/environment_manager/device_controls.py:247",
         "custom_components/environment_manager/device_controls.py:420",
         "custom_components/environment_manager/device_controls.py:438",
-        "custom_components/environment_manager/discovery.py:459",
-        "custom_components/environment_manager/discovery.py:470"
+        "custom_components/environment_manager/discovery.py:462",
+        "custom_components/environment_manager/discovery.py:473"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -11757,8 +11757,8 @@
         "custom_components/environment_manager/device_controls.py:247",
         "custom_components/environment_manager/device_controls.py:420",
         "custom_components/environment_manager/device_controls.py:438",
-        "custom_components/environment_manager/discovery.py:459",
-        "custom_components/environment_manager/discovery.py:470"
+        "custom_components/environment_manager/discovery.py:462",
+        "custom_components/environment_manager/discovery.py:473"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -12792,8 +12792,8 @@
         "custom_components/environment_manager/device_controls.py:247",
         "custom_components/environment_manager/device_controls.py:420",
         "custom_components/environment_manager/device_controls.py:438",
-        "custom_components/environment_manager/discovery.py:459",
-        "custom_components/environment_manager/discovery.py:470"
+        "custom_components/environment_manager/discovery.py:462",
+        "custom_components/environment_manager/discovery.py:473"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -12949,8 +12949,8 @@
         "custom_components/environment_manager/device_controls.py:247",
         "custom_components/environment_manager/device_controls.py:420",
         "custom_components/environment_manager/device_controls.py:438",
-        "custom_components/environment_manager/discovery.py:459",
-        "custom_components/environment_manager/discovery.py:470"
+        "custom_components/environment_manager/discovery.py:462",
+        "custom_components/environment_manager/discovery.py:473"
       ],
       "consumer_status": "card_adapts_options_form"
     },

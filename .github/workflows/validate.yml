@@ -15,7 +15,53 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  reuse-pr-validation:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    outputs:
+      reuse: ${{ steps.compare.outputs.reuse }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Find a green run for the PR that merged this commit
+        id: candidate
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I .github/scripts/find_reusable_validation.py
+      - name: Fetch the exact tested tree from that run attempt
+        id: proof
+        if: steps.candidate.outputs.run_id != ''
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.candidate.outputs.run_id }}
+          name: hem-tested-tree-${{ steps.candidate.outputs.attempt }}
+          path: ${{ runner.temp }}/hem-pr-validation
+      - name: Reuse validation only for an identical tree
+        id: compare
+        if: steps.proof.outcome == 'success'
+        env:
+          PROOF: ${{ runner.temp }}/hem-pr-validation/tree
+        run: |
+          set -euo pipefail
+          if git rev-parse 'HEAD^{tree}' | cmp -s - "$PROOF"; then
+            echo "reuse=true" >> "$GITHUB_OUTPUT"
+            echo "Exact merged tree already passed PR validation."
+          else
+            echo "No exact tested tree match. Running the full suite."
+          fi
+
   card-webkit:
+    needs: reuse-pr-validation
+    if: ${{ !cancelled() && needs.reuse-pr-validation.outputs.reuse != 'true' }}
     runs-on: ubuntu-24.04
     container:
       image: mcr.microsoft.com/playwright/python:v1.57.0-noble@sha256:3de745b23fc4b33fccbcb3f592ee52dd5c80ce79f19f839c825ce23364e403c1
@@ -29,6 +75,8 @@ jobs:
       - run: python -I .github/tests/test_card_module_loading.py webkit
 
   source-package:
+    needs: reuse-pr-validation
+    if: ${{ !cancelled() && needs.reuse-pr-validation.outputs.reuse != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
@@ -113,7 +161,9 @@ jobs:
               original.symlink_to(entry, target_is_directory=entry.is_dir())
           PYCODE
       - name: Validate beta/stable publication guards and canonical ZIP
-        run: python -I .github/tests/test_publish_release.py
+        run: |
+          python -I .github/tests/test_publish_release.py
+          python -I .github/tests/test_find_reusable_validation.py
       - name: Package and inspect canonical HACS integration
         run: |
           python -I - <<'PY'
@@ -161,6 +211,8 @@ jobs:
           PY
 
   runtime-room:
+    needs: reuse-pr-validation
+    if: ${{ !cancelled() && needs.reuse-pr-validation.outputs.reuse != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
@@ -360,6 +412,8 @@ jobs:
           python -I .github/tests/test_061b5_announcement_delivery.py
 
   runtime-device:
+    needs: reuse-pr-validation
+    if: ${{ !cancelled() && needs.reuse-pr-validation.outputs.reuse != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
@@ -527,6 +581,8 @@ jobs:
           python -I .github/tests/test_061b8_dehumidifier_fan.py
 
   chromium-settings:
+    needs: reuse-pr-validation
+    if: ${{ !cancelled() && needs.reuse-pr-validation.outputs.reuse != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
@@ -549,6 +605,8 @@ jobs:
           PYCODE
       - name: Install runner-only Home Assistant and browser test packages
         run: python -m pip install 'homeassistant==2026.10.4' 'playwright==1.57.0'
+      - name: Verify inherited areas for native power relays with real HA registries
+        run: python -I .github/tests/test_child_device_supply_area.py
       - name: Verify live-only Recorder metadata with actual HA entity classes
         run: python -I .github/tests/test_recorder_attribute_policy.py --with-ha
       - name: Two-row room tabs, floor grouping and quiet-hours settings in Chromium
@@ -632,6 +690,8 @@ jobs:
           if-no-files-found: ignore
 
   chromium-interactions:
+    needs: reuse-pr-validation
+    if: ${{ !cancelled() && needs.reuse-pr-validation.outputs.reuse != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
@@ -756,6 +816,8 @@ jobs:
           if-no-files-found: ignore
 
   chromium-regressions:
+    needs: reuse-pr-validation
+    if: ${{ !cancelled() && needs.reuse-pr-validation.outputs.reuse != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
@@ -814,15 +876,37 @@ jobs:
           done
           exit "$hem_browser_status"
 
-  # Keep the existing required check and publish only when all shards pass.
+  # Required check; the publisher still consumes only successful main runs.
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     if: ${{ always() }}
-    needs: [source-package, runtime-room, runtime-device, chromium-settings, chromium-interactions, chromium-regressions, card-webkit]
+    needs: [reuse-pr-validation, source-package, runtime-room, runtime-device, chromium-settings, chromium-interactions, chromium-regressions, card-webkit]
     steps:
-      - name: Require every validation shard to succeed
+      - name: Verify the full suite or exact-tree reuse
         env:
           HEM_VALIDATION_RESULTS: ${{ toJSON(needs) }}
         run: |
-          echo "$HEM_VALIDATION_RESULTS" | jq -e 'length > 0 and all(.[]; .result == "success")'
+          echo "$HEM_VALIDATION_RESULTS" | jq -e '
+            ."reuse-pr-validation" as $reuse |
+            del(."reuse-pr-validation") |
+            length == 7 and
+            (if $reuse.result == "success" and $reuse.outputs.reuse == "true"
+             then all(.[]; .result == "skipped")
+             else all(.[]; .result == "success") end)'
+      - uses: actions/checkout@v4
+        if: github.event_name == 'pull_request' && github.base_ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Record the tree tested by the PR merge ref
+        if: github.event_name == 'pull_request' && github.base_ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository
+        run: git rev-parse 'HEAD^{tree}' > "${RUNNER_TEMP}/tree"
+      - name: Save tested tree for the post-merge check
+        if: github.event_name == 'pull_request' && github.base_ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/upload-artifact@v4
+        with:
+          name: hem-tested-tree-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/tree
+          if-no-files-found: error
+          retention-days: 7
