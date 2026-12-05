@@ -236,6 +236,7 @@ class EquipmentRuntime:
         # sample as pid_step. Raw response intervals remain session-only.
         self._pid_adaptive_observers: dict[str, Any] = {}
         self._pid_adaptive_samples: dict[str, dict] = {}
+        self._pid_room_comparisons: dict[str, Any] = {}
         self._pid_adaptive_tasks: dict[str, asyncio.Task] = {}
         self._pid_learning_holds: dict[str, dict] = {}
         # Volatile continuity proof. Integer generations cannot collide when
@@ -878,6 +879,7 @@ class EquipmentRuntime:
         self._pid_offline_previews.clear()
         getattr(self, "_pid_adaptive_observers", {}).clear()
         getattr(self, "_pid_adaptive_samples", {}).clear()
+        getattr(self, "_pid_room_comparisons", {}).clear()
         for name in ("_pid_learning_generation", "_pid_learning_edges",
                      "_pid_learning_observed_edges", "_pid_review_notice_attempts"):
             getattr(self, name, {}).clear()
@@ -1651,6 +1653,10 @@ class EquipmentRuntime:
         if observer is None:
             return
         sample = self._pid_adaptive_live_sample(spec)
+        comparison = getattr(self, "_pid_room_comparisons", {}).get(spec.identifier)
+        if comparison is not None:
+            comparison.record_output(
+                sample, self._pid_room_boundary(spec, sample) if sample is not None else None)
         if (sample is None or sample["context"] != observer.context
                 or not sample["output_verified"]):
             observer.interrupt("output_unverified")
@@ -1810,6 +1816,16 @@ class EquipmentRuntime:
         sample = self._pid_adaptive_live_sample(spec, cfg=cfg, cap=cap, plan=plan)
         return sample["context"] if sample is not None and sample["feedback"].get("reported_at") is not None else None
 
+    def _pid_room_boundary(self, spec, sample):
+        """Read only local contact evidence; failure cannot block normal PID."""
+        from .pid_room_observation import boundary
+        try:
+            return boundary(self.hass, spec.area_id, model.room_config(self.manager, spec),
+                            self.manager.settings, self.manager.plan, self.clock(),
+                            sample.get("sample_seconds"))
+        except (AttributeError, KeyError, TypeError, ValueError, OverflowError):
+            return ("contact_unknown", (), (), None)
+
     def _pid_adaptive_status(self, spec, cfg=None, cap=None, plan=None):
         """Current feedback and assessment; restored ledgers never imply live proof."""
         from .pid_adaptive_store import saved_snapshot
@@ -1854,6 +1870,15 @@ class EquipmentRuntime:
             result.update(metric=sample["metric"], unit=sample["unit"], measured=sample["measured"],
                           target=sample["target"], band=sample["band"], increasing=sample["increasing"],
                           target_semantics=sample["target_semantics"])
+        read_boundary = getattr(self, "_pid_room_boundary", None)
+        if (sample and callable(read_boundary)
+                and cfg.get("pid_calibration_method") in ("adaptive_auto", "adaptive_suggest")):
+            from .pid_room_observation import RoomResponseComparison, enabled_conditions
+            enabled = enabled_conditions(cfg)
+            comparison = getattr(self, "_pid_room_comparisons", {}).get(spec.identifier)
+            result["room_comparison"] = (comparison or RoomResponseComparison()).snapshot(
+                sample, read_boundary(spec, sample) if enabled else ("disabled", (), (), None),
+                record, self.clock(), enabled)
         return result
 
     def _pid_adaptive_remember(self, record, context, ledger):
@@ -1937,6 +1962,35 @@ class EquipmentRuntime:
         previous = observer.snapshot()
         samples[spec.identifier] = sample
         self._pid_learning_observed(spec)
+        read_boundary = getattr(self, "_pid_room_boundary", None)
+        comparison = room_job = evidence = None
+        if callable(read_boundary):
+            from .pid_room_observation import RoomResponseComparison, enabled_conditions
+            comparisons = self._pid_room_comparisons
+            enabled = enabled_conditions(cfg)
+            evidence = read_boundary(spec, sample) if enabled else ("disabled", (), (), None)
+            comparison = comparisons.get(spec.identifier)
+            if evidence[0] in enabled:
+                if comparison is None:
+                    comparison = comparisons[spec.identifier] = RoomResponseComparison()
+                room_job = comparison.prepare(sample, evidence, stepper=model.pid_step,
+                                              transfer=model.pid_bumpless)
+            elif comparison is not None:
+                comparison.interrupt()
+
+        def evaluate_both(active, observation):
+            changed = active.observe(observation)
+            assessed = False
+            if room_job is not None:
+                try:
+                    assessed = room_job[1].observe(room_job[2])
+                except Exception:
+                    # An optional diagnostic failure must not block live PID.
+                    _LOGGER.debug("Room PID comparison could not be evaluated", exc_info=True)
+                    return changed, None
+            return changed, assessed
+
+        room_assessed = False
         executor = getattr(self.hass, "async_add_executor_job", None)
         if callable(executor):
             # Fitting/replay can cost tens of milliseconds. Assess an isolated
@@ -1944,7 +1998,11 @@ class EquipmentRuntime:
             # observer and invalidate this result if anything changes meanwhile.
             original = observer
             candidate_observer = deepcopy(observer)
-            changed = await executor(candidate_observer.observe, deepcopy(sample))
+            if room_job is None:
+                changed = await executor(candidate_observer.observe, deepcopy(sample))
+            else:
+                changed, room_assessed = await executor(evaluate_both, candidate_observer,
+                                                        deepcopy(sample))
             current_cfg = model.settings(self.manager, spec)
             current = self._pid_adaptive_live_sample(spec, cfg=current_cfg)
             if (not self._active or not self._ready
@@ -1956,7 +2014,17 @@ class EquipmentRuntime:
                 return True  # Preserve the main-loop event handler's decision.
             observer = observers[spec.identifier] = candidate_observer
         else:
-            changed = observer.observe(sample)
+            changed, room_assessed = evaluate_both(observer, sample)
+        room_changed = False
+        if room_job is not None:
+            # Output/config generation was rechecked above. Also recheck the
+            # contact timestamps: opening and reclosing during a fit is new evidence.
+            if (room_assessed is None
+                    or self._pid_room_comparisons.get(spec.identifier) is not comparison
+                    or read_boundary(spec, sample) != evidence):
+                comparison.interrupt()
+            else:
+                room_changed = comparison.finish(room_job, room_assessed, record, self.clock())
         status = observer.snapshot()
         # Recover interrupted post-write bookkeeping from the receipt stored
         # atomically with the exact active gains.
@@ -1995,7 +2063,9 @@ class EquipmentRuntime:
         if substantive or dirty or switched:
             self._pid_adaptive_remember(record, sample["context"], ledger)
             await self._save()
-        if changed or dirty or status != previous:
+        # Room summaries are included in normal Store writes only. A
+        # comparison alone must not trigger I/O or affect command admission.
+        if changed or dirty or room_changed or status != previous:
             self._presentation_updates.request(spec.identifier)
         if dirty:
             self._schedule_pid_review_notice(spec)
@@ -2608,6 +2678,29 @@ class EquipmentRuntime:
         """Validate edits to one operating profile or shared physical settings."""
         if "timed_setpoint_sequence" in changes:
             raise HomeAssistantError("The timed target setting has been removed")
+        if set(changes) & {"pid_learn_room_closed", "pid_learn_interior_open"}:
+            # Shared observation-only preference: no hardware lock, actuation,
+            # recalculation, gain change, or native ownership operation.
+            if (operating_mode is not None or len(changes) != 1
+                    or any(type(value) is not bool for value in changes.values())):
+                raise HomeAssistantError("Edit one per-device PID observation preference at a time")
+            lock = getattr(self.manager, "_device_settings_write_lock", None)
+            if lock is None:
+                lock = self.manager._device_settings_write_lock = asyncio.Lock()
+            async with lock:
+                if not self._ready or not self._current_spec(spec):
+                    raise HomeAssistantError("Controller storage or source identity is unavailable")
+                options = deepcopy(self.manager.entry.options)
+                profiles = deepcopy(self.manager.settings.get(model.SETTINGS, {}))
+                profiles = profiles if isinstance(profiles, dict) else {}
+                previous = profiles.get(spec.identifier)
+                previous = previous if isinstance(previous, dict) else {}
+                profiles[spec.identifier] = {**previous, **changes}
+                options[model.SETTINGS] = profiles
+                self.hass.config_entries.async_update_entry(self.manager.entry, options=options)
+                getattr(self, "_pid_room_comparisons", {}).pop(spec.identifier, None)
+            self._presentation_updates.request(spec.identifier)
+            return
         if "quiet_hours" in changes:
             # One shared opt-in, independent of native command journals and
             # mode selection. Saving it does not claim or power an appliance.
@@ -7042,6 +7135,9 @@ class EquipmentRuntime:
         if generations is None:
             generations = self._pid_learning_generation = {}
         generations[identifier] = generations.get(identifier, 0) + 1
+        comparison = getattr(self, "_pid_room_comparisons", {}).get(identifier)
+        if comparison is not None and not preserve_adaptive:
+            comparison.interrupt()
         adaptive = getattr(self, "_pid_adaptive_observers", {}).get(identifier)
         if adaptive is not None and not preserve_adaptive:
             adaptive.interrupt(reason)

@@ -4170,6 +4170,22 @@
             "name": "Hjælp"
           }
         }
+      },
+      "equipment_pid_learn_room_closed": {
+        "name": "Lær med lukket rum",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "Hjælp"
+          }
+        }
+      },
+      "equipment_pid_learn_interior_open": {
+        "name": "Lær med åben indvendig dør",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "Hjælp"
+          }
+        }
       }
     },
     "select": {

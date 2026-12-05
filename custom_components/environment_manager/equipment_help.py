@@ -8,6 +8,7 @@ from __future__ import annotations
 if __package__:
     from .backend_text import translated_text, resolve_language
     from .quiet_hours_text import QUIET_HOURS_TEXT
+    from .pid_room_text import FIELDS as ROOM_LEARNING_FIELDS, words as room_learning_words
 else:
     from pathlib import Path
     from runpy import run_path
@@ -15,6 +16,8 @@ else:
     translated_text = _text_helpers["translated_text"]
     resolve_language = _text_helpers["resolve_language"]
     QUIET_HOURS_TEXT = run_path(str(Path(__file__).with_name("quiet_hours_text.py")))["QUIET_HOURS_TEXT"]
+    _room_learning_text = run_path(str(Path(__file__).with_name("pid_room_text.py")))
+    ROOM_LEARNING_FIELDS, room_learning_words = _room_learning_text["FIELDS"], _room_learning_text["words"]
 
 
 
@@ -667,6 +670,8 @@ HELP["quiet_hours"] = tuple(
 
 def equipment_configuration_help(key: str, locale: str = "en", *, modes=None) -> str:
     """Describe one setting, using only supplied device modes when applicable."""
+    if key in ROOM_LEARNING_FIELDS:
+        return room_learning_words(locale)["help"]
     language = resolve_language(locale)
     index = {"en": 0, "el": 1, "de": 2}.get(language)
     def localized(values):

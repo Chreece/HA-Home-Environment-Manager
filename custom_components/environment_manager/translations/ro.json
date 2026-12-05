@@ -4170,6 +4170,22 @@
             "name": "Ajutor"
           }
         }
+      },
+      "equipment_pid_learn_room_closed": {
+        "name": "Învață cu încăperea închisă",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "Ajutor"
+          }
+        }
+      },
+      "equipment_pid_learn_interior_open": {
+        "name": "Învață cu ușa interioară deschisă",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "Ajutor"
+          }
+        }
       }
     },
     "select": {

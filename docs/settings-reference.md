@@ -249,6 +249,8 @@ Look up the label or its translation key when comparing settings across installa
 | Home profile · cool target | Basic | Device or context dependent | `equipment_target_home_cool` |
 | Home profile · heat target | Basic | Device or context dependent | `equipment_target_home_heat` |
 | Home profile · humidity target | Basic | Device or context dependent | `equipment_target_home_humidity` |
+| Learn with interior door open | Advanced | switch | `equipment_pid_learn_interior_open` |
+| Learn with room closed | Advanced | switch | `equipment_pid_learn_room_closed` |
 | Manual profile · cool target | Basic | Device or context dependent | `equipment_target_manual_cool` |
 | Manual profile · heat target | Basic | Device or context dependent | `equipment_target_manual_heat` |
 | Manual profile · humidity target | Basic | Device or context dependent | `equipment_target_manual_humidity` |

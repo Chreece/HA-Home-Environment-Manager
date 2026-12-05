@@ -4170,6 +4170,22 @@
             "name": "Help"
           }
         }
+      },
+      "equipment_pid_learn_room_closed": {
+        "name": "Learn with room closed",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "Help"
+          }
+        }
+      },
+      "equipment_pid_learn_interior_open": {
+        "name": "Learn with interior door open",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "Help"
+          }
+        }
       }
     },
     "select": {

@@ -4170,6 +4170,22 @@
             "name": "Trợ giúp"
           }
         }
+      },
+      "equipment_pid_learn_room_closed": {
+        "name": "Học khi phòng đóng kín",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "Trợ giúp"
+          }
+        }
+      },
+      "equipment_pid_learn_interior_open": {
+        "name": "Học khi cửa trong nhà mở",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "Trợ giúp"
+          }
+        }
       }
     },
     "select": {

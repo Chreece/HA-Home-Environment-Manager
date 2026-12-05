@@ -90,6 +90,7 @@ DEFAULTS = {"control_mode": "existing", "preset": "none", "requested_mode": None
             "off_state_watchdog_mode": "monitor_recover",
             "quiet_fan_mode": None, "profile_targets": {}, "profile_fans": {},
             "pid_calibration_method": "adaptive_suggest", "pid_last_calibration": None,
+            "pid_learn_room_closed": True, "pid_learn_interior_open": True,
             # Observe only; never alter gains without per-device opt-in.
             "pid_adaptation_mode": "observe",
             "pid_fan_capacity_mode": "legacy",

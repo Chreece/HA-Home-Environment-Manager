@@ -4170,6 +4170,22 @@
             "name": "Βοήθεια"
           }
         }
+      },
+      "equipment_pid_learn_room_closed": {
+        "name": "Εκμάθηση με κλειστό δωμάτιο",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "Βοήθεια"
+          }
+        }
+      },
+      "equipment_pid_learn_interior_open": {
+        "name": "Εκμάθηση με ανοιχτή εσωτερική πόρτα",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "Βοήθεια"
+          }
+        }
       }
     },
     "select": {

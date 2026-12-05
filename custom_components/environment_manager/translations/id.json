@@ -4170,6 +4170,22 @@
             "name": "Bantuan"
           }
         }
+      },
+      "equipment_pid_learn_room_closed": {
+        "name": "Pelajari saat ruangan tertutup",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "Bantuan"
+          }
+        }
+      },
+      "equipment_pid_learn_interior_open": {
+        "name": "Pelajari saat pintu dalam terbuka",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "Bantuan"
+          }
+        }
       }
     },
     "select": {

@@ -1044,3 +1044,25 @@ and [entity-specific Recorder purging](https://www.home-assistant.io/actions/rec
 For a reproducible problem, open an
 [issue](https://github.com/Chreece/HA-Home-Environment-Manager/issues) with the displayed reason, relevant settings, a brief Home Assistant environment description, and
 steps to reproduce. Remove personal details from logs and screenshots.
+
+### Compare PID behavior with interior doors open or closed
+
+For each adaptive PID device, **PID and calibration → Advanced** offers two
+independent preferences: **Learn with room closed** and **Learn with interior
+door open**. Both are on by default for adaptive PID; turning either off
+stops that observation without changing the configured calibration method
+or active gains. This comparison never applies, schedules, or proposes a
+gain change through the usual calibration controls.
+
+HEM needs a verified interior door contact and a verified exterior boundary
+contact (a window or an explicitly configured exterior door). All enrolled
+exterior contacts must be closed. Open exterior or fire doors, unavailable or
+restored contacts, and recent transitions interrupt comparisons. After
+settling, measurements from every contributor must be new for that condition.
+A closed contact describes the measured position, not airtightness.
+
+The PID status shows the current condition and the separate qualified
+measurements and tracking results. Displayed results are from comparable
+targets, modes, gains and sensor/control configurations, not a 24-hour total.
+Only bounded summaries are retained; unfinished raw observations are not
+restored after restart.

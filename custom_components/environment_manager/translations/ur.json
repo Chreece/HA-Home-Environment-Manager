@@ -4170,6 +4170,22 @@
             "name": "مدد"
           }
         }
+      },
+      "equipment_pid_learn_room_closed": {
+        "name": "کمرہ بند ہونے پر سیکھیں",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "مدد"
+          }
+        }
+      },
+      "equipment_pid_learn_interior_open": {
+        "name": "اندرونی دروازہ کھلا ہونے پر سیکھیں",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "مدد"
+          }
+        }
       }
     },
     "select": {

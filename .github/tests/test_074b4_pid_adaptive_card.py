@@ -237,6 +237,17 @@ def browser_checks():
                   platform:'environment_manager',unique_id:'ctrl_a_mode_'+mode+'_'+key,translation_key:'equipment_'+key});
               }
               add('dry','control_mode','pid');
+              for(const [key,value,label] of [
+                ['pid_learn_room_closed','on','Learn with room closed'],
+                ['pid_learn_interior_open','off','Learn with interior door open']
+              ]){
+                const id='switch.'+key;
+                states[id]={state:value,attributes:{...states['number.dry_kp'].attributes,
+                  settings_scope:'device',operating_mode:null,setting_key:key,setting_label:label,
+                  friendly_name:'PID · '+label}};
+                deviceRegistry.push({entity_id:id,device_id:'hem-controller-device',config_entry_id:'entry0',
+                  platform:'environment_manager',unique_id:'ctrl_a_'+key,translation_key:'equipment_'+key});
+              }
               for(const [key,value] of Object.entries({kp:10,ki:.1,kd:0,control_mode:'pid',pid_calibration_method:'adaptive_auto'}))add('heat',key,value);
               window.adaptive={schema_version:1,engine:'performance',status:'collecting',reason:'insufficient_evidence',
                 operating_mode:'heat',context_verified:true,metric:'temperature',increasing:true,
@@ -244,7 +255,9 @@ def browser_checks():
                 feedback:{value:20.8,metric:'temperature',unit:'°C',aggregation:'mean',
                   source_ids:['sensor.room_temperature_by_the_sofa','sensor.room_temperature_by_the_window'],
                   contributor_ids:['sensor.room_temperature_by_the_sofa','sensor.room_temperature_by_the_window']},
-                performance:{within_band_fraction:.8,mean_absolute_error:.2}};
+                performance:{within_band_fraction:.8,mean_absolute_error:.2},
+                room_comparison:{observation_only:true,condition:'closed',enabled:['closed'],
+                  profiles:{closed:{samples:24,observed_seconds:900,within_band_fraction:.73,reason:'tracking_well'}}}};
               window.pidStatus={area_id:'living',source_entity_ids:['climate.native_heater'],controller_id:'ctrl_a',
                 status_code:'controlling',control_method:'pid',selected_operating_mode:'heat',pid_calibration_method:'adaptive_auto',
                 pid_control_parameters:{kp:10,ki:.1,kd:0},pid_learning_status:adaptive,pid_adaptive_status:adaptive,
@@ -260,7 +273,7 @@ def browser_checks():
             room = page.locator('[data-room-fold87="living"]')
             room.locator(":scope > summary").evaluate("node=>node.click()")
             room.locator('[data-device-fold87="climate.hem_heater"] [data-open-controller-device122]').click()
-            page.wait_for_function("card._hemControllerDialog126?.fullRegistry127?.length===20")
+            page.wait_for_function("card._hemControllerDialog126?.fullRegistry127?.length===22")
             modal = page.locator(".hem-controller-options126")
             pid = modal.locator('[data-hem-full-category127="pid"]')
             pid.locator(":scope > summary").click()
@@ -271,6 +284,8 @@ def browser_checks():
             expect(active.locator('[data-hem-pid-in-band074b4]')).to_contain_text("80%")
             expect(active.locator('[data-hem-pid-target074b4]')).to_contain_text("±")
             expect(active.locator('[data-hem-pid-observation074b4]')).to_contain_text("48")
+            expect(active.locator('[data-hem-pid-room-profile="closed"]')).to_contain_text("73%")
+            expect(active.locator('[data-hem-pid-room-profile="interior_open"]')).to_be_visible()
             sources.locator("summary").click()
             expect(sources).to_contain_text("sensor.room_temperature_by_the_sofa")
             expect(sources).to_contain_text("sensor.room_temperature_by_the_window")
@@ -280,10 +295,16 @@ def browser_checks():
                 expect(active.locator('[data-hem-pid-measurement074b4]')).to_be_visible()
                 expect(sources).to_have_attribute("open", "")
                 gain = pid.locator('[data-hem-full-row127="number.heat_kp"]')
+                learn_closed = pid.locator('[data-hem-full-row127="switch.pid_learn_room_closed"]')
+                learn_open = pid.locator('[data-hem-full-row127="switch.pid_learn_interior_open"]')
                 if selected == "basic":
                     expect(gain).to_be_hidden()
+                    expect(learn_closed).to_be_hidden()
+                    expect(learn_open).to_be_hidden()
                 else:
                     expect(gain).to_be_visible()
+                    expect(learn_closed).to_be_visible()
+                    expect(learn_open).to_be_visible()
             page.evaluate("window.gainNode=card._hemControllerDialog126.node.querySelector('[data-hem-full-value127=\"number.heat_kp\"]')")
             sources.locator("summary").focus()
             for state, reason in (("retained", "tracking_well"), ("limited", "capacity_limited"),

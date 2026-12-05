@@ -4170,6 +4170,22 @@
             "name": "도움말"
           }
         }
+      },
+      "equipment_pid_learn_room_closed": {
+        "name": "방이 닫힌 상태에서 학습",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "도움말"
+          }
+        }
+      },
+      "equipment_pid_learn_interior_open": {
+        "name": "실내 문이 열린 상태에서 학습",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "도움말"
+          }
+        }
       }
     },
     "select": {

@@ -4170,6 +4170,22 @@
             "name": "مساعدة"
           }
         }
+      },
+      "equipment_pid_learn_room_closed": {
+        "name": "التعلّم والغرفة مغلقة",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "مساعدة"
+          }
+        }
+      },
+      "equipment_pid_learn_interior_open": {
+        "name": "التعلّم مع فتح الباب الداخلي",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "مساعدة"
+          }
+        }
       }
     },
     "select": {

@@ -4170,6 +4170,22 @@
             "name": "Yardım"
           }
         }
+      },
+      "equipment_pid_learn_room_closed": {
+        "name": "Oda kapalıyken öğren",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "Yardım"
+          }
+        }
+      },
+      "equipment_pid_learn_interior_open": {
+        "name": "İç kapı açıkken öğren",
+        "state_attributes": {
+          "configuration_help": {
+            "name": "Yardım"
+          }
+        }
       }
     },
     "select": {
