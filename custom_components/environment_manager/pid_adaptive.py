@@ -212,7 +212,8 @@ def _performance(points: list[dict], band: float, increasing: bool,
     start = points[0]["at"]
     for before, point in zip(points, points[1:]):
         dt = point["at"] - before["at"]
-        if dt <= 0 or dt > point.get("max_gap", 1800):
+        if (before.get("_segment") != point.get("_segment")
+                or dt <= 0 or dt > point.get("max_gap", 1800)):
             continue
         error = direction * (point["target"] - point["value"])
         absolute = abs(error) if semantics == "band" else max(0., error)
@@ -341,6 +342,7 @@ class AdaptiveObserver:
         self.context: str | None = None
         self.points: deque = deque(maxlen=MAX_SAMPLES)
         self.events: deque = deque(maxlen=MAX_EVENTS)
+        self._sealed_segments: deque = deque(maxlen=4)
         self.windows: list[dict] = []
         self.trial: dict | None = None
         self.last_application: dict | None = None
@@ -392,6 +394,17 @@ class AdaptiveObserver:
 
     def interrupt(self, reason: str = "observation_interrupted") -> None:
         """An outage/hold ends continuity, but never fabricates rollback/applied history."""
+        # Seal qualified evidence at an unknown-output boundary. The open segment
+        # starts over and must independently establish fresh operating proof.
+        if (reason == "output_unverified" and self._sample.get("operating_mode")
+                and self._sample.get("metric") in BANDS):
+            previous = self._sealed_segments[-1][0][-1]["at"] if self._sealed_segments else -1.
+            points = tuple(p for p in self.points if p["at"] > previous)
+            if (len(points) >= ASSESS_EVERY
+                    and all(p["output"] is not None and not p["causal_ambiguity"] for p in points)):
+                self._sealed_segments.append((points, tuple(self.events)))
+        elif reason != "insufficient_evidence":
+            self._sealed_segments.clear()
         self.points.clear()
         self.events.clear()
         self._last_report = self._last_observed = None
@@ -399,6 +412,15 @@ class AdaptiveObserver:
         self._assessment = {"status": "waiting", "reason": reason}
         if self.trial and self.trial.get("state") == "evaluating":
             self.trial["fresh_verification_required"] = True
+
+    def verified_segment_progress(self) -> dict:
+        """Report closed segments only; time between segments is never counted."""
+        return {
+            "segments": len(self._sealed_segments),
+            "samples": sum(len(points) for points, _ in self._sealed_segments),
+            "observed_seconds": sum(points[-1]["observed_at"] - points[0]["observed_at"]
+                                    for points, _ in self._sealed_segments),
+        }
 
     def _remember_window(self, result: dict) -> None:
         if not self.points:
@@ -466,6 +488,8 @@ class AdaptiveObserver:
             self.interrupt("context_changed")
             self.context = context
             self.windows = []
+        if self._sample and _gains(self._sample.get("gains")) != _gains(sample["gains"]):
+            self.interrupt("tuning_settings_changed")
         self._sample = deepcopy(sample)
         self._sample["band"] = band
         if sample.get("safe") is not True:
@@ -575,6 +599,8 @@ class AdaptiveObserver:
         # Current freshness/counts must outrank a cached completed assessment.
         result.update(samples=len(self.points), fresh_evidence=self._base()["fresh_evidence"])
         result["observed_seconds"] = result.get("performance", {}).get("observed_seconds", 0.)
+        if self._sealed_segments:
+            result["verified_segment_progress"] = self.verified_segment_progress()
         if self.trial:
             result["verification"] = deepcopy(self.trial)
             result["last_application"] = deepcopy(self.last_application)
@@ -584,9 +610,11 @@ class AdaptiveObserver:
         return self.snapshot()
 
     def ledger(self) -> dict:
+        assessment = self.snapshot()
+        assessment.pop("verified_segment_progress", None)
         return {
             "version": VERSION, "algorithm": ALGORITHM, "context": self.context,
-            "assessment": self.snapshot(), "windows": deepcopy(self.windows[-MAX_WINDOWS:]),
+            "assessment": assessment, "windows": deepcopy(self.windows[-MAX_WINDOWS:]),
             "trial": deepcopy(self.trial), "last_application": deepcopy(self.last_application),
             "last_result": deepcopy(self.last_result), "raw_history_saved": False,
         }
@@ -674,12 +702,36 @@ class AdaptiveObserver:
         if cfg["kind"] == "ordered_stage" and not cfg["stages"]:
             base.update(status="waiting", reason="actuator_model_unverified")
             return
+        traces = None
+        if len(points) < MIN_FIT_SAMPLES and self._sealed_segments:
+            active = points
+            parts = [(p, e) for p, e in self._sealed_segments
+                     if 0 < active[0]["observed_at"] - p[-1]["observed_at"] <= 86400
+                     and all(row["gains"] == sample["gains"] for row in p)]
+            if parts:
+                # The normal observer may see the same last room report again
+                # after output recovers. Never count that report in two segments.
+                active = [p for p in active if p["at"] > parts[-1][0][-1]["at"]]
+                if len(active) < ASSESS_EVERY:
+                    return
+            parts.append((active, self.events))
+            if len(parts) > 1:
+                traces = {}
+                points = []
+                for number, (rows, events) in enumerate(parts):
+                    traces[number] = events
+                    points.extend({**row, "_segment": number} for row in rows)
+                # Proposals need fresh live evidence AND independently qualified
+                # history, never just restored or mismatched runs.
+                combined = _performance(points, band, sample["increasing"], semantics)
+                if combined["limited_fraction"] >= .25 or combined["saturated_fraction"] >= .6:
+                    return
         if len(points) < MIN_FIT_SAMPLES:
             return
         if max(p["value"] for p in points) - min(p["value"] for p in points) < band * .5:
             base.update(reason="insufficient_response_variation")
             return
-        models = self._fit(points)
+        models = self._fit(points, traces)
         if not models:
             base.update(reason="model_not_validated")
             return
@@ -687,12 +739,13 @@ class AdaptiveObserver:
         if models[0]["prediction_rmse"] > band * .35:
             base.update(status="waiting", reason="measurement_noise")
             return
-        candidate = self._candidate(points, models, cfg)
+        candidate = self._candidate(points, models, cfg, traces)
         if candidate is None:
             base.update(status="retained", reason="no_supported_improvement")
             return
         evidence = [self.context, sample["gains"], cfg,
-                    [(p["at"], p["value"], p["target"], p["output"]) for p in points],
+                    [(p["at"], p["value"], p["target"], p["output"], p.get("_segment"))
+                     for p in points],
                     {k: candidate[k] for k in ("kp", "ki", "kd")}]
         token = _hash(evidence)
         candidate.update(
@@ -703,7 +756,7 @@ class AdaptiveObserver:
         base.update(status="candidate", reason="validated_improvement",
                     candidate=candidate, evidence_id=token)
 
-    def _fit(self, points: list[dict]) -> list[dict]:
+    def _fit(self, points: list[dict], traces: dict | None = None) -> list[dict]:
         """IV-assisted local fits, then independent chronological rollout checks.
 
         Lagged actuator instruments mitigate direct feedback/noise correlation.
@@ -712,8 +765,11 @@ class AdaptiveObserver:
         every model. Unknown disturbances can still defeat local identification,
         in which case no controller update is generated.
         """
-        events = _InputTrace(self.events)
-        intervals = [b["at"] - a["at"] for a, b in zip(points, points[1:])]
+        timeline = {key: _InputTrace(value) for key, value in (traces or {None: self.events}).items()}
+        intervals = [b["at"] - a["at"] for a, b in zip(points, points[1:])
+                     if a.get("_segment") == b.get("_segment")]
+        if not intervals:
+            return []
         cadence = median(intervals)
         if cadence <= 0:
             return []
@@ -733,8 +789,10 @@ class AdaptiveObserver:
                 for i in range(4, len(points)):
                     a, b = points[i - 1], points[i]
                     dt = b["at"] - a["at"]
-                    if dt <= 0 or dt > b["max_gap"]:
+                    segment = b.get("_segment")
+                    if a.get("_segment") != segment or dt <= 0 or dt > b["max_gap"]:
                         continue
+                    events = timeline[segment]
                     u = _forcing(events, a["at"], b["at"], tau, delay)
                     lag1 = _forcing(events, a["at"] - cadence * 2,
                                     b["at"] - cadence * 2, tau, delay)
@@ -783,9 +841,17 @@ class AdaptiveObserver:
                 rollout = []
                 for i in range(split, len(points)):
                     previous, current = points[i - 1], points[i]
+                    segment = current.get("_segment")
+                    if previous.get("_segment") != segment:
+                        prediction = transformed[i]
+                        continue
+                    events = timeline[segment]
                     step = _advance(model, transformed[i - 1], previous["at"], current["at"], events)
                     prediction = _advance(model, prediction, previous["at"], current["at"], events)
                     if step is None or prediction is None:
+                        if traces is not None:
+                            prediction = transformed[i]
+                            continue
                         residuals = []
                         break
                     residuals.append(transformed[i] - step)
@@ -807,7 +873,8 @@ class AdaptiveObserver:
                     residual_lag_correlation=autocorr,
                     training_samples=len(train), validation_samples=len(residuals),
                     validation_start_index=split - 1,
-                    validation_kind="chronological_iv_assisted_prediction",
+                    validation_kind=("segmented_chronological_iv_assisted_prediction"
+                                     if traces is not None else "chronological_iv_assisted_prediction"),
                     uncertainty="local_model_only",
                 )
                 candidates.append(model)
@@ -828,7 +895,8 @@ class AdaptiveObserver:
             self._transfer = self._transfer or pid_bumpless
         return self._stepper, self._transfer
 
-    def _candidate(self, points: list[dict], models: list[dict], cfg: dict) -> dict | None:
+    def _candidate(self, points: list[dict], models: list[dict], cfg: dict,
+                   traces: dict | None = None) -> dict | None:
         gains = _gains(self._sample.get("gains"))
         if gains is None:
             return None
@@ -844,13 +912,27 @@ class AdaptiveObserver:
         windows = []
         split = models[0]["validation_start_index"]
         # Whole held-out window and its independently initialized latter half.
-        windows.append(points[split:])
-        if len(points) - split >= 16:
-            windows.append(points[split + (len(points) - split) // 2:])
+        if traces is None:
+            windows.append(points[split:])
+            if len(points) - split >= 16:
+                windows.append(points[split + (len(points) - split) // 2:])
+        else:
+            for segment in reversed(tuple(traces)):
+                window = [point for point in points[split:] if point["_segment"] == segment]
+                if len(window) >= 8:
+                    windows.append(window)
+                if len(window) >= 16:
+                    windows.append(window[len(window) // 2:])
+            if (len(windows) < 2 or windows[0][0]["_segment"] != max(traces)):
+                return None
+
+        def simulate(model, window, proposed):
+            events = traces[window[0]["_segment"]] if traces is not None else None
+            return self._simulate(model, window, cfg, proposed, gains, events)
         baseline = []
         for model in models:
             for window in windows:
-                result = self._simulate(model, window, cfg, gains, gains)
+                result = simulate(model, window, gains)
                 if result is None:
                     return None
                 observed = _performance(window, band, self._sample["increasing"], semantics)
@@ -868,7 +950,7 @@ class AdaptiveObserver:
             index = 0
             for model in models:
                 for window in windows:
-                    simulated = self._simulate(model, window, cfg, proposed, gains)
+                    simulated = simulate(model, window, proposed)
                     original = baseline[index]
                     index += 1
                     if simulated is None:
@@ -896,7 +978,7 @@ class AdaptiveObserver:
         return best
 
     def _simulate(self, model: dict, window: list[dict], cfg: dict,
-                  gains: dict, original_gains: dict) -> dict | None:
+                  gains: dict, original_gains: dict, events=None) -> dict | None:
         """Replay the actual PID and actuator limits on a held-out local model."""
         if len(window) < 4:
             return None
@@ -936,7 +1018,7 @@ class AdaptiveObserver:
         output = first.get("output")
         if output is None:
             return None
-        output_events = _InputTrace(e for e in self.events if e[0] <= now)
+        output_events = _InputTrace(e for e in (self.events if events is None else events) if e[0] <= now)
         if not output_events:
             return None
         if output_events[-1][0] < now:

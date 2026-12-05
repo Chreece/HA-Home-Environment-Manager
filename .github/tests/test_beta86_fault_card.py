@@ -140,6 +140,22 @@ with sync_playwright() as p:
     assert "E24" in page.locator('.hem-device-error').inner_text()
     assert "Unavailable" in page.locator('.hem-device-error').inner_text()
 
+    # Verified power off is neither a bucket fault nor a positive all-clear.
+    page.evaluate("""()=>{
+        const id='switch.hem_device_error_alerts',before=card._hass.states[id];
+        card._hass={...card._hass,states:{...card._hass.states,
+            [id]:{...before,attributes:{...before.attributes,native_error:{
+                ...before.attributes.native_error,status:'expected_power_off'}}}}};draw();
+    }""")
+    assert page.locator('.hem-device-error').count()==0
+    assert page.locator('[data-open-native-error]').count()==0
+    page.evaluate("""fault=>{
+        const id='switch.hem_device_error_alerts',before=card._hass.states[id];
+        card._hass={...card._hass,states:{...card._hass.states,
+            [id]:{...before,attributes:{...before.attributes,native_error:fault}}}};draw();
+    }""", native_fault)
+    assert "Water container full" in page.locator('.hem-device-error').inner_text()
+
     for locale,label in [
         ("el","Ανακοίνωση σφαλμάτων συσκευής"),
         ("de","Gerätefehler melden"),

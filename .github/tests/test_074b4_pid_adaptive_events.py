@@ -333,6 +333,72 @@ class AdaptiveEventTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue({0., 1.}.issubset(outputs), outputs)
         self.assertFalse(runtime.record.get("paused"))
 
+    async def test_heat_history_retains_verified_segments_but_never_bridges_unknown_output(self):
+        for split in (False, True):
+            with self.subTest(split=split):
+                runtime = EventRuntime(method="adaptive_suggest")
+                runtime.feedback(19.)
+                await runtime.evaluate()
+                await runtime.acknowledge()
+                for _ in range(7):
+                    runtime.now += 120
+                    runtime.feedback(19.5)
+                    runtime.state.last_reported = stamp(runtime.now)
+                    await runtime.evaluate()
+                    await runtime.acknowledge()
+                for _ in range(4):
+                    runtime.now += 120
+                    runtime.feedback(22.)
+                    runtime.state.last_reported = stamp(runtime.now)
+                    await runtime.evaluate()
+                    if runtime.record.get("pending"):
+                        break
+                expected = deepcopy(runtime.record["pending"]["expected"])
+                self.assertEqual(expected.get("state"), "off")
+                existing = len(runtime.observer.points)
+                initial_span = (runtime.observer.points[-1]["observed_at"]
+                                - runtime.observer.points[0]["observed_at"])
+                self.assertGreaterEqual(existing, 8)
+                runtime.now += 1
+                runtime.native_event(expected, hvac_action="heating" if split else "off")
+                if split:
+                    await runtime.evaluate()
+                    progress = runtime.observer.verified_segment_progress()
+                    self.assertEqual(progress["samples"], existing)
+                    self.assertEqual(progress["segments"], 1)
+                    self.assertEqual(progress["observed_seconds"], initial_span)
+                    self.assertEqual(len(runtime.observer.points), 0)
+                    self.assertFalse(runtime.observer.snapshot()["fresh_evidence"])
+                    runtime.now += .570504  # Both mode and activity arrived in the live trace.
+                    runtime.native_event(hvac_action="off")
+                await runtime.evaluate()
+                settled = runtime.now
+                for _ in range(9):
+                    runtime.now += 200
+                    runtime.feedback(21.3)
+                    await runtime.evaluate()
+                runtime.now += 300
+                runtime.feedback(21.3)
+                await runtime.evaluate()
+                archived = runtime.observer.verified_segment_progress()
+                segments = runtime.observer._sealed_segments
+                if split:
+                    old, new = segments[0][0], segments[1][0]
+                    self.assertLess(old[-1]["observed_at"], new[0]["observed_at"])
+                    self.assertLess(old[-1]["at"], new[0]["at"])
+                    self.assertLess(archived["observed_seconds"],
+                                    new[-1]["observed_at"] - old[0]["observed_at"])
+                self.assertEqual(archived["segments"], 2 if split else 1)
+                self.assertGreaterEqual(archived["samples"], existing)
+                self.assertLess(archived["observed_seconds"],
+                                initial_span + runtime.now - settled)
+                self.assertEqual(len(runtime.observer.points), 0)
+                self.assertIsNone(runtime.observer.snapshot()["candidate"])
+                self.assertEqual(runtime.config_commits, [])
+                self.assertNotIn("verified_segment_progress", runtime.observer.ledger()["assessment"])
+                runtime.observer.interrupt("context_changed")
+                self.assertEqual(runtime.observer.verified_segment_progress()["segments"], 0)
+
     async def test_normal_fan_percentage_acknowledgements_keep_actual_output_history(self):
         with percentage_fan() as (runtime, entity):
             acknowledgements = 0

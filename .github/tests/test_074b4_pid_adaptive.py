@@ -360,6 +360,67 @@ class ClosedLoopTests(unittest.TestCase):
         self.assertLess(max(on_runs), 5 * 60)
         self.assertIsNotNone(store.make_proof(config(plant), snapshot, learner.context, plant.now))
 
+    def test_separated_heat_segments_can_authorize_bounded_adjustment_without_filling_gap(self):
+        learner, plant = observer(), Plant({"kp": 10., "ki": .5, "kd": 0.}, kind="binary")
+        for _ in range(24):
+            plant.tick(learner, operating_mode="heat")
+        self.assertIsNone(learner.snapshot()["candidate"])
+        plant.tick(learner, operating_mode="heat", observed_output=None, output_verified=False)
+        self.assertEqual(learner.verified_segment_progress()["samples"], 24)
+        self.assertFalse(learner.snapshot()["fresh_evidence"])
+        restored = observer(learner.ledger())
+        self.assertEqual(restored.verified_segment_progress()["samples"], 0)
+
+        for _ in range(24):
+            plant.tick(learner, operating_mode="heat")
+        snapshot = learner.snapshot()
+        self.assertEqual(snapshot["samples"], 24)
+        self.assertTrue(snapshot["candidate"]["validated"], snapshot["reason"])
+        self.assertGreaterEqual(snapshot["candidate"]["validated_windows"], 2)
+        cfg = config(plant)
+        now = snapshot["candidate"]["evidence_at"]
+        proof = store.make_proof(cfg, snapshot, learner.context, now)
+        self.assertTrue(store.validate_proof(proof, cfg, snapshot, learner.context, now))
+        self.assertIsNone(store.make_proof({**cfg, "pid_calibration_method": "adaptive_suggest"},
+                                          snapshot, learner.context, now))
+        review = store.proposal_for({**cfg, "pid_calibration_method": "adaptive_suggest"},
+                                    snapshot, learner.context, now)
+        self.assertEqual(review["state"], "pending")
+        applied = apply_candidate(plant, learner, snapshot)
+        self.assertNotEqual(applied["previous_gains"], applied["applied_gains"])
+        self.assertEqual(learner.verified_segment_progress()["samples"], 0)
+
+    def test_segmented_evidence_supports_all_adaptive_measurements(self):
+        for mode, metric, increasing, band, target in (
+            ("cool", "temperature", False, .3, 21.),
+            ("dry", "humidity", False, 2., 50.),
+            ("humidify", "humidity", True, 2., 50.),
+            ("fan_only", "co2", False, 50., 1000.),
+            ("fan_only", "pm25", False, 2., 20.),
+        ):
+            with self.subTest(mode=mode, metric=metric):
+                scale, direction = band / .3, 1 if increasing else -1
+                plant = Plant({"kp": 10. / scale, "ki": .5 / scale, "kd": 0.},
+                              kind="binary", metric=metric, band=band, increasing=increasing,
+                              semantics="upper_threshold" if mode == "fan_only" else "band",
+                              ambient=target - direction * 3 * scale, target=target, gain=8 * scale)
+                learner = observer()
+                for _ in range(24):
+                    plant.tick(learner, operating_mode=mode)
+                plant.tick(learner, operating_mode=mode, observed_output=None, output_verified=False)
+                self.assertIsNone(learner.snapshot()["candidate"])
+                self.assertEqual(learner.verified_segment_progress()["samples"], 24)
+                for _ in range(24):
+                    plant.tick(learner, operating_mode=mode)
+                candidate = learner.snapshot()["candidate"]
+                self.assertTrue(candidate["validated"])
+                self.assertEqual(candidate["model"]["validation_kind"],
+                                 "segmented_chronological_iv_assisted_prediction")
+                self.assertEqual(learner.snapshot()["samples"], 24)
+                learner.interrupt("device_unavailable")
+                self.assertEqual(learner.verified_segment_progress()["samples"], 0)
+                self.assertIsNone(learner.snapshot()["candidate"])
+
     def test_the_same_learning_equations_support_nonthermal_units_and_directions(self):
         for metric, band, increasing, semantics, target in (
             ("humidity", 2., True, "band", 50.),
