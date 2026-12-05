@@ -630,6 +630,18 @@ class NativeDeviceFaultMonitor:
                 self._fingerprints.pop(identifier, None)
         self._sync_offline_alerts()
 
+    def _verified_supply_off(self, spec: Any) -> bool:
+        """Only a live report from the assigned physical relay explains an outage."""
+        upstream = model.settings(self.manager, spec).get("power_switch_entity")
+        if not isinstance(upstream, str) or not upstream.startswith("switch."):
+            return False
+        supply = self.hass.states.get(upstream)
+        if (supply is None or supply.state != "off"
+                or (getattr(supply, "attributes", {}) or {}).get("restored") is True):
+            return False
+        from .equipment_power_switch import relay_identity
+        return relay_identity(self.hass, spec, upstream) is not None
+
     def _offline_sources(self, spec: Any) -> tuple[str, ...]:
         """Native selected endpoints only; optional diagnostics never count.
 
@@ -640,16 +652,7 @@ class NativeDeviceFaultMonitor:
         missing = tuple(entity for entity in spec.source_entities
                         if (state := self.hass.states.get(entity)) is None
                         or state.state in _UNAVAILABLE)
-        if not missing:
-            return ()
-        upstream = model.settings(self.manager, spec).get("power_switch_entity")
-        if isinstance(upstream, str) and upstream.startswith("switch."):
-            supply = self.hass.states.get(upstream)
-            if supply is not None and supply.state == "off":
-                from .equipment_power_switch import relay_identity
-                if relay_identity(self.hass, spec, upstream) is not None:
-                    return ()
-        return missing
+        return () if missing and self._verified_supply_off(spec) else missing
 
     def _offline_problems(self) -> dict[str, tuple[Any, tuple[str, ...]]]:
         """Deduplicate independent controller channels by physical HA device."""
@@ -805,10 +808,18 @@ class NativeDeviceFaultMonitor:
         report = _faults_for(
             self.hass, spec, self._native_ids.get(identifier, ()),
         )
+        if (report["status"] == "unavailable" and spec.source_entities
+                and all((state := self.hass.states.get(entity)) is None
+                        or state.state in _UNAVAILABLE for entity in spec.source_entities)
+                and self._verified_supply_off(spec)):
+            # An unavailable bucket/fault sensor while the entire appliance is
+            # deliberately unpowered is neither a fault nor an all-clear.
+            report["status"] = "expected_power_off"
         fingerprint = _signature(report)
         previous = self._fingerprints.get(identifier)
         prior = self._latest.get(identifier)
-        if report["status"] == "unavailable":
+        missing_evidence = report["status"] in ("unavailable", "expected_power_off")
+        if missing_evidence:
             previous_fault = self._last_active.get(identifier)
             if previous_fault:
                 report["last_known_fault"] = {
@@ -820,7 +831,7 @@ class NativeDeviceFaultMonitor:
         elif report["status"] == "ok" or report["status"] == "no_fault_reported":
             self._last_active.pop(identifier, None)
         # Unavailable reads must not clear a previous active fault signature.
-        if report["status"] != "unavailable":
+        if not missing_evidence:
             self._fingerprints[identifier] = fingerprint
             if not fingerprint:
                 # Rearm an identical future occurrence only after ALL

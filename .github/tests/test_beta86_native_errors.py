@@ -416,13 +416,27 @@ async def run():
     monitor.refresh()  # rebuild the real current upstream watcher
     assert "switch.protected" in monitor._by_entity
     states["climate.a"]=state("unavailable")
+    states["binary_sensor.a_problem"]=state("unavailable",device_class="problem")
     monitor.state_changed("climate.a")
+    monitor.state_changed("binary_sensor.a_problem")
+    details=monitor.details(specA)
+    assert details["status"]=="expected_power_off",details
+    assert details["active_count"]==0 and not details["faults"],details
+    assert "binary_sensor.a_problem" in details["unavailable_entities"],details
     assert "physical_a" not in monitor._offline_tasks
+    # A cached/restored relay state is not physical proof of power off.
+    states["switch.protected"]=state("off",restored=True)
+    monitor.state_changed("switch.protected")
+    assert monitor.details(specA)["status"]=="unavailable"
+    states["switch.protected"]=state("off")
+    monitor.state_changed("switch.protected")
+    assert monitor.details(specA)["status"]=="expected_power_off"
 
     prior=len(manager.hass.services.calls)
     with patch.object(F._LOGGER,"info") as info_logs:
         states["switch.protected"]=state("on")
         monitor.state_changed("switch.protected")
+        assert monitor.details(specA)["status"]=="unavailable"
         assert "physical_a" in monitor._offline_tasks
         await asyncio.sleep(.080)
         assert len(manager.hass.services.calls)==prior+1
@@ -444,6 +458,11 @@ async def run():
         assert "available again" in str(info_logs.call_args_list[-1])
         monitor.state_changed("climate.a")
         assert info_logs.call_count==2
+        # The real fault read remains authoritative when power returns.
+        states["binary_sensor.a_problem"]=state("on",device_class="problem")
+        assert F._faults_for(manager.hass,specA,("binary_sensor.a_problem",))["active_count"]==1
+        states["binary_sensor.a_problem"]=state("off",device_class="problem")
+        monitor.state_changed("binary_sensor.a_problem")
 
     # A changed selected relay is recognized even if no device-registry
     # change caused a complete fault-monitor re-index.
