@@ -2289,7 +2289,7 @@
       "same_property_options_alias": null,
       "catalog_path": "strings.json/entity/switch/area_shading_enabled",
       "literal_references": [
-        "custom_components/environment_manager/switch.py:500"
+        "custom_components/environment_manager/switch.py:498"
       ],
       "consumer_status": "capability_and_registry_dependent_native_control"
     },

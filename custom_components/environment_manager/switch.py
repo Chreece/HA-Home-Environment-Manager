@@ -320,9 +320,7 @@ class EquipmentRoomLearningSwitch(EquipmentEntity, SwitchEntity):
         languages = presentation_languages(locale)
         return {**super().extra_state_attributes, "settings_scope": "device",
                 "setting_key": self._key, "setting_label": words(locale)[self._key],
-                "setting_label_locales": {lang: words(lang)[self._key] for lang in languages},
-                "configuration_help": words(locale)["help"],
-                "configuration_help_locales": {lang: words(lang)["help"] for lang in languages}}
+                "setting_label_locales": {lang: words(lang)[self._key] for lang in languages}}
 
     async def async_turn_on(self, **kwargs):
         await self._async_update_controller_settings({self._key: True})

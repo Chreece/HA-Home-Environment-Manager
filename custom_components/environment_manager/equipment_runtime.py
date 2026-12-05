@@ -2678,8 +2678,7 @@ class EquipmentRuntime:
         """Validate edits to one operating profile or shared physical settings."""
         if "timed_setpoint_sequence" in changes:
             raise HomeAssistantError("The timed target setting has been removed")
-        from .pid_room_text import FIELDS as room_learning_fields
-        if set(changes) & set(room_learning_fields):
+        if set(changes) & {"pid_learn_room_closed", "pid_learn_interior_open"}:
             # Shared observation-only preference: no hardware lock, actuation,
             # recalculation, gain change, or native ownership operation.
             if (operating_mode is not None or len(changes) != 1
