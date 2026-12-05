@@ -28,7 +28,7 @@ jobs:
       - run: python -m pip install 'playwright==1.57.0'
       - run: python -I .github/tests/test_card_module_loading.py webkit
 
-  validate:
+  source-package:
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
@@ -114,6 +114,73 @@ jobs:
           PYCODE
       - name: Validate beta/stable publication guards and canonical ZIP
         run: python -I .github/tests/test_publish_release.py
+      - name: Package and inspect canonical HACS integration
+        run: |
+          python -I - <<'PY'
+          import hashlib
+          import importlib.util
+          import json
+          from pathlib import Path
+          import subprocess
+          from zipfile import ZipFile
+
+          script = Path('.github/scripts/publish_release.py')
+          spec = importlib.util.spec_from_file_location('hem_release_publisher', script)
+          publisher = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(publisher)
+
+          source = Path('custom_components/environment_manager')
+          manifest = json.loads((source / 'manifest.json').read_text(encoding='utf-8'))
+          hacs = json.loads(Path('hacs.json').read_text(encoding='utf-8'))
+          assert manifest['domain'] == 'environment_manager'
+          assert hacs['zip_release'] is True and hacs['filename'] == 'environment_manager.zip'
+          assert not hacs.get('content_in_root', False)
+          # Unit tests use an untracked compatibility symlink; only tracked code ships.
+          tracked = subprocess.check_output(['git', 'ls-files', '-z']).decode().split('\0')
+          assert 'manifest.json' not in tracked and '__init__.py' not in tracked
+          version = manifest['version']
+          sha = subprocess.check_output(['git', 'rev-parse', 'HEAD']).decode().strip()
+
+          data = publisher.package(Path('.'), sha, version)
+          names = publisher.inspect_zip(data, version)
+          assert 'manifest.json' in names and '__init__.py' in names
+          assert 'translations/el.json' in names
+          assert 'frontend/home-environment-manager-card.js' in names
+          assert all(not name.startswith(publisher.SOURCE) for name in names)
+          assert all(name.startswith(('translations/', 'frontend/', 'brand/'))
+                     or '/' not in name for name in names)
+
+          output = Path('dist') / hacs['filename']
+          output.parent.mkdir(exist_ok=True)
+          output.write_bytes(data)
+          with ZipFile(output) as archive:
+              assert archive.testzip() is None
+              assert json.loads(archive.read('manifest.json')) == manifest
+          print('PASS: Marketplace/HACS release ZIP', version, len(names),
+                len(data), hashlib.sha256(data).hexdigest())
+          PY
+
+  runtime-room:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Prepare legacy unit test source paths (CI only, never packaged)
+        run: |
+          python - <<'PYCODE'
+          from pathlib import Path
+          source = Path("custom_components/environment_manager")
+          for entry in source.iterdir():
+              original = Path(entry.name)
+              if original.exists() or original.is_symlink():
+                  raise RuntimeError(f"Unexpected root integration path: {original}")
+              original.symlink_to(entry, target_is_directory=entry.is_dir())
+          PYCODE
       - name: Quiet-hours local clocks, shared device opt-in and guarded fan transitions
         run: |
           set -euo pipefail
@@ -291,6 +358,28 @@ jobs:
         run: |
           python -I .github/tests/test_061b5_language_settings.py
           python -I .github/tests/test_061b5_announcement_delivery.py
+
+  runtime-device:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Prepare legacy unit test source paths (CI only, never packaged)
+        run: |
+          python - <<'PYCODE'
+          from pathlib import Path
+          source = Path("custom_components/environment_manager")
+          for entry in source.iterdir():
+              original = Path(entry.name)
+              if original.exists() or original.is_symlink():
+                  raise RuntimeError(f"Unexpected root integration path: {original}")
+              original.symlink_to(entry, target_is_directory=entry.is_dir())
+          PYCODE
       - name: PID target cutoff, original retry budgets and live native shutdown
         run: |
           python -I .github/tests/test_beta111_pid_cutoff_math.py
@@ -356,33 +445,17 @@ jobs:
           python -I .github/tests/test_beta94_dry_automatic.py
           python -I .github/tests/test_beta72_resume_running.py
           python -I .github/tests/test_beta85_native_resume.py
-      - name: Beta88 actual powered-device startup, binary setpoints and ACK retries
-        run: |
-          set -euo pipefail
-          python -I .github/tests/test_beta88_power_startup_and_retries.py
-          python -I .github/tests/test_beta83_supply_safety.py
-          python -I .github/tests/test_beta85_native_resume.py
       - name: Beta86 real native HA device errors and complete Hub details
         run: |
           set -euo pipefail
           python -I .github/tests/test_beta86_native_errors.py
           python -I .github/tests/test_062b14_audit_guards.py
           python -I .github/tests/test_062b13_controller_inventory.py
-          python -I .github/tests/test_beta85_native_resume.py
-      - name: Preserve Beta85 guided interrupted-command Resume
-        run: |
-          set -euo pipefail
-          python -I .github/tests/test_beta85_native_resume.py
-          python -I .github/tests/test_beta72_resume_running.py
-          python -I .github/tests/test_beta73_restart_power_history.py
-          python -I .github/tests/test_beta99_startup_auto_recovery.py
       - name: Preserve Beta84 unified PID review and upstream power protections
         run: |
           set -euo pipefail
           python -I .github/tests/test_beta84_unified_review.py
           python -I .github/tests/test_beta84_pid_review_runtime.py
-          python -I .github/tests/test_beta83_supply_safety.py
-          python -I .github/tests/test_beta74_upstream_dwell.py
           python -I .github/tests/test_beta64_sleep_idle.py
       - name: B19 PID evidence, source-bound learning progress and unchanged anti-windup
         run: python -I .github/tests/test_061b19_pid_evidence.py
@@ -432,18 +505,6 @@ jobs:
           set -euo pipefail
           python -I .github/tests/test_beta77_dry_only_target.py
           python -I .github/tests/test_beta77_offline_supply_resume.py
-      - name: Real native reconnection after owned supply ON
-        run: python -I .github/tests/test_beta75_native_supply_recovery.py
-      - name: Per-device external supply min-ON, min-OFF and cooldown evidence
-        run: python -I .github/tests/test_beta74_upstream_dwell.py
-      - name: Actual persisted physical ON history and safe restart recovery
-        run: python -I .github/tests/test_beta73_restart_power_history.py
-      - name: Resume authorized running physical outputs without forcing OFF
-        run: python -I .github/tests/test_beta72_resume_running.py
-      - name: Restore genuinely closed windows without spurious restart delay
-        run: python -I .github/tests/test_beta66_windows.py
-      - name: Real PID profile response and physical minimum-OFF regression
-        run: python -I .github/tests/test_beta70_pid_profile.py
       - name: Actual per-cover lux controller and existing protective behavior
         run: |
           set -euo pipefail
@@ -451,9 +512,7 @@ jobs:
           python -I .github/tests/test_beta61_supply_selection.py
           python -I .github/tests/test_beta62_pid_races.py
           python -I .github/tests/test_beta63_cold_start.py
-          python -I .github/tests/test_beta64_sleep_idle.py
           python -I .github/tests/test_beta65_data.py
-          python -I .github/tests/test_beta66_windows.py
           python -I .github/tests/test_beta67_aqi.py
           python -I .github/tests/test_beta68_scheduler.py
           python -I .github/tests/test_beta68_metadata.py
@@ -466,6 +525,28 @@ jobs:
           set -euo pipefail
           python -I .github/tests/test_061b8_native_target_budget.py
           python -I .github/tests/test_061b8_dehumidifier_fan.py
+
+  chromium-settings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Prepare legacy unit test source paths (CI only, never packaged)
+        run: |
+          python - <<'PYCODE'
+          from pathlib import Path
+          source = Path("custom_components/environment_manager")
+          for entry in source.iterdir():
+              original = Path(entry.name)
+              if original.exists() or original.is_symlink():
+                  raise RuntimeError(f"Unexpected root integration path: {original}")
+              original.symlink_to(entry, target_is_directory=entry.is_dir())
+          PYCODE
       - name: Install runner-only Home Assistant and browser test packages
         run: python -m pip install 'homeassistant==2026.10.4' 'playwright==1.57.0'
       - name: Verify live-only Recorder metadata with actual HA entity classes
@@ -517,7 +598,6 @@ jobs:
         run: python -I .github/tests/test_071_room_ui.py
       - name: v0.7.2 persistent Building physics and clear PM2.5 source verification
         run: |
-          python -I .github/tests/test_071_room_ui.py
           python -I .github/tests/test_072_science_and_sensor_help.py
       - name: v0.7.3 arrival ownership without optional frontend metadata and compact help
         run: python -I .github/tests/test_073_arrival_ownership.py
@@ -543,6 +623,37 @@ jobs:
         run: python -I .github/tests/test_062b8_settings_audit.py
       - name: Cumulative settings levels, preference isolation and safe filtering
         run: python -I .github/tests/test_074b3_settings_levels.py
+      - name: Preserve early room interface verification images
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hem-061b4-early-ui-${{ github.sha }}
+          path: /tmp/hem-061b4-ui/
+          if-no-files-found: ignore
+
+  chromium-interactions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Prepare legacy unit test source paths (CI only, never packaged)
+        run: |
+          python - <<'PYCODE'
+          from pathlib import Path
+          source = Path("custom_components/environment_manager")
+          for entry in source.iterdir():
+              original = Path(entry.name)
+              if original.exists() or original.is_symlink():
+                  raise RuntimeError(f"Unexpected root integration path: {original}")
+              original.symlink_to(entry, target_is_directory=entry.is_dir())
+          PYCODE
+      - name: Install runner-only Home Assistant and browser test packages
+        run: python -m pip install 'homeassistant==2026.10.4' 'playwright==1.57.0'
       - name: B7 direct settings saves and pending-value preservation
         run: |
           python -I .github/tests/test_062b7_autosave.py
@@ -643,6 +754,30 @@ jobs:
           name: hem-061b4-ui-${{ github.sha }}
           path: /tmp/hem-061b4-ui/
           if-no-files-found: ignore
+
+  chromium-regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Prepare legacy unit test source paths (CI only, never packaged)
+        run: |
+          python - <<'PYCODE'
+          from pathlib import Path
+          source = Path("custom_components/environment_manager")
+          for entry in source.iterdir():
+              original = Path(entry.name)
+              if original.exists() or original.is_symlink():
+                  raise RuntimeError(f"Unexpected root integration path: {original}")
+              original.symlink_to(entry, target_is_directory=entry.is_dir())
+          PYCODE
+      - name: Install runner-only Home Assistant and browser test packages
+        run: python -m pip install 'homeassistant==2026.10.4' 'playwright==1.57.0'
       - name: Home Assistant dispatcher and compact card browser interactions
         run: |
           hem_browser_status=0
@@ -678,48 +813,16 @@ jobs:
             python -I "$hem_browser_test" || hem_browser_status=1
           done
           exit "$hem_browser_status"
-      - name: Package and inspect canonical HACS integration
+
+  # Keep the existing required check and publish only when all shards pass.
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    if: ${{ always() }}
+    needs: [source-package, runtime-room, runtime-device, chromium-settings, chromium-interactions, chromium-regressions, card-webkit]
+    steps:
+      - name: Require every validation shard to succeed
+        env:
+          HEM_VALIDATION_RESULTS: ${{ toJSON(needs) }}
         run: |
-          python -I - <<'PY'
-          import hashlib
-          import importlib.util
-          import json
-          from pathlib import Path
-          import subprocess
-          from zipfile import ZipFile
-
-          script = Path('.github/scripts/publish_release.py')
-          spec = importlib.util.spec_from_file_location('hem_release_publisher', script)
-          publisher = importlib.util.module_from_spec(spec)
-          spec.loader.exec_module(publisher)
-
-          source = Path('custom_components/environment_manager')
-          manifest = json.loads((source / 'manifest.json').read_text(encoding='utf-8'))
-          hacs = json.loads(Path('hacs.json').read_text(encoding='utf-8'))
-          assert manifest['domain'] == 'environment_manager'
-          assert hacs['zip_release'] is True and hacs['filename'] == 'environment_manager.zip'
-          assert not hacs.get('content_in_root', False)
-          # Unit tests use an untracked compatibility symlink; only tracked code ships.
-          tracked = subprocess.check_output(['git', 'ls-files', '-z']).decode().split('\0')
-          assert 'manifest.json' not in tracked and '__init__.py' not in tracked
-          version = manifest['version']
-          sha = subprocess.check_output(['git', 'rev-parse', 'HEAD']).decode().strip()
-
-          data = publisher.package(Path('.'), sha, version)
-          names = publisher.inspect_zip(data, version)
-          assert 'manifest.json' in names and '__init__.py' in names
-          assert 'translations/el.json' in names
-          assert 'frontend/home-environment-manager-card.js' in names
-          assert all(not name.startswith(publisher.SOURCE) for name in names)
-          assert all(name.startswith(('translations/', 'frontend/', 'brand/'))
-                     or '/' not in name for name in names)
-
-          output = Path('dist') / hacs['filename']
-          output.parent.mkdir(exist_ok=True)
-          output.write_bytes(data)
-          with ZipFile(output) as archive:
-              assert archive.testzip() is None
-              assert json.loads(archive.read('manifest.json')) == manifest
-          print('PASS: Marketplace/HACS release ZIP', version, len(names),
-                len(data), hashlib.sha256(data).hexdigest())
-          PY
+          echo "$HEM_VALIDATION_RESULTS" | jq -e 'length > 0 and all(.[]; .result == "success")'
