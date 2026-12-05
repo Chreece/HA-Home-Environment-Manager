@@ -20,11 +20,11 @@ class Api:
         self.pr = {
             "merge_commit_sha": SHA, "merged_at": "2026-12-05T00:00:00Z", "number": 175,
             "base": {"ref": "main", "repo": repository},
-            "head": {"sha": PR_SHA, "repo": repository},
+            "head": {"sha": PR_SHA, "ref": "fix/relay", "repo": repository},
         }
         self.run = {
             "workflow_id": 9, "path": WORKFLOW_PATH, "event": "pull_request",
-            "status": "completed", "conclusion": "success", "head_sha": PR_SHA,
+            "status": "completed", "conclusion": "success", "head_sha": PR_SHA, "head_branch": "fix/relay",
             "repository": repository, "head_repository": repository,
             "id": 1001, "run_attempt": 2, "pull_requests": [
                 {"number": 175, "base": {"ref": "main"}},
@@ -63,6 +63,7 @@ class FindReusableValidation(unittest.TestCase):
             "workflow_id": 8, "path": ".github/workflows/other.yml", "event": "push",
             "status": "in_progress", "conclusion": "failure", "head_sha": SHA,
             "head_repository": {"full_name": "fork/HEM"}, "run_attempt": 0,
+            "head_branch": "other-branch",
             "pull_requests": [{"number": 174, "base": {"ref": "main"}}],
         }.items():
             with self.subTest(key=key):
@@ -70,6 +71,11 @@ class FindReusableValidation(unittest.TestCase):
                 api.run = deepcopy(api.run)
                 api.run[key] = value
                 self.assertIsNone(find_run(api, SHA))
+
+    def test_verified_pr_survives_github_removing_closed_pr_association(self):
+        api = Api()
+        api.run["pull_requests"] = []
+        self.assertEqual(find_run(api, SHA), (1001, 2))
 
     def test_rejects_invalid_main_sha(self):
         self.assertIsNone(find_run(Api(), "unrecognized"))

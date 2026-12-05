@@ -29,7 +29,8 @@ def find_run(api, sha):
                 or base.get("ref") != "main"
                 or (base.get("repo") or {}).get("full_name") != REPOSITORY
                 or (head.get("repo") or {}).get("full_name") != REPOSITORY
-                or not SHA.fullmatch(head_sha) or type(pr.get("number")) is not int):
+                or not SHA.fullmatch(head_sha) or not head.get("ref")
+                or type(pr.get("number")) is not int):
             continue
         endpoint = f"/actions/workflows/{workflow_id}/runs?"
         query = urlencode({"head_sha": head_sha, "event": "pull_request",
@@ -41,14 +42,22 @@ def find_run(api, sha):
                     or run.get("status") != "completed"
                     or run.get("conclusion") != "success"
                     or run.get("head_sha") != head_sha
+                    or run.get("head_branch") != head["ref"]
                     or (run.get("repository") or {}).get("full_name") != REPOSITORY
                     or (run.get("head_repository") or {}).get("full_name") != REPOSITORY
                     or type(run.get("id")) is not int or run["id"] < 1
                     or type(run.get("run_attempt")) is not int or run["run_attempt"] < 1):
                 continue
-            if any(p.get("number") == pr["number"] and p.get("base", {}).get("ref") == "main"
-                   for p in run.get("pull_requests", [])):
-                return run["id"], run["run_attempt"]
+            # GitHub can clear the run's PR association after closing the PR.
+            # The merge-commit lookup already binds the exact PR and its head;
+            # only main-targeted PRs can upload the independently checked proof.
+            linked_prs = run.get("pull_requests") or []
+            if linked_prs and not any(
+                p.get("number") == pr["number"] and p.get("base", {}).get("ref") == "main"
+                for p in linked_prs
+            ):
+                continue
+            return run["id"], run["run_attempt"]
     return None
 
 
