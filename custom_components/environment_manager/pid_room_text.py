@@ -1,47 +1,47 @@
-"""Names and help for the two device-wide, observation-only preferences."""
+"""Names and help for the two device-wide room learning preferences."""
 
 FIELDS = ("pid_learn_room_closed", "pid_learn_interior_open")
 
-# Closed room | interior door open | shared read-only explanation.
+# Closed room | interior door open | shared explanation.
 _ROWS = """
-en|Learn with room closed|Learn with interior door open|Collect separate PID observations for this condition without changing the active gains. Requires verified room contacts.
-el|Εκμάθηση με κλειστό δωμάτιο|Εκμάθηση με ανοιχτή εσωτερική πόρτα|Συλλέγει ξεχωριστές παρατηρήσεις PID για αυτή τη συνθήκη χωρίς να αλλάζει τους ενεργούς συντελεστές. Απαιτούνται επαληθευμένες επαφές του δωματίου.
-de|Bei geschlossenem Raum lernen|Bei offener Innentür lernen|Erfasst separate PID-Beobachtungen für diesen Zustand, ohne die aktiven Reglerwerte zu ändern. Verifizierte Raumkontakte sind erforderlich.
-ar|التعلّم والغرفة مغلقة|التعلّم مع فتح الباب الداخلي|يجمع ملاحظات PID منفصلة لهذه الحالة دون تغيير معاملات التحكم النشطة. يتطلب حساسات فتح مؤكدة للغرفة.
-bg|Обучение при затворена стая|Обучение при отворена вътрешна врата|Събира отделни наблюдения за PID при това условие, без да променя активните коефициенти. Изисква проверени датчици в стаята.
-bn|ঘর বন্ধ থাকলে শেখা|ভেতরের দরজা খোলা থাকলে শেখা|সক্রিয় গেইন না বদলে এই অবস্থার জন্য আলাদা PID পর্যবেক্ষণ সংগ্রহ করে। ঘরের যাচাইকৃত কন্টাক্ট সেন্সর প্রয়োজন।
-cs|Učit se při uzavřené místnosti|Učit se při otevřených vnitřních dveřích|Shromažďuje samostatná pozorování PID pro tento stav bez změny aktivních parametrů. Vyžaduje ověřené kontakty v místnosti.
-da|Lær med lukket rum|Lær med åben indvendig dør|Indsamler særskilte PID-observationer for denne tilstand uden at ændre de aktive forstærkninger. Kræver verificerede kontakter i rummet.
-es|Aprender con la habitación cerrada|Aprender con la puerta interior abierta|Recoge observaciones de PID por separado para esta condición sin cambiar las ganancias activas. Requiere sensores de contacto verificados en la habitación.
-fa|یادگیری با اتاق بسته|یادگیری با درِ داخلی باز|مشاهدات PID را برای این وضعیت جداگانه ثبت می‌کند، بدون تغییر ضرایب فعال. حسگرهای باز و بستهٔ اتاق باید تأیید شده باشند.
-fi|Opi huoneen ollessa suljettu|Opi sisäoven ollessa auki|Kerää erilliset PID-havainnot muuttamatta aktiivisia säätöarvoja. Edellyttää varmennettuja huoneen koskettimia.
-fr|Apprendre avec la pièce fermée|Apprendre avec la porte intérieure ouverte|Collecte des observations PID distinctes pour cette situation sans modifier les gains actifs. Nécessite des capteurs d’ouverture vérifiés dans la pièce.
-he|למידה כשהחדר סגור|למידה כשהדלת הפנימית פתוחה|אוסף תצפיות PID נפרדות למצב זה בלי לשנות את מקדמי הבקרה הפעילים. נדרשים חיישני פתיחה מאומתים בחדר.
-hi|कमरा बंद होने पर सीखें|अंदर का दरवाज़ा खुला होने पर सीखें|सक्रिय गेन बदले बिना इस स्थिति के लिए अलग PID अवलोकन सहेजता है। कमरे के सत्यापित संपर्क सेंसर आवश्यक हैं।
-hr|Uči kada je prostorija zatvorena|Uči kada su unutarnja vrata otvorena|Prikuplja odvojena PID opažanja za to stanje bez promjene aktivnih pojačanja. Potrebni su provjereni kontakti u prostoriji.
-hu|Tanulás zárt helyiségnél|Tanulás nyitott beltéri ajtónál|Külön PID-megfigyeléseket gyűjt ehhez az állapothoz az aktív erősítések módosítása nélkül. Ellenőrzött helyiségérzékelők szükségesek.
-id|Pelajari saat ruangan tertutup|Pelajari saat pintu dalam terbuka|Mengumpulkan pengamatan PID terpisah untuk kondisi ini tanpa mengubah gain aktif. Memerlukan sensor kontak ruangan yang terverifikasi.
-it|Apprendi con la stanza chiusa|Apprendi con la porta interna aperta|Raccoglie osservazioni PID separate per questa condizione senza modificare i guadagni attivi. Richiede sensori di contatto verificati nella stanza.
-ja|部屋を閉めた状態で学習|室内ドアを開けた状態で学習|現在のゲインは変更せず、この状態の PID 観測を別に収集します。部屋の開閉センサーの確認が必要です。
-ko|방이 닫힌 상태에서 학습|실내 문이 열린 상태에서 학습|활성 게인을 변경하지 않고 이 조건의 PID 관측치를 별도로 수집합니다. 검증된 방의 개폐 센서가 필요합니다.
-nb|Lær når rommet er lukket|Lær når innerdøren er åpen|Samler separate PID-observasjoner for denne tilstanden uten å endre de aktive forsterkningene. Krever verifiserte romkontakter.
-nl|Leren met afgesloten kamer|Leren met open binnendeur|Verzamelt aparte PID-waarnemingen voor deze situatie zonder de actieve versterkingen te wijzigen. Geverifieerde contactsensoren in de kamer zijn vereist.
-pl|Ucz się przy zamkniętym pomieszczeniu|Ucz się przy otwartych drzwiach wewnętrznych|Zbiera oddzielne obserwacje PID dla tego stanu bez zmiany aktywnych nastaw. Wymaga zweryfikowanych czujników otwarcia w pomieszczeniu.
-pt|Aprender com a divisão fechada|Aprender com a porta interior aberta|Recolhe observações PID separadas para esta condição sem alterar os ganhos ativos. Requer sensores de contacto verificados na divisão.
-pt-BR|Aprender com o cômodo fechado|Aprender com a porta interna aberta|Coleta observações de PID separadas para essa condição sem alterar os ganhos ativos. Requer sensores de contato verificados no cômodo.
-ro|Învață cu încăperea închisă|Învață cu ușa interioară deschisă|Colectează observații PID separate pentru această stare fără a modifica valorile active. Sunt necesari senzori de contact verificați în încăpere.
-ru|Обучение при закрытой комнате|Обучение при открытой внутренней двери|Собирает отдельные наблюдения ПИД для этого состояния, не меняя активные коэффициенты. Требуются проверенные датчики открытия в комнате.
-sk|Učiť sa pri uzatvorenej miestnosti|Učiť sa pri otvorených vnútorných dverách|Zhromažďuje samostatné pozorovania PID pre tento stav bez zmeny aktívnych parametrov. Vyžaduje overené kontakty v miestnosti.
-sr|Uči kada je prostorija zatvorena|Uči kada su unutrašnja vrata otvorena|Prikuplja zasebna PID opažanja za ovo stanje bez menjanja aktivnih pojačanja. Potrebni su provereni kontakti u prostoriji.
-sv|Lär när rummet är stängt|Lär när innerdörren är öppen|Samlar separata PID-observationer för tillståndet utan att ändra aktiva förstärkningsvärden. Verifierade rumskontakter krävs.
-ta|அறை மூடியிருக்கும்போது கற்றல்|உட்புறக் கதவு திறந்திருக்கும்போது கற்றல்|செயலில் உள்ள கெயின்களை மாற்றாமல் இந்த நிலைக்கான PID கண்காணிப்புகளைத் தனியாகச் சேகரிக்கும். சரிபார்க்கப்பட்ட அறைத் தொடர்பு உணரிகள் தேவை.
-th|เรียนรู้เมื่อปิดห้อง|เรียนรู้เมื่อประตูภายในเปิดอยู่|เก็บข้อมูลสังเกต PID สำหรับสภาวะนี้แยกต่างหากโดยไม่เปลี่ยนค่าเกนที่ใช้งาน ต้องมีเซ็นเซอร์เปิดปิดในห้องที่ตรวจสอบแล้ว
-tr|Oda kapalıyken öğren|İç kapı açıkken öğren|Etkin kazançları değiştirmeden bu koşul için ayrı PID gözlemleri toplar. Doğrulanmış oda kontakları gerekir.
-uk|Навчання при зачиненій кімнаті|Навчання при відчинених внутрішніх дверях|Збирає окремі спостереження ПІД для цього стану, не змінюючи активні коефіцієнти. Потрібні перевірені датчики відкриття в кімнаті.
-ur|کمرہ بند ہونے پر سیکھیں|اندرونی دروازہ کھلا ہونے پر سیکھیں|فعال گین بدلے بغیر اس حالت کے لیے الگ PID مشاہدات جمع کرتا ہے۔ کمرے کے تصدیق شدہ رابطہ سینسر درکار ہیں۔
-vi|Học khi phòng đóng kín|Học khi cửa trong nhà mở|Thu thập quan sát PID riêng cho điều kiện này mà không đổi hệ số đang dùng. Cần cảm biến tiếp điểm trong phòng đã được xác minh.
-zh-Hans|房间关闭时学习|室内门打开时学习|为此条件单独收集 PID 观测数据，不更改当前增益。需要已验证的房间门窗传感器。
-zh-Hant|房間關閉時學習|室內門開啟時學習|為此條件獨立收集 PID 觀測資料，不變更目前的增益。需要已驗證的房間門窗感測器。
+en|Learn with room closed|Learn with interior door open|Learns PID gains for this condition using verified room contacts. Until validated gains can be used, the controller keeps its standard gains.
+el|Εκμάθηση με κλειστό δωμάτιο|Εκμάθηση με ανοιχτή εσωτερική πόρτα|Μαθαίνει ξεχωριστές παραμέτρους PID για αυτή τη συνθήκη με επαληθευμένους αισθητήρες πόρτας και παραθύρου. Μέχρι να επικυρωθούν νέες τιμές, χρησιμοποιεί τις κανονικές.
+de|Bei geschlossenem Raum lernen|Bei offener Innentür lernen|Lernt PID-Werte für diesen Zustand mit verifizierten Raumkontakten. Bis geprüfte Werte einsetzbar sind, bleiben die Standardwerte aktiv.
+ar|التعلّم والغرفة مغلقة|التعلّم مع فتح الباب الداخلي|يتعلم معاملات PID لهذه الحالة باستخدام حساسات فتح مؤكدة. يستخدم القيم القياسية حتى تصبح القيم المُتحقّق منها قابلة للاستخدام.
+bg|Обучение при затворена стая|Обучение при отворена вътрешна врата|Научава настройки на PID за това състояние чрез проверени датчици. Използва стандартните настройки, докато валидираните станат приложими.
+bn|ঘর বন্ধ থাকলে শেখা|ভেতরের দরজা খোলা থাকলে শেখা|যাচাইকৃত কক্ষ সেন্সর দিয়ে এই অবস্থার PID গেইন শেখে। যাচাইকৃত গেইন ব্যবহার করা না যাওয়া পর্যন্ত সাধারণ গেইন বজায় রাখে।
+cs|Učit se při uzavřené místnosti|Učit se při otevřených vnitřních dveřích|Učí se parametry PID pro tento stav z ověřených kontaktů. Dokud nelze použít ověřené parametry, ponechá standardní hodnoty.
+da|Lær med lukket rum|Lær med åben indvendig dør|Lærer PID-værdier for denne tilstand med verificerede kontakter. Indtil validerede værdier kan bruges, beholdes standardværdierne.
+es|Aprender con la habitación cerrada|Aprender con la puerta interior abierta|Aprende ganancias PID para esta condición con sensores de contacto verificados. Usa las ganancias habituales hasta poder aplicar las validadas.
+fa|یادگیری با اتاق بسته|یادگیری با درِ داخلی باز|با حسگرهای باز و بستهٔ تأییدشده، ضرایب PID این وضعیت را می‌آموزد. تا زمان امکان استفاده از ضرایب اعتبارسنجی‌شده، ضرایب معمول را نگه می‌دارد.
+fi|Opi huoneen ollessa suljettu|Opi sisäoven ollessa auki|Oppii tilan PID-arvot varmennetuilla koskettimilla. Käyttää tavallisia arvoja, kunnes validoituja arvoja voidaan käyttää.
+fr|Apprendre avec la pièce fermée|Apprendre avec la porte intérieure ouverte|Apprend les gains PID pour cette situation à l’aide de capteurs d’ouverture vérifiés. Conserve les gains habituels jusqu’à ce que les gains validés soient utilisables.
+he|למידה כשהחדר סגור|למידה כשהדלת הפנימית פתוחה|לומד מקדמי PID למצב זה באמצעות חיישני פתיחה מאומתים. משתמש במקדמים הרגילים עד שניתן להפעיל את המקדמים שאומתו.
+hi|कमरा बंद होने पर सीखें|अंदर का दरवाज़ा खुला होने पर सीखें|सत्यापित कक्ष संपर्क सेंसर से इस स्थिति के लिए PID गेन सीखता है। सत्यापित गेन का उपयोग संभव होने तक सामान्य गेन रखता है।
+hr|Uči kada je prostorija zatvorena|Uči kada su unutarnja vrata otvorena|Uči PID postavke za to stanje uz provjerene senzore otvaranja. Zadržava uobičajene postavke dok se ne mogu primijeniti potvrđene vrijednosti.
+hu|Tanulás zárt helyiségnél|Tanulás nyitott beltéri ajtónál|Ellenőrzött nyitásérzékelőkkel tanul PID-értékeket ehhez az állapothoz. Az alapértékeket használja, amíg az igazolt értékek nem alkalmazhatók.
+id|Pelajari saat ruangan tertutup|Pelajari saat pintu dalam terbuka|Mempelajari gain PID untuk kondisi ini dari sensor kontak terverifikasi. Gain standar tetap dipakai sampai gain yang tervalidasi dapat digunakan.
+it|Apprendi con la stanza chiusa|Apprendi con la porta interna aperta|Apprende i guadagni PID per questa condizione con sensori di apertura verificati. Mantiene i guadagni abituali finché non è possibile usare quelli validati.
+ja|部屋を閉めた状態で学習|室内ドアを開けた状態で学習|確認済みの開閉センサーを使い、この条件の PID ゲインを学習します。検証済みゲインを適用できるまでは通常の値を使います。
+ko|방이 닫힌 상태에서 학습|실내 문이 열린 상태에서 학습|검증된 개폐 센서로 이 조건의 PID 게인을 학습합니다. 검증된 게인을 적용할 수 있을 때까지 기본값을 사용합니다.
+nb|Lær når rommet er lukket|Lær når innerdøren er åpen|Lærer PID-verdier for denne tilstanden med verifiserte kontakter. Bruker vanlige verdier til validerte verdier kan tas i bruk.
+nl|Leren met afgesloten kamer|Leren met open binnendeur|Leert PID-instellingen voor deze situatie met geverifieerde contactsensoren. Behoudt de gebruikelijke instellingen totdat gevalideerde waarden kunnen worden toegepast.
+pl|Ucz się przy zamkniętym pomieszczeniu|Ucz się przy otwartych drzwiach wewnętrznych|Uczy nastaw PID dla tego stanu na podstawie sprawdzonych czujników otwarcia. Zachowuje standardowe nastawy, dopóki zweryfikowane wartości nie będą gotowe do użycia.
+pt|Aprender com a divisão fechada|Aprender com a porta interior aberta|Aprende ganhos PID para esta condição com sensores de contacto verificados. Mantém os ganhos habituais até poder aplicar os valores validados.
+pt-BR|Aprender com o cômodo fechado|Aprender com a porta interna aberta|Aprende ganhos PID para essa condição com sensores de contato verificados. Mantém os ganhos padrão até poder usar os valores validados.
+ro|Învață cu încăperea închisă|Învață cu ușa interioară deschisă|Învață parametrii PID pentru această stare cu senzori de contact verificați. Păstrează valorile obișnuite până când le poate aplica pe cele validate.
+ru|Обучение при закрытой комнате|Обучение при открытой внутренней двери|Подбирает коэффициенты ПИД для этого состояния по проверенным датчикам открытия. До применения подтверждённых значений сохраняет обычные коэффициенты.
+sk|Učiť sa pri uzatvorenej miestnosti|Učiť sa pri otvorených vnútorných dverách|Učí sa parametre PID pre tento stav z overených kontaktov. Kým nemožno použiť overené hodnoty, zostanú bežné parametre.
+sr|Uči kada je prostorija zatvorena|Uči kada su unutrašnja vrata otvorena|Uči PID podešavanja za ovo stanje pomoću proverenih senzora otvaranja. Zadržava redovne vrednosti dok potvrđene vrednosti ne mogu da se primene.
+sv|Lär när rummet är stängt|Lär när innerdörren är öppen|Lär sig PID-värden för tillståndet med verifierade kontakter. Behåller de vanliga värdena tills validerade värden kan användas.
+ta|அறை மூடியிருக்கும்போது கற்றல்|உட்புறக் கதவு திறந்திருக்கும்போது கற்றல்|சரிபார்க்கப்பட்ட திறப்பு உணரிகளைக் கொண்டு இந்த நிலைக்கான PID கெழுக்களைக் கற்கிறது. உறுதிசெய்த மதிப்புகளைப் பயன்படுத்தும் வரை வழக்கமான மதிப்புகள் தொடரும்.
+th|เรียนรู้เมื่อปิดห้อง|เรียนรู้เมื่อประตูภายในเปิดอยู่|เรียนรู้ค่าเกน PID สำหรับสภาวะนี้จากเซ็นเซอร์เปิดปิดที่ตรวจสอบแล้ว ใช้ค่าปกติจนกว่าจะใช้ค่าที่ผ่านการตรวจสอบได้
+tr|Oda kapalıyken öğren|İç kapı açıkken öğren|Doğrulanmış oda kontaklarıyla bu koşulun PID kazançlarını öğrenir. Doğrulanan değerler uygulanana kadar normal kazançları kullanır.
+uk|Навчання при зачиненій кімнаті|Навчання при відчинених внутрішніх дверях|Вивчає параметри ПІД для цього стану за перевіреними датчиками відкриття. Зберігає звичайні параметри, доки не можна застосувати підтверджені.
+ur|کمرہ بند ہونے پر سیکھیں|اندرونی دروازہ کھلا ہونے پر سیکھیں|تصدیق شدہ دروازہ اور کھڑکی سینسر سے اس حالت کے لیے PID گین سیکھتا ہے۔ تصدیق شدہ گین کے قابلِ استعمال ہونے تک معمول کے گین برقرار رکھتا ہے۔
+vi|Học khi phòng đóng kín|Học khi cửa trong nhà mở|Học hệ số PID cho điều kiện này từ cảm biến đóng mở đã xác minh. Giữ hệ số thông thường cho đến khi dùng được hệ số đã kiểm chứng.
+zh-Hans|房间关闭时学习|室内门打开时学习|使用经过验证的门窗传感器学习此条件下的 PID 增益。在可应用已验证的增益之前，继续使用常规增益。
+zh-Hant|房間關閉時學習|室內門開啟時學習|使用經過驗證的門窗感測器學習此條件下的 PID 增益。在可套用已驗證的增益之前，繼續使用一般增益。
 """
 TEXT = {locale.lower(): dict(zip((*FIELDS, "help"), labels))
         for locale, *labels in (line.split("|") for line in _ROWS.strip().splitlines())}

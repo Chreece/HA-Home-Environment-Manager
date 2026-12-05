@@ -114,6 +114,18 @@ const status={selected_operating_mode:'heat',control_method:'pid',pid_calibratio
  pid_learning_status:{status:'waiting',reason:'single_feedback_sensor_required',operating_mode:'heat',valid_cycles:4,required_cycles:5},
  pid_learning_progress:{phase:'awaiting_verified_off',valid_cycles:4,required_for_auto:5},
  pid_review:{state:'none'},pid_last_calibration:null};
+for(const [language,label] of [['en','Closed room'],['el','Κλειστό δωμάτιο'],['de','Geschlossener Raum']]){
+ const activeGains={kp:9.5,ki:.1,kd:0};
+ const room={condition:'closed',trained:true,active:true,applied:activeGains,
+   baseline:{kp:10,ki:.1,kd:0},receipt:{at:NOW-60,applied_gains:activeGains,
+   previous_gains:{kp:10,ki:.1,kd:0}}};
+ const models=api.pidStatusModels074(fields(),{...status,pid_adaptive_status:{...diagnostic,room_calibration:room}},language,NOW);
+ const html=api.pidStatusHtml074(models,language,'Europe/Berlin');
+ assert.deepEqual(models.find(model=>model.mode==='heat').gains,activeGains);
+ assert(html.includes(label));
+ assert(html.includes('data-hem-pid-room-calibration'));
+ assert(!html.includes('observation only'));
+}
 for(const language of ['en','el','de','fr']){
  const before=JSON.stringify(status),models=api.pidStatusModels074(fields(),status,language,NOW);
  const active=models.find(m=>m.mode==='heat'),inactive=models.find(m=>m.mode==='dry');

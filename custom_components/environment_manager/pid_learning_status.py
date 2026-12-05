@@ -71,6 +71,10 @@ def adaptive_snapshot(*, cfg: dict, payload: dict | None) -> dict:
                            else item for name, item in value.items()}
         elif isinstance(value, (tuple, list)):
             result[key] = list(value)
+    calibration = payload.get("room_calibration")
+    if isinstance(calibration, dict):
+        from copy import deepcopy
+        result["room_calibration"] = deepcopy(calibration)
     comparison = payload.get("room_comparison")
     if isinstance(comparison, dict) and comparison.get("observation_only") is True:
         profiles = comparison.get("profiles")

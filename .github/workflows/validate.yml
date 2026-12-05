@@ -534,6 +534,7 @@ jobs:
           python -I .github/tests/test_074b4_pid_adaptive_lifecycle.py
           python -I .github/tests/test_074b4_pid_adaptive_events.py
           python -I .github/tests/test_pid_room_observation.py
+          python -I .github/tests/test_pid_room_gains.py
       - name: Actual Beta82 menu entrypoints, per-room and consolidated General settings
         run: |
           set -euo pipefail

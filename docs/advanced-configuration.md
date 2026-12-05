@@ -1045,24 +1045,30 @@ For a reproducible problem, open an
 [issue](https://github.com/Chreece/HA-Home-Environment-Manager/issues) with the displayed reason, relevant settings, a brief Home Assistant environment description, and
 steps to reproduce. Remove personal details from logs and screenshots.
 
-### Compare PID behavior with interior doors open or closed
+### Learn separate PID gains with interior doors open or closed
 
-For each adaptive PID device, **PID and calibration → Advanced** offers two
-independent preferences: **Learn with room closed** and **Learn with interior
-door open**. Both are on by default for adaptive PID; turning either off
-stops that observation without changing the configured calibration method
-or active gains. This comparison never applies, schedules, or proposes a
-gain change through the usual calibration controls.
+For each adaptive PID device, **Advanced → PID and calibration** offers
+**Learn with room closed** and **Learn with interior door open**. Both are on
+by default for adaptive PID. Turning one off stops learning and using that
+condition's profile. The standard gains remain the fallback.
 
-HEM needs a verified interior door contact and a verified exterior boundary
-contact (a window or an explicitly configured exterior door). All enrolled
-exterior contacts must be closed. Open exterior or fire doors, unavailable or
-restored contacts, and recent transitions interrupt comparisons. After
-settling, measurements from every contributor must be new for that condition.
-A closed contact describes the measured position, not airtightness.
+HEM needs a verified interior-door contact and either a verified window
+contact or an explicitly configured exterior-door contact. All enrolled
+exterior contacts must be closed. An open exterior or fire door, a restored
+or unavailable contact, or a recent change prevents use of the room profile.
+After settling, every contributing measurement source must report again.
+Closed contacts describe position, not airtightness.
 
-The PID status shows the current condition and the separate qualified
-measurements and tracking results. Displayed results are from comparable
-targets, modes, gains and sensor/control configurations, not a 24-hour total.
-Only bounded summaries are retained; unfinished raw observations are not
-restored after restart.
+The two conditions collect separate evidence for the same controller, native
+mode, target, contact configuration and feedback sources. When a replay
+validates better gains, **Adaptive Auto** saves the trial automatically;
+**Adaptive Suggest** requires approval. Binary devices activate new room
+gains at a verified OFF decision point. Continuous devices require an
+output-preserving gain transition. Window protections, physical dwell and
+existing device permissions remain in effect. If a trial performs worse
+with qualified evidence, HEM can roll back that profile without editing the
+standard gains or the other room profile.
+
+The PID status shows the current condition and gains. The bounded profile
+bank is retained across restarts but cannot authorize a command: HEM needs
+fresh contacts, measurements and verified output before using it.
