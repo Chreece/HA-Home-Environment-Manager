@@ -56,7 +56,7 @@ INACTIVE_ALERT_STATES = {
 
 
 def entity_area(hass: HomeAssistant, entity_id: str) -> str | None:
-    """Respect entity-area override ahead of device area; never infer by name."""
+    """Resolve the HA effective area, with an explicit entity override first."""
     registration = er.async_get(hass).async_get(entity_id)
     if registration is None:
         return None
@@ -65,7 +65,10 @@ def entity_area(hass: HomeAssistant, entity_id: str) -> str | None:
     if registration.device_id:
         device = dr.async_get(hass).async_get(registration.device_id)
         if device:
-            return device.area_id
+            # A logical child (e.g. a Zigbee power-strip channel) can inherit
+            # its parent's area. A topology link to a hub is not inheritance.
+            resolver = getattr(dr, "async_get_effective_area_id", None)
+            return resolver(hass, device) if resolver else device.area_id
     return None
 
 
