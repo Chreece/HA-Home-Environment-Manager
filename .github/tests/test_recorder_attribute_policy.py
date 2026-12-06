@@ -22,10 +22,17 @@ def excluded_attributes(cls):
         if isinstance(node, ast.Assign) and any(
                 isinstance(target, ast.Name) and target.id == "_unrecorded_attributes"
                 for target in node.targets):
-            assert isinstance(node.value, ast.Call)
-            assert isinstance(node.value.func, ast.Name)
-            assert node.value.func.id == "frozenset"
-            return frozenset(ast.literal_eval(node.value.args[0]))
+            value = node.value
+            # A derived class can explicitly extend its mixin's policy.
+            # Return its own literal additions for the source contract.
+            if isinstance(value, ast.BinOp):
+                assert isinstance(value.op, ast.BitOr)
+                assert ast.unparse(value.left) == "EquipmentEntity._unrecorded_attributes"
+                value = value.right
+            assert isinstance(value, ast.Call)
+            assert isinstance(value.func, ast.Name)
+            assert value.func.id == "frozenset"
+            return frozenset(ast.literal_eval(value.args[0]))
     raise AssertionError("Missing class-level Recorder policy")
 
 
@@ -226,7 +233,7 @@ def verify_ha_registration():
     assert "pid_control_parameters" not in status_policy
     assert "dashboard_revision" in recommendation._Entity__combined_unrecorded_attributes
     assert "recommendations" not in recommendation._Entity__combined_unrecorded_attributes
-    assert {"measurements", "humidity_demand", "controller_status"} <= climate._Entity__combined_unrecorded_attributes
+    assert (expected | {"measurements", "humidity_demand"}) <= climate._Entity__combined_unrecorded_attributes
     assert {"raw_inputs", "selected_inputs"} <= overview._Entity__combined_unrecorded_attributes
     assert "measurement_values" not in climate._Entity__combined_unrecorded_attributes
     assert "humidity_control_summary" not in climate._Entity__combined_unrecorded_attributes

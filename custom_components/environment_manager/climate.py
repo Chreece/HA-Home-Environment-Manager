@@ -33,7 +33,7 @@ class ManagedClimate(EquipmentEntity, ClimateEntity):
     # Keep full, current provenance for the dashboard and automations. The
     # report timestamps inside measurements change even at identical readings.
     # Record compact values and humidity control outcomes instead.
-    _unrecorded_attributes = frozenset({"measurements", "humidity_demand"})
+    _unrecorded_attributes = EquipmentEntity._unrecorded_attributes | frozenset({"measurements", "humidity_demand"})
 
     def __init__(self, manager, spec):
         self._equipment_init(manager, spec, "climate")
