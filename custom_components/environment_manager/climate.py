@@ -13,7 +13,6 @@ from homeassistant.const import UnitOfTemperature
 from homeassistant.exceptions import HomeAssistantError
 
 from .equipment_entity import EquipmentEntity
-from .recorder_attributes import compact_measurements, compact_humidity_demand
 from . import equipment_model as model
 from .pid_math import finite, target_from_unit
 
@@ -376,6 +375,7 @@ class ManagedClimate(EquipmentEntity, ClimateEntity):
 
     @property
     def extra_state_attributes(self):
+        from .recorder_attributes import compact_measurements, compact_humidity_demand
         cap = self._caps
         cfg = self.controller_settings
         from .device_activation import resolved_fan_purpose

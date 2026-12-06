@@ -3302,10 +3302,10 @@
       "presentation": "native_flow_unchanged",
       "catalog_path": "strings.json/config/step/setup_room_sources/data/temperature",
       "literal_references": [
-        "custom_components/environment_manager/climate.py:222",
-        "custom_components/environment_manager/climate.py:256",
-        "custom_components/environment_manager/climate.py:460",
-        "custom_components/environment_manager/climate.py:464",
+        "custom_components/environment_manager/climate.py:226",
+        "custom_components/environment_manager/climate.py:260",
+        "custom_components/environment_manager/climate.py:468",
+        "custom_components/environment_manager/climate.py:472",
         "custom_components/environment_manager/climate_commissioning.py:20",
         "custom_components/environment_manager/climate_commissioning.py:83"
       ],
@@ -3320,12 +3320,12 @@
       "presentation": "native_flow_unchanged",
       "catalog_path": "strings.json/config/step/setup_room_sources/data/humidity",
       "literal_references": [
-        "custom_components/environment_manager/climate.py:241",
-        "custom_components/environment_manager/climate.py:253",
-        "custom_components/environment_manager/climate.py:255",
+        "custom_components/environment_manager/climate.py:245",
         "custom_components/environment_manager/climate.py:257",
-        "custom_components/environment_manager/climate.py:258",
-        "custom_components/environment_manager/climate.py:286"
+        "custom_components/environment_manager/climate.py:259",
+        "custom_components/environment_manager/climate.py:261",
+        "custom_components/environment_manager/climate.py:262",
+        "custom_components/environment_manager/climate.py:290"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -7579,10 +7579,10 @@
       "presentation": "native_flow_unchanged",
       "catalog_path": "strings.json/config/step/room_settings/data/temperature",
       "literal_references": [
-        "custom_components/environment_manager/climate.py:222",
-        "custom_components/environment_manager/climate.py:256",
-        "custom_components/environment_manager/climate.py:460",
-        "custom_components/environment_manager/climate.py:464",
+        "custom_components/environment_manager/climate.py:226",
+        "custom_components/environment_manager/climate.py:260",
+        "custom_components/environment_manager/climate.py:468",
+        "custom_components/environment_manager/climate.py:472",
         "custom_components/environment_manager/climate_commissioning.py:20",
         "custom_components/environment_manager/climate_commissioning.py:83"
       ],
@@ -7597,12 +7597,12 @@
       "presentation": "native_flow_unchanged",
       "catalog_path": "strings.json/config/step/room_settings/data/humidity",
       "literal_references": [
-        "custom_components/environment_manager/climate.py:241",
-        "custom_components/environment_manager/climate.py:253",
-        "custom_components/environment_manager/climate.py:255",
+        "custom_components/environment_manager/climate.py:245",
         "custom_components/environment_manager/climate.py:257",
-        "custom_components/environment_manager/climate.py:258",
-        "custom_components/environment_manager/climate.py:286"
+        "custom_components/environment_manager/climate.py:259",
+        "custom_components/environment_manager/climate.py:261",
+        "custom_components/environment_manager/climate.py:262",
+        "custom_components/environment_manager/climate.py:290"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -7736,10 +7736,10 @@
       "presentation": "native_flow_unchanged",
       "catalog_path": "strings.json/config/step/edit_room/data/temperature",
       "literal_references": [
-        "custom_components/environment_manager/climate.py:222",
-        "custom_components/environment_manager/climate.py:256",
-        "custom_components/environment_manager/climate.py:460",
-        "custom_components/environment_manager/climate.py:464",
+        "custom_components/environment_manager/climate.py:226",
+        "custom_components/environment_manager/climate.py:260",
+        "custom_components/environment_manager/climate.py:468",
+        "custom_components/environment_manager/climate.py:472",
         "custom_components/environment_manager/climate_commissioning.py:20",
         "custom_components/environment_manager/climate_commissioning.py:83"
       ],
@@ -7754,12 +7754,12 @@
       "presentation": "native_flow_unchanged",
       "catalog_path": "strings.json/config/step/edit_room/data/humidity",
       "literal_references": [
-        "custom_components/environment_manager/climate.py:241",
-        "custom_components/environment_manager/climate.py:253",
-        "custom_components/environment_manager/climate.py:255",
+        "custom_components/environment_manager/climate.py:245",
         "custom_components/environment_manager/climate.py:257",
-        "custom_components/environment_manager/climate.py:258",
-        "custom_components/environment_manager/climate.py:286"
+        "custom_components/environment_manager/climate.py:259",
+        "custom_components/environment_manager/climate.py:261",
+        "custom_components/environment_manager/climate.py:262",
+        "custom_components/environment_manager/climate.py:290"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -11795,10 +11795,10 @@
       "presentation": "native_flow_unchanged",
       "catalog_path": "strings.json/options/step/setup_room_sources/data/temperature",
       "literal_references": [
-        "custom_components/environment_manager/climate.py:222",
-        "custom_components/environment_manager/climate.py:256",
-        "custom_components/environment_manager/climate.py:460",
-        "custom_components/environment_manager/climate.py:464",
+        "custom_components/environment_manager/climate.py:226",
+        "custom_components/environment_manager/climate.py:260",
+        "custom_components/environment_manager/climate.py:468",
+        "custom_components/environment_manager/climate.py:472",
         "custom_components/environment_manager/climate_commissioning.py:20",
         "custom_components/environment_manager/climate_commissioning.py:83"
       ],
@@ -11813,12 +11813,12 @@
       "presentation": "native_flow_unchanged",
       "catalog_path": "strings.json/options/step/setup_room_sources/data/humidity",
       "literal_references": [
-        "custom_components/environment_manager/climate.py:241",
-        "custom_components/environment_manager/climate.py:253",
-        "custom_components/environment_manager/climate.py:255",
+        "custom_components/environment_manager/climate.py:245",
         "custom_components/environment_manager/climate.py:257",
-        "custom_components/environment_manager/climate.py:258",
-        "custom_components/environment_manager/climate.py:286"
+        "custom_components/environment_manager/climate.py:259",
+        "custom_components/environment_manager/climate.py:261",
+        "custom_components/environment_manager/climate.py:262",
+        "custom_components/environment_manager/climate.py:290"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -12830,10 +12830,10 @@
       "presentation": "native_flow_unchanged",
       "catalog_path": "strings.json/options/step/room_settings/data/temperature",
       "literal_references": [
-        "custom_components/environment_manager/climate.py:222",
-        "custom_components/environment_manager/climate.py:256",
-        "custom_components/environment_manager/climate.py:460",
-        "custom_components/environment_manager/climate.py:464",
+        "custom_components/environment_manager/climate.py:226",
+        "custom_components/environment_manager/climate.py:260",
+        "custom_components/environment_manager/climate.py:468",
+        "custom_components/environment_manager/climate.py:472",
         "custom_components/environment_manager/climate_commissioning.py:20",
         "custom_components/environment_manager/climate_commissioning.py:83"
       ],
@@ -12848,12 +12848,12 @@
       "presentation": "native_flow_unchanged",
       "catalog_path": "strings.json/options/step/room_settings/data/humidity",
       "literal_references": [
-        "custom_components/environment_manager/climate.py:241",
-        "custom_components/environment_manager/climate.py:253",
-        "custom_components/environment_manager/climate.py:255",
+        "custom_components/environment_manager/climate.py:245",
         "custom_components/environment_manager/climate.py:257",
-        "custom_components/environment_manager/climate.py:258",
-        "custom_components/environment_manager/climate.py:286"
+        "custom_components/environment_manager/climate.py:259",
+        "custom_components/environment_manager/climate.py:261",
+        "custom_components/environment_manager/climate.py:262",
+        "custom_components/environment_manager/climate.py:290"
       ],
       "consumer_status": "catalog_only_step_reachability_not_proven"
     },
@@ -12987,10 +12987,10 @@
       "presentation": "basic",
       "catalog_path": "strings.json/options/step/edit_room/data/temperature",
       "literal_references": [
-        "custom_components/environment_manager/climate.py:222",
-        "custom_components/environment_manager/climate.py:256",
-        "custom_components/environment_manager/climate.py:460",
-        "custom_components/environment_manager/climate.py:464",
+        "custom_components/environment_manager/climate.py:226",
+        "custom_components/environment_manager/climate.py:260",
+        "custom_components/environment_manager/climate.py:468",
+        "custom_components/environment_manager/climate.py:472",
         "custom_components/environment_manager/climate_commissioning.py:20",
         "custom_components/environment_manager/climate_commissioning.py:83"
       ],
@@ -13005,12 +13005,12 @@
       "presentation": "basic",
       "catalog_path": "strings.json/options/step/edit_room/data/humidity",
       "literal_references": [
-        "custom_components/environment_manager/climate.py:241",
-        "custom_components/environment_manager/climate.py:253",
-        "custom_components/environment_manager/climate.py:255",
+        "custom_components/environment_manager/climate.py:245",
         "custom_components/environment_manager/climate.py:257",
-        "custom_components/environment_manager/climate.py:258",
-        "custom_components/environment_manager/climate.py:286"
+        "custom_components/environment_manager/climate.py:259",
+        "custom_components/environment_manager/climate.py:261",
+        "custom_components/environment_manager/climate.py:262",
+        "custom_components/environment_manager/climate.py:290"
       ],
       "consumer_status": "card_adapts_options_form"
     },
