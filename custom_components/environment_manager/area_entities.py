@@ -265,6 +265,10 @@ class _AreaEntity(SensorEntity):
 class AreaOverview(_AreaEntity):
     """One calculated assessment entity; raw signals live in attributes only."""
 
+    # Physical input values are already available from their source entities.
+    # Keep the complete lists live, but do not store a second copy of every
+    # sensor report in Recorder. Preserve assessment and derived values.
+    _unrecorded_attributes = frozenset({"raw_inputs", "selected_inputs"})
     _attr_translation_key = "area_overview"
     _attr_icon = "mdi:home-analytics"
 

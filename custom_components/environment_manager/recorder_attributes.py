@@ -74,3 +74,32 @@ def bounded_attributes(
         result.pop("truncated_fields")
     assert _size(result) <= max_bytes
     return result
+
+
+def compact_measurements(measurements: dict[str, Any]) -> dict[str, Any]:
+    """Record evaluated values without duplicating live report timestamps."""
+    return {
+        key: measurements[key]
+        for key in ("temperature", "humidity", "co2", "pm25",
+                    "humidity_control_basis")
+        if key in measurements
+    }
+
+
+def compact_humidity_demand(demand: dict[str, Any]) -> dict[str, Any]:
+    """Retain historical control outcomes, not repeated input provenance."""
+    return {
+        key: demand[key]
+        for key in (
+            "status", "reason", "target_basis", "target_ready",
+            "requested_humidity_target", "effective_humidity_target",
+            "control_target", "control_measurement", "requested_mold_target",
+            "measured_mold_surface_rh", "converted_room_rh_target",
+            "mold_surface_rh", "mold_surface_limit",
+            "mold_required_humidity_target", "mold_protection_required",
+            "mold_target_active", "mold_target_limited", "mold_target_limit_reason",
+            "mold_control_demand_required", "target_blocked_by_limits",
+            "target_provenance", "target_unavailable_reason", "missing_inputs",
+        )
+        if key in demand
+    }

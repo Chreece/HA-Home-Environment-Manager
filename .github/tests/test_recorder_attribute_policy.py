@@ -70,6 +70,42 @@ class TestRecorderAttributePolicy(unittest.TestCase):
             "status_code", "physical_entity_states", "recommendations",
         }))
 
+    def test_room_and_climate_live_only_policy(self):
+        climate = source_class("climate.py", "ManagedClimate")
+        overview = source_class("area_entities.py", "AreaOverview")
+        self.assertEqual(excluded_attributes(climate), {"measurements", "humidity_demand"})
+        self.assertEqual(excluded_attributes(overview), {"raw_inputs", "selected_inputs"})
+        self.assertTrue(excluded_attributes(climate).isdisjoint({
+            "measurement_values", "humidity_control_summary", "current_temperature",
+            "current_humidity", "hvac_action", "overview_targets", "physical_source_state",
+        }))
+        self.assertTrue(excluded_attributes(overview).isdisjoint({"calculated", "assessment", "controller"}))
+        for key in ("measurements", "humidity_demand", "measurement_values", "humidity_control_summary"):
+            self.assertTrue(any(isinstance(n, ast.Constant) and n.value == key
+                                for n in ast.walk(climate)), key)
+
+    def test_compact_history_does_not_change_with_provenance_timestamps(self):
+        from importlib.util import spec_from_file_location, module_from_spec
+        spec = spec_from_file_location("recorder_attributes", ROOT / "recorder_attributes.py")
+        module = module_from_spec(spec)
+        spec.loader.exec_module(module)
+        a = {"temperature": 20.5, "humidity": 55.0, "co2": None, "pm25": 10.0,
+             "temperature_provenance": {"reported_at": 1, "source_reported_at": {"sensor.a": 1}}}
+        b = {**a, "temperature_provenance": {"reported_at": 2, "source_reported_at": {"sensor.a": 2}}}
+        self.assertEqual(module.compact_measurements(a), module.compact_measurements(b))
+        self.assertEqual(module.compact_measurements(a), {"temperature": 20.5, "humidity": 55.0, "co2": None, "pm25": 10.0})
+        self.assertNotEqual(module.compact_measurements(a), module.compact_measurements({**b, "pm25": 25.0}))
+        demand = {"status": "mold_target_limited", "effective_humidity_target": 50,
+                  "target_blocked_by_limits": True, "control_measurement": 70,
+                  "humidity_entities": ["sensor.a"], "indoor_temperature_c": 20}
+        self.assertEqual(module.compact_humidity_demand(demand),
+                         {"status": "mold_target_limited", "effective_humidity_target": 50,
+                          "target_blocked_by_limits": True, "control_measurement": 70})
+        self.assertNotEqual(module.compact_humidity_demand(demand),
+                            module.compact_humidity_demand({**demand, "target_blocked_by_limits": False}))
+        self.assertEqual(module.compact_measurements({}), {})
+        self.assertEqual(module.compact_humidity_demand({}), {})
+
     def test_controller_status_live_only_policy(self):
         cls = source_class("equipment_status.py", "ControllerStatusSensor")
         excluded = excluded_attributes(cls)
@@ -155,6 +191,8 @@ def verify_ha_registration():
         "__name__": __name__,
         "callback": callback,
         "SensorEntity": SensorEntity,
+        "ClimateEntity": ClimateEntity,
+        "UnitOfTemperature": __import__("homeassistant.const", fromlist=["UnitOfTemperature"]).UnitOfTemperature,
         "SensorDeviceClass": SensorDeviceClass,
         "EntityCategory": EntityCategory,
         "EQUIPMENT_SENSOR_STATUSES": {"controlling", "inactive"},
@@ -174,6 +212,9 @@ def verify_ha_registration():
     mixin = load_class("equipment_entity.py", "EquipmentEntity")
     recommendation = load_class("sensor.py", "AirQualityRecommendation")
     status = load_class("equipment_status.py", "ControllerStatusSensor")
+    climate = load_class("climate.py", "ManagedClimate")
+    load_class("area_entities.py", "_AreaEntity")
+    overview = load_class("area_entities.py", "AreaOverview")
     expected = excluded_attributes(source_class("equipment_entity.py", "EquipmentEntity"))
     for base in (ClimateEntity, NumberEntity, SelectEntity, SensorEntity, SwitchEntity):
         entity = type("RecorderPolicyFixture", (mixin, base), {})
@@ -185,6 +226,11 @@ def verify_ha_registration():
     assert "pid_control_parameters" not in status_policy
     assert "dashboard_revision" in recommendation._Entity__combined_unrecorded_attributes
     assert "recommendations" not in recommendation._Entity__combined_unrecorded_attributes
+    assert {"measurements", "humidity_demand", "controller_status"} <= climate._Entity__combined_unrecorded_attributes
+    assert {"raw_inputs", "selected_inputs"} <= overview._Entity__combined_unrecorded_attributes
+    assert "measurement_values" not in climate._Entity__combined_unrecorded_attributes
+    assert "humidity_control_summary" not in climate._Entity__combined_unrecorded_attributes
+    assert "calculated" not in overview._Entity__combined_unrecorded_attributes
     print("PASS: real Home Assistant entity Recorder policy inheritance")
 
 

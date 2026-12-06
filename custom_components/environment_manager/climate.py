@@ -13,6 +13,7 @@ from homeassistant.const import UnitOfTemperature
 from homeassistant.exceptions import HomeAssistantError
 
 from .equipment_entity import EquipmentEntity
+from .recorder_attributes import compact_measurements, compact_humidity_demand
 from . import equipment_model as model
 from .pid_math import finite, target_from_unit
 
@@ -30,6 +31,10 @@ class ManagedClimate(EquipmentEntity, ClimateEntity):
     _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_temperature_unit = UnitOfTemperature.CELSIUS  # HA 2026.10 compatibility.
     _enable_turn_on_off_backwards_compatibility = False
+    # Keep full, current provenance for the dashboard and automations. The
+    # report timestamps inside measurements change even at identical readings.
+    # Record compact values and humidity control outcomes instead.
+    _unrecorded_attributes = frozenset({"measurements", "humidity_demand"})
 
     def __init__(self, manager, spec):
         self._equipment_init(manager, spec, "climate")
@@ -391,6 +396,7 @@ class ManagedClimate(EquipmentEntity, ClimateEntity):
         humidity_demand = (model.humidity_demand(self._manager, self._spec, cap, cfg, plan)
                            if cap is not None and cap.humidity else {})
         fan_role = resolved_fan_purpose(self._manager, self._spec, cap.primary if cap else None)
+        measurements = self._manager.equipment.measurements(self._spec, cap) if cap else {}
         return {**super().extra_state_attributes, "control_mode": cfg["control_mode"],
                 "supported_operating_modes": list(model.operating_modes(self._manager, self._spec)),
                 "selected_operating_mode": selected_mode,
@@ -400,6 +406,7 @@ class ManagedClimate(EquipmentEntity, ClimateEntity):
                     for language in presentation_languages(locale)
                 },
                 "humidity_demand": humidity_demand,
+                "humidity_control_summary": compact_humidity_demand(humidity_demand),
                 "target_basis": humidity_demand.get("target_basis"),
                 "target_humidity_basis": humidity_demand.get("target_basis"),
                 "requested_hvac_mode": cfg["requested_mode"],
@@ -426,7 +433,8 @@ class ManagedClimate(EquipmentEntity, ClimateEntity):
                     if cfg.get("power_switch_entity") and
                     self._manager.hass.states.get(cfg["power_switch_entity"]) is not None else None),
                 "power_control_commissioned": model.permission(self._manager, self._spec, cap)[1] if cap else False,
-                "measurements": self._manager.equipment.measurements(self._spec, cap) if cap else {}}
+                "measurements": measurements,
+                "measurement_values": compact_measurements(measurements)}
 
     async def async_set_hvac_mode(self, hvac_mode):
         mode = str(hvac_mode)
