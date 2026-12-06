@@ -27,6 +27,36 @@ class ControllerStatusSensor(EquipmentEntity, SensorEntity):
     _attr_options = sorted(EQUIPMENT_SENSOR_STATUSES)
     _attr_icon = "mdi:information-outline"
     _attr_should_poll = False
+    # These are live diagnostics, not historical control outcomes. Preserve
+    # state, reason, targets, measured values, demand, effective gains,
+    # physical states and actual calibration results in Recorder. Do not
+    # remove these diagnostic fields from the live HA state or card.
+    _unrecorded_attributes = frozenset({
+        "native_target_attempt_budget",
+        "readiness_remaining_seconds",
+        "native_minimum_on_remaining_seconds",
+        "native_minimum_off_remaining_seconds",
+        "window_open_wait_remaining_seconds",
+        "pid_pwm_next_window_seconds",
+        "pid_pwm_phase_seconds",
+        "pid_checkpoint_saved_at",
+        "pid_performance_24h",
+        "pid_learning_progress",
+        "pid_learning_status",
+        "pid_adaptive_status",
+        "pid_review",
+        "pid_passive_learning",
+        "pid_fan_capacity_allocation",
+        "pid_prepared_while_unpowered",
+        "native_owned_power_elapsed_seconds",
+        "native_startup_remaining_seconds",
+        "native_resume_recovery",
+        "upstream_on_elapsed_seconds",
+        "upstream_off_elapsed_seconds",
+        "upstream_minimum_on_remaining_seconds",
+        "upstream_minimum_off_remaining_seconds",
+        "upstream_idle_cooldown_remaining_seconds",
+    })
 
     def __init__(self, manager: Any, spec: equipment.ManagedDevice) -> None:
         self._equipment_init(manager, spec, "control_status")

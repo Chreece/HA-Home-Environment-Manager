@@ -124,8 +124,17 @@ class EquipmentEntity:
                 "controller_id": self._spec.identifier,
                 "source_device_id": self._spec.source_device_id,
                 "source_entity_ids": list(self._spec.source_entities),
-                "controller_status": self._manager.equipment.statuses.get(self._spec.identifier, {}),
                 "configuration_help": help_text}
+        # Configuration numbers, switches, selects and buttons describe the
+        # user's saved settings, not the controller's evaluation clock.
+        # Duplicating the changing status here generated a state_changed event
+        # for every setting even when Recorder stripped that attribute.
+        # Keep the live status on the climate facade and the dedicated status
+        # sensor; genuine setting and capability changes still publish.
+        if getattr(self, "_attr_entity_category", None) != "config":
+            attributes["controller_status"] = self._manager.equipment.statuses.get(
+                self._spec.identifier, {},
+            )
         if modes is not None:
             attributes["native_full_output_modes"] = list(modes)
         mode = getattr(self, "_operating_mode", None)
@@ -250,5 +259,16 @@ class EquipmentEntity:
     # The UI and automations still receive all live attributes. Recorder
     # does not need the duplicated controller payload and help text.
     _unrecorded_attributes = frozenset({
-        "controller_status", "configuration_help", "configuration_help_locales",
+        "controller_status",
+        "configuration_help",
+        "configuration_help_locales",
+        "operating_mode_ui_labels",
+        "operating_mode_ui_labels_locales",
+        "operating_mode_label",
+        "operating_mode_label_locales",
+        "setting_label",
+        "setting_label_locales",
+        "option_labels",
+        "option_labels_locales",
+        "option_help_locales",
     })
