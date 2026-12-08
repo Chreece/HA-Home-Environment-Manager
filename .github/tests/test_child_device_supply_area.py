@@ -1,9 +1,10 @@
 """Use HA's real child-device area semantics for controller supply relays."""
+import asyncio
 from pathlib import Path
 import sys
 from types import SimpleNamespace as N
 import unittest
-from unittest.mock import patch
+from unittest.mock import AsyncMock, Mock, patch
 
 from homeassistant.helpers import device_registry as dr, entity_registry as er
 
@@ -72,6 +73,79 @@ class ChildDeviceSupplyArea(unittest.TestCase):
             "another_controller": {"power_switch_entity": RELAY}
         }
         self.assertIsNone(power.permitted_supply(self.manager, self.spec, RELAY, identity))
+
+    def _migration_case(self):
+        relay = {
+            "entity": RELAY, "identity": {
+                "entity": RELAY, "registry_id": self.relay.id,
+                "device_id": self.parent.id, "area": "guest",
+            },
+            "off_at": 200, "off_min_seconds": 700, "owned": False,
+        }
+        record = {"upstream": relay}
+        runtime = N(
+            manager=self.manager, hass=self.hass, clock=lambda: 1000,
+            _record=lambda _spec: record, _current_spec=Mock(return_value=True),
+            _status=Mock(), _save=AsyncMock(),
+        )
+        return runtime, record, relay
+
+    def test_verified_off_parent_to_child_migration_is_durable_without_dispatch(self):
+        runtime, _record, relay = self._migration_case()
+        with (
+            patch.object(power.model, "settings", return_value={"power_switch_entity": RELAY}),
+            patch.object(power, "_send", new_callable=AsyncMock) as send,
+        ):
+            self.assertTrue(asyncio.run(power.before_tick(runtime, self.spec)))
+        send.assert_not_awaited()
+        runtime._save.assert_awaited_once()
+        runtime._status.assert_called_once_with(self.spec, "awaiting_evaluation")
+        self.assertEqual(relay["identity"]["device_id"], self.child.id)
+        self.assertEqual(relay["off_at"], 1000)
+        self.assertEqual(relay["off_min_seconds"], 700)
+        self.assertFalse(relay["owned"])
+        self.assertEqual(power.permitted_supply(self.manager, self.spec, RELAY, relay["identity"]),
+                         relay["identity"])
+
+    def test_migration_retains_safety_guards(self):
+        for case in ("different_registry", "unrelated_parent", "owned", "pending",
+                     "paused", "native_pending", "restored", "live_on",
+                     "claimed", "native_moved", "different_room"):
+            with self.subTest(case=case):
+                runtime, record, relay = self._migration_case()
+                observed = N(state="off", attributes={})
+                self.manager.settings.clear()
+                if case == "different_registry":
+                    relay["identity"]["registry_id"] = "replacement"
+                elif case == "unrelated_parent":
+                    relay["identity"]["device_id"] = "other_device"
+                elif case in ("owned", "pending", "paused"):
+                    relay[case] = True
+                elif case == "native_pending":
+                    record["pending"] = True
+                elif case == "restored":
+                    observed.attributes["restored"] = True
+                elif case == "live_on":
+                    observed.state = "on"
+                elif case == "claimed":
+                    self.manager.settings[power.model.SETTINGS] = {
+                        "other": {"power_switch_entity": RELAY},
+                    }
+                elif case == "native_moved":
+                    runtime._current_spec.return_value = False
+                elif case == "different_room":
+                    relay["identity"]["area"] = "other_room"
+                self.states[RELAY] = observed
+                with (
+                    patch.object(power.model, "settings", return_value={"power_switch_entity": RELAY}),
+                    patch.object(power, "_send", new_callable=AsyncMock) as send,
+                ):
+                    self.assertTrue(asyncio.run(power.before_tick(runtime, self.spec)))
+                send.assert_not_awaited()
+                runtime._save.assert_not_called()
+                runtime._status.assert_called_once_with(
+                    self.spec, "paused", reason="upstream_switch_identity_or_room_invalid",
+                )
 
     def test_overrides_and_parent_move_keep_same_room_guard(self):
         self.devices["channel3"] = dr.ChildDeviceEntry(
