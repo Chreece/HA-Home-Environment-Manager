@@ -1098,11 +1098,49 @@ async def before_tick(runtime: Any, spec: Any) -> bool:
         relay["identity"] = permitted_supply(runtime.manager, spec, selected)
         relay["owned"] = False
         await runtime._save()
+    observed = runtime.hass.states.get(selected)
     identity = permitted_supply(runtime.manager, spec, selected, relay.get("identity"))
+    def migrated_child_supply() -> dict | None:
+        """Refresh a verified OFF outlet moved from its physical parent to a child."""
+        saved = relay.get("identity")
+        if (not isinstance(saved, dict) or relay.get("entity") != selected
+                or any(relay.get(key) for key in ("owned", "pending", "paused", "native_wake"))
+                or record.get("power") or record.get("pending")
+                or observed is None or observed.state != "off"
+                or observed.attributes.get("restored")):
+            return None
+        current = permitted_supply(runtime.manager, spec, selected)
+        if current is None or not runtime._current_spec(spec):
+            return None
+        from homeassistant.helpers import device_registry as dr
+
+        child_type = getattr(dr, "ChildDeviceEntry", None)
+        if child_type is None or not current["device_id"]:
+            return None
+        registry = dr.async_get(runtime.hass)
+        child = registry.async_get(current["device_id"])
+        if not isinstance(child, child_type):
+            return None
+        # Compare every saved field. Only a proven same-strip parent -> child
+        # move is migrated; no inferred topology, new registry ID or room.
+        if dict(saved) != {**current, "device_id": child.parent_device_id}:
+            return None
+        return current
+
+    if identity is None:
+        migrated = migrated_child_supply()
+        if migrated is not None:
+            relay["identity"] = migrated
+            # Re-establish conservative OFF dwell under the current identity.
+            # Do not send a command in the migration tick.
+            relay["off_at"] = runtime.clock()
+            relay["idle_since"] = None
+            await runtime._save()
+            runtime._status(spec, "awaiting_evaluation")
+            return True
     if identity is None or not runtime._current_spec(spec):
         runtime._status(spec, "paused", reason="upstream_switch_identity_or_room_invalid")
         return True
-    observed = runtime.hass.states.get(selected)
     if observed is None or observed.state not in _SWITCH_STATES:
         # A period without reliable supply feedback cannot count as verified
         # continuous idle for the next OFF decision.
